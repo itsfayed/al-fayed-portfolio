@@ -18,27 +18,31 @@ export function CvDocumentSwitcher({
   const [cvTrack, setCvTrack] = useState<PracticeTrack>(initialTrack);
 
   return (
-    <div className="min-h-screen bg-[#121212] px-4 py-6 text-white sm:px-8 print:bg-white print:p-0">
+    <div className="min-h-screen bg-[var(--canvas)] px-4 py-8 text-[var(--ink)] sm:px-8 print:bg-white print:p-0">
       {/* Control Bar */}
-      <div className="no-print mx-auto mb-6 flex max-w-[900px] flex-wrap items-center justify-between gap-3 border border-white/15 bg-[#1c1c1c] px-5 py-3.5">
+      <div className="no-print mx-auto mb-6 flex max-w-[900px] flex-wrap items-center justify-between gap-3 border border-[var(--border)] bg-[var(--surface)] px-5 py-3.5">
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            href={cvTrack === "finance-fintech" ? "/finance-fintech" : "/marketing"}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#b5b5b5] transition-colors hover:text-white"
+            href={
+              cvTrack === "finance-fintech"
+                ? "/expertise/finance-fintech"
+                : "/expertise/brand-marketing"
+            }
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>Back to Portfolio</span>
+            <span>Back to Expertise</span>
           </Link>
 
-          <div className="inline-flex border border-white/15 bg-[#121212] p-0.5">
+          <div className="inline-flex border border-[var(--border-strong)] bg-[var(--canvas)] p-0.5">
             <button
               type="button"
               onClick={() => setCvTrack("marketing")}
               className={cn(
                 "px-3.5 py-1.5 text-xs font-semibold transition-colors",
                 cvTrack === "marketing"
-                  ? "bg-[#d9a441] text-[#121212]"
-                  : "text-[#a8a8a8] hover:text-white"
+                  ? "bg-[var(--accent)] text-[var(--ivory-on-dark)]"
+                  : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
               )}
             >
               Marketing &amp; Creatives CV
@@ -49,8 +53,8 @@ export function CvDocumentSwitcher({
               className={cn(
                 "px-3.5 py-1.5 text-xs font-semibold transition-colors",
                 cvTrack === "finance-fintech"
-                  ? "bg-white text-[#121212]"
-                  : "text-[#a8a8a8] hover:text-white"
+                  ? "bg-[var(--ink)] text-[var(--ivory-on-dark)]"
+                  : "text-[var(--ink-secondary)] hover:text-[var(--ink)]"
               )}
             >
               Finance &amp; Fintech CV
@@ -61,7 +65,7 @@ export function CvDocumentSwitcher({
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 bg-[#d9a441] px-4 py-2 text-xs font-semibold text-[#121212] transition-colors hover:bg-[#e4b457]"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--ivory-on-dark)] transition-colors hover:bg-[var(--accent-hover)]"
         >
           <Printer className="h-3.5 w-3.5" strokeWidth={1.75} />
           <span>Print / Save PDF</span>
@@ -69,10 +73,10 @@ export function CvDocumentSwitcher({
       </div>
 
       {/* Printable A4 Sheet */}
-      <article className="print-sheet mx-auto max-w-[900px] border border-black/10 bg-white px-8 py-9 text-[#141414] shadow-2xl sm:px-12 sm:py-11">
+      <article className="print-sheet mx-auto max-w-[900px] border border-[var(--border)] bg-white px-8 py-9 text-[#141414] shadow-lg sm:px-12 sm:py-11">
         <header className="mb-4 flex items-center justify-between gap-4 border-b-2 border-[#1b365d] pb-4">
           <div>
-            <h1 className="font-display text-[34px] leading-none font-bold tracking-tight text-[#1b365d]">
+            <h1 className="font-serif-display text-[38px] leading-none font-bold tracking-tight text-[#1b365d]">
               AL FAYED
             </h1>
             <div className="mt-1 text-[13.5px] font-semibold text-[#333333]">

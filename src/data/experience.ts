@@ -1,74 +1,69 @@
-import type { ExperienceEntry, WorkflowStep } from "@/types/portfolio";
+import type { ExperienceEntry, PhilosophyItem } from "@/types/portfolio";
 
-export const MARKETING_EXPERIENCE: ExperienceEntry[] = [
-  {
-    period: "Feb 2026 – Present",
-    role: "Marketing Executive (Design & Creatives)",
-    organization: "Vector Dynamic",
-    summary:
-      "Lead visual campaign production across brand posters, launch lookbooks, B2B SaaS commercials, and promotional Reels.",
-    bullets: [
-      "Design posters, brand launch lookbooks, and social media creatives to support brand growth and visibility.",
-      "Produce promotional videos, SaaS product commercials, and short-form Reels for digital marketing campaigns.",
-    ],
-  },
-  {
-    period: "2024 – 2025",
-    role: "Semi-Finalist — Brand Master 3.0",
-    organization: "UIU Marketing Forum · Intra Competition",
-    summary:
-      "Competitive brand positioning, campaign concept development, and strategic marketing pitching.",
-    bullets: [
-      "Developed integrated campaign positioning and creative pitch concepts under competitive review.",
-    ],
-  },
-  {
-    period: "Jul 2023 – Sep 2025",
-    role: "Treasurer & Event Organizer",
-    organization: "UIU Debate Club · Shahid Irfan Bhuiyan Sharak Debate 2024",
-    summary:
-      "Governed tournament budgets exceeding BDT 170,220 while coordinating outreach and flagship campus events.",
-    bullets: [
-      "Developed and managed annual budgets across multiple debate tournaments and club programs.",
-      "Allocated and tracked funds exceeding BDT 170,220 across events and promotional activities.",
-    ],
-  },
-];
-
-export const FINANCE_EXPERIENCE: ExperienceEntry[] = [
+export const CAREERS_TIMELINE: ExperienceEntry[] = [
   {
     period: "Jul 2026 – Present",
     role: "Financial Analyst Intern",
     organization: "Vertex LLC (Fin Scholars Program)",
+    domain: "Finance & Fintech",
     summary:
-      "Private equity valuation, listed bank/NBFI equity screening, credit underwriting SOPs, and multi-year financial modeling.",
+      "Executing private equity valuation, DSE banking equity screening, credit underwriting governance, and multi-year financial modeling.",
     bullets: [
       "Built a private equity investment case for GoldKinen covering deal screening, due diligence, valuation, MOIC/IRR returns, and sensitivity analysis.",
       "Screened 15 banks and 15 NBFIs using EPS, NAV, P/E, dividend, and NPL data from Amarstock, DSE, and annual reports, then ran a turnaround analysis on the 3 weakest banks.",
-      "Designed a credit assessment SOP with borrower documentation checklists and sample forms, and compared global and Bangladeshi credit rating systems.",
+      "Designed a credit assessment SOP with borrower documentation checklists and sample forms, and benchmarked global vs. Bangladeshi credit rating systems.",
       "Prepared a 3 to 5 year projection, pricing structure, and break-even scenarios (conservative, normal, high-growth) for an education-sector funding platform.",
+    ],
+  },
+  {
+    period: "Feb 2026 – Present",
+    role: "Marketing Executive (Design & Creatives)",
+    organization: "Vector Dynamic",
+    domain: "Marketing & Creatives",
+    summary:
+      "Leading visual campaign direction, B2B SaaS product commercials, brand launch lookbooks, and digital creative systems.",
+    bullets: [
+      "Design campaign posters, brand launch lookbooks, and paid social creatives supporting brand positioning and commercial visibility.",
+      "Produce promotional films, SaaS ERP product commercials (Oakebase V3, SmartSchool), and 9:16 vertical Reels for digital growth.",
     ],
   },
   {
     period: "Jul 2023 – Dec 2023",
     role: "Customer Service Representative",
     organization: "bKash Limited",
+    domain: "Finance & Fintech",
     summary:
-      "High-volume mobile financial services transaction support and discrepancy analysis.",
+      "Frontline mobile financial services operations and transaction pattern diagnostics at national fintech scale.",
     bullets: [
       "Managed and resolved 20,000+ customer transactional queries involving mobile financial services.",
-      "Analyzed transaction patterns to identify and resolve discrepancies and complaints.",
+      "Analyzed transaction patterns to identify and resolve operational discrepancies and customer escalations.",
+    ],
+  },
+];
+
+export const LEADERSHIP_ENTRIES: ExperienceEntry[] = [
+  {
+    period: "Jul 2023 – Sep 2025",
+    role: "Treasurer & Event Organizer",
+    organization: "UIU Debate Club",
+    domain: "Leadership & Governance",
+    summary:
+      "Stewarded tournament finances exceeding BDT 170,220 alongside promotional execution for major campus debate events.",
+    bullets: [
+      "Developed and managed annual budgets across multiple debate tournaments and club programs.",
+      "Allocated and tracked funds exceeding BDT 170,220 across events, logistics, and promotional activities.",
+      "Organized & debated at the Shahid Irfan Bhuiyan Sharak Debate Competition 2024.",
     ],
   },
   {
-    period: "Jul 2023 – Sep 2025",
-    role: "Treasurer & Accounts Executive Planner",
-    organization: "UIU Debate Club & UIU Business Club",
+    period: "Dec 2023 – Nov 2024",
+    role: "Accounts Executive Planner",
+    organization: "UIU Business Club",
+    domain: "Leadership & Governance",
     summary:
-      "Annual budgeting, fund allocation exceeding BDT 170,220, and comprehensive club financial statements.",
+      "Prepared structured operational financial statements and supported formal accounting governance across student programs.",
     bullets: [
-      "Treasurer, UIU Debate Club (Jul 2023 – Sep 2025): Developed annual budgets and allocated funds exceeding BDT 170,220.",
-      "Accounts Executive Planner, UIU Business Club (Dec 2023 – Nov 2024): Prepared comprehensive financial statements for club operations.",
+      "Prepared comprehensive financial statements for UIU Business Club operations.",
     ],
   },
 ];
@@ -79,40 +74,48 @@ export const UIU_EDUCATION = {
   degree: "BBA in Finance & Fintech",
   period: "2021 – 2026",
   cgpa: "CGPA: 3.01 / 4.0",
+  thesisTitle:
+    "Determinants of Bank Profitability in Bangladesh: A Panel Data Analysis (2016–2025)",
   thesisNote:
-    "Undergraduate Thesis (2026): Determinants of Bank Profitability in Bangladesh — Panel Data Analysis in R (2016–2025).",
+    "Applied panel regression and diagnostic tests in R across 10 commercial banks (100 bank-year observations), identifying a statistically significant negative relationship between Non-Performing Loans (NPL) and Return on Assets (ROA).",
+  achievements: [
+    "Semi-Finalist — Brand Master 3.0 (Intra Competition, UIU Marketing Forum)",
+    "Organizer & Debater — Shahid Irfan Bhuiyan Sharak Debate Competition 2024",
+  ],
   certifications: [
     "Microsoft Office Application (MS Office) — Proficiency Certification in Word, Excel, and PowerPoint",
-    "Semi-Finalist — Brand Master 3.0 (UIU Marketing Forum)",
-    "Organizer & Debater — Shahid Irfan Bhuiyan Sharak Debate Competition 2024",
     "Participant — 11th National Rover Moot, Gopalganj (2017)",
+  ],
+  languages: [
+    { name: "English", level: "Fluent" },
+    { name: "Bengali", level: "Native" },
+    { name: "German", level: "A1" },
   ],
 } as const;
 
-export const WORKFLOW_STEPS: WorkflowStep[] = [
+export const WORKING_PHILOSOPHY: PhilosophyItem[] = [
   {
-    index: "# 001",
-    title: "Define",
-    description:
-      "Market research, competitive positioning, and unit-economics framing before execution begins.",
+    index: "01",
+    title: "Commercial Grounding First",
+    statement:
+      "Design and marketing are never isolated from economics. Every brand decision should make sense inside a spreadsheet as well as inside a studio frame.",
   },
   {
-    index: "# 002",
-    title: "Design",
-    description:
-      "Editorial brand systems, launch lookbooks, product key visuals, and high-CTR campaign posters.",
-    featured: true,
+    index: "02",
+    title: "Editorial Restraint Over Noise",
+    statement:
+      "Strong positioning relies on subtraction—saying the right three things cleanly beats filling every pixel with claims.",
   },
   {
-    index: "# 003",
-    title: "Produce",
-    description:
-      "16:9 SaaS commercials, investigative video essays, and 9:16 vertical Reels built for retention.",
+    index: "03",
+    title: "Evidence Over Ornament",
+    statement:
+      "Whether defending a private equity recommendation or pacing a 3-second Reel hook, conviction comes from verifiable proof, not adjectives.",
   },
   {
-    index: "# 004",
-    title: "Deliver",
-    description:
-      "Paid social rollout, budget discipline, and performance iteration tied to commercial outcomes.",
+    index: "04",
+    title: "Integrated Execution",
+    statement:
+      "Rarely should strategy sit in one silo and production in another. Bridging analysis with hands-on visual craft keeps the original thesis intact to launch.",
   },
 ];

@@ -13,11 +13,12 @@ export const CONTACT = {
   whatsappHref: "https://wa.me/8801741516639",
   linkedinDisplay: "linkedin.com/in/fayedispassionate",
   linkedinHref: "https://linkedin.com/in/fayedispassionate",
+  githubHref: "https://github.com/itsfayed",
   address: "Road-6, Block-D, Basundhara R/A, Dhaka-1212",
   locationShort: "Dhaka, Bangladesh",
 } as const;
 
-export const HERO_CUTOUT_PORTRAIT = "/images/hero_cutout.png";
+export const HERO_CUTOUT_PORTRAIT = "/images/hero_waistcoat_cutout.png";
 export const EDITORIAL_PORTRAIT = "/images/profile_editorial.jpg";
 export const UIU_CAMPUS_IMAGES = {
   campus: "/images/uiu_campus.jpg",

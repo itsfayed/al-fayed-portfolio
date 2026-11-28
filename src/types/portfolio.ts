@@ -1,9 +1,23 @@
 export type PracticeTrack = "marketing" | "finance-fintech";
 
+export type DisciplineSlug =
+  | "finance-fintech"
+  | "brand-marketing"
+  | "creative-strategy";
+
+export type PortfolioCategory =
+  | "branding-creative"
+  | "marketing-campaigns"
+  | "films-motion"
+  | "finance-research"
+  | "fintech-analysis";
+
 export type CreativeCategory = "shifts" | "films" | "reels" | "posters";
 
 export interface CaseBrief {
+  background: string;
   objective: string;
+  role: string;
   strategicThinking: string;
   contribution: string;
   deliverables: string;
@@ -13,8 +27,11 @@ export interface CaseBrief {
 export interface CreativeWork {
   slug: string;
   category: CreativeCategory;
+  portfolioCategory: PortfolioCategory;
+  relatedDiscipline: DisciplineSlug;
   categoryLabel: string;
   client: string;
+  year: string;
   title: string;
   summary: string;
   mediaType: "image" | "video";
@@ -30,18 +47,11 @@ export interface CreativeWork {
   brief: CaseBrief;
 }
 
-export interface StrategicOutcomeRow {
-  index: string;
-  workSlug: string;
-  title: string;
-  subtitle: string;
-  previewSrc: string;
-  ctaLabel: string;
-}
-
 export interface FinanceMandate {
   slug: string;
   indexLabel: string;
+  portfolioCategory: PortfolioCategory;
+  relatedDiscipline: DisciplineSlug;
   categoryLabel: string;
   organization: string;
   period: string;
@@ -63,25 +73,47 @@ export interface ThesisVariable {
   role: string;
 }
 
-export interface CompetencyColumn {
+export interface DisciplineCapability {
   title: string;
   description: string;
-  items: string[];
+  focusAreas: string[];
+}
+
+export interface DisciplineDetail {
+  slug: DisciplineSlug;
+  index: string;
+  title: string;
+  shortTitle: string;
+  headline: string;
+  thesis: string;
+  overview: string;
+  capabilities: DisciplineCapability[];
+  methodologyNote: string;
+  tools: string[];
+  relatedCaseSlugs: string[];
+}
+
+export interface ApproachStage {
+  index: string;
+  title: string;
+  premise: string;
+  analyticalLens: string;
+  creativeLens: string;
 }
 
 export interface ExperienceEntry {
   period: string;
   role: string;
   organization: string;
+  domain: "Finance & Fintech" | "Marketing & Creatives" | "Leadership & Governance";
   summary: string;
   bullets: string[];
 }
 
-export interface WorkflowStep {
+export interface PhilosophyItem {
   index: string;
   title: string;
-  description: string;
-  featured?: boolean;
+  statement: string;
 }
 
 export type UnifiedCaseItem =

@@ -2,9 +2,8 @@
 @import "../styles/tokens.css";
 
 @theme inline {
-  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-hero: var(--font-plus-jakarta), var(--font-dm-sans), sans-serif;
-  --font-display: var(--font-barlow-condensed), "Oswald", sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
@@ -16,64 +15,66 @@
   }
 
   body {
-    background-color: var(--core-black);
-    color: var(--pure-white);
+    background-color: var(--canvas);
+    color: var(--ink);
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
 
   a:focus-visible,
-  button:focus-visible {
-    outline: 2px solid var(--modern-brass);
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--ivory-on-dark);
   }
 }
 
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-hero {
-  font-family: var(--font-hero);
+.font-serif-display {
+  font-family: var(--font-serif);
 }
 
 .font-mono-tech {
   font-family: var(--font-mono);
 }
 
-/* Outlined Editorial Wordmark ("AL") */
-.hero-word-outline {
-  color: transparent;
-  -webkit-text-stroke: 2px #141414;
+.editorial-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
-@media (min-width: 768px) {
-  .hero-word-outline {
-    -webkit-text-stroke: 2.4px #141414;
+@media (min-width: 640px) {
+  .editorial-container {
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
   }
 }
 
-/* Editorial Cropped Headline */
-.cropped-outcomes-heading {
-  font-family: var(--font-display);
-  font-size: clamp(3.3rem, 9.6vw, 8.2rem);
-  font-weight: 700;
-  line-height: 0.82;
-  letter-spacing: -0.02em;
-  color: var(--modern-brass);
-  transform: translateY(10%);
+@media (min-width: 1024px) {
+  .editorial-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
 }
 
 /* Footer Architectural Wordmark */
-.footer-giant-word {
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 10vw, 8.75rem);
-  font-weight: 700;
+.footer-wordmark {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 11.2vw, 9.5rem);
+  font-weight: 500;
   line-height: 0.88;
-  letter-spacing: -0.01em;
-  color: var(--modern-brass);
-  text-transform: uppercase;
-  text-align: center;
+  letter-spacing: -0.025em;
+  color: rgba(245, 242, 235, 0.14);
 }
 
 /* Print Layout for /cv */
@@ -85,7 +86,7 @@
 
   body {
     background: #ffffff !important;
-    color: #141414 !important;
+    color: #151513 !important;
   }
 
   .no-print {

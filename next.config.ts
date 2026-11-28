@@ -20,6 +20,20 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/marketing",
+        destination: "/expertise/brand-marketing",
+        permanent: true,
+      },
+      {
+        source: "/finance-fintech",
+        destination: "/expertise/finance-fintech",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -44,7 +58,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=86400, must-revalidate",
           },
         ],
       },
@@ -53,7 +67,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=86400, must-revalidate",
           },
         ],
       },

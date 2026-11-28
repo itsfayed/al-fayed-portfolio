@@ -1,5 +1,4 @@
 import type {
-  CompetencyColumn,
   FinanceMandate,
   MetricStat,
   ThesisVariable,
@@ -16,12 +15,14 @@ export const FINANCE_MANDATES: FinanceMandate[] = [
   {
     slug: "goldkinen-private-equity",
     indexLabel: "MANDATE 01 · PRIVATE EQUITY",
+    portfolioCategory: "fintech-analysis",
+    relatedDiscipline: "finance-fintech",
     categoryLabel: "Private Equity & Fintech Valuation",
     organization: "Vertex LLC · Fin Scholars Program",
     period: "Jul 2026 – Present",
     title: "GoldKinen — Private Equity Investment Case",
     summary:
-      "End-to-end PE investment memo for Bangladesh’s digital gold savings fintech covering deal screening, due diligence, valuation, MOIC/IRR returns, and sensitivity analysis.",
+      "End-to-end PE investment memo for Bangladesh's digital gold savings fintech covering deal screening, due diligence, valuation, MOIC/IRR returns, and sensitivity analysis.",
     tags: ["Valuation", "MOIC / IRR", "Sensitivity Analysis", "Due Diligence"],
     metrics: [
       { label: "Target Company", value: "GoldKinen (Digital Gold Fintech)" },
@@ -29,8 +30,11 @@ export const FINANCE_MANDATES: FinanceMandate[] = [
       { label: "Core Output", value: "Investment Recommendation" },
     ],
     brief: {
+      background:
+        "Completed under Vertex LLC's Fin Scholars Program to assess consumer digital-asset fintech viability inside Bangladesh's regulatory and retail savings landscape.",
       objective:
-        "Evaluate GoldKinen as a private equity investment opportunity within Bangladesh’s emerging digital micro-savings and gold fintech market.",
+        "Evaluate GoldKinen as a private equity investment opportunity within Bangladesh's emerging digital micro-savings and gold fintech market.",
+      role: "Financial Analyst Intern",
       strategicThinking:
         "Structured the deal thesis around unit-economics scalability, regulatory compliance, and downside protection across macro gold-price and user-retention bands.",
       contribution:
@@ -43,6 +47,8 @@ export const FINANCE_MANDATES: FinanceMandate[] = [
   {
     slug: "dse-bank-nbfi-screening",
     indexLabel: "MANDATE 02 · EQUITY & TURNAROUND",
+    portfolioCategory: "finance-research",
+    relatedDiscipline: "finance-fintech",
     categoryLabel: "Equity Screening & Banking Turnaround",
     organization: "Vertex LLC · DSE & Amarstock",
     period: "Jul 2026 – Present",
@@ -56,8 +62,11 @@ export const FINANCE_MANDATES: FinanceMandate[] = [
       { label: "Deep Dive", value: "3 Weakest Banks Turnaround" },
     ],
     brief: {
+      background:
+        "Executed across 30 Dhaka Stock Exchange-listed financial institutions using audited annual reports alongside Amarstock and DSE disclosures.",
       objective:
         "Benchmark relative valuation, asset quality, and earnings resilience across 30 Dhaka Stock Exchange financial institutions.",
+      role: "Financial Analyst Intern",
       strategicThinking:
         "Combined market multiples (P/E, NAV) with fundamental asset-quality indicators (NPL ratios, dividend consistency) to isolate structural distress.",
       contribution:
@@ -70,6 +79,8 @@ export const FINANCE_MANDATES: FinanceMandate[] = [
   {
     slug: "edtech-financial-model",
     indexLabel: "MANDATE 03 · FINANCIAL MODELLING",
+    portfolioCategory: "fintech-analysis",
+    relatedDiscipline: "finance-fintech",
     categoryLabel: "Operating Model & Pricing Architecture",
     organization: "Vertex LLC · Education Funding",
     period: "Jul 2026 – Present",
@@ -83,8 +94,11 @@ export const FINANCE_MANDATES: FinanceMandate[] = [
       { label: "Focus", value: "Pricing & Break-Even" },
     ],
     brief: {
+      background:
+        "Education-sector financing platforms require carefully calibrated fee schedules so unit margins cover origination and servicing costs across adoption curves.",
       objective:
         "Establish commercial viability, unit pricing, and capital runway requirements for an education-sector funding platform.",
+      role: "Financial Modeling Analyst",
       strategicThinking:
         "Anchored revenue assumptions to realistic student cohort adoption curves and explicit break-even thresholds under stress.",
       contribution:
@@ -97,6 +111,8 @@ export const FINANCE_MANDATES: FinanceMandate[] = [
   {
     slug: "credit-assessment-sop",
     indexLabel: "MANDATE 04 · CREDIT RISK",
+    portfolioCategory: "finance-research",
+    relatedDiscipline: "finance-fintech",
     categoryLabel: "Credit Governance & Rating Benchmarks",
     organization: "Vertex LLC · Credit Policy",
     period: "Jul 2026 – Present",
@@ -110,8 +126,11 @@ export const FINANCE_MANDATES: FinanceMandate[] = [
       { label: "Benchmark", value: "Global vs. BD Credit Ratings" },
     ],
     brief: {
+      background:
+        "Consistent underwriting quality depends on standardized borrower verification procedures and transparent alignment with credit rating benchmarks.",
       objective:
         "Standardize borrower underwriting documentation and contextualize local credit ratings against international frameworks.",
+      role: "Credit Governance Analyst",
       strategicThinking:
         "Reduced underwriting ambiguity by mapping required borrower verification artifacts alongside rating-scale alignment.",
       contribution:
@@ -126,6 +145,8 @@ export const FINANCE_MANDATES: FinanceMandate[] = [
 export const ECONOMETRIC_THESIS: FinanceMandate = {
   slug: "bangladesh-bank-profitability-thesis",
   indexLabel: "UNDERGRADUATE THESIS · 2026",
+  portfolioCategory: "finance-research",
+  relatedDiscipline: "finance-fintech",
   categoryLabel: "Econometric Research in R",
   organization: "United International University",
   period: "2026",
@@ -139,8 +160,11 @@ export const ECONOMETRIC_THESIS: FinanceMandate = {
     { label: "Key Finding", value: "Significant Negative NPL Effect" },
   ],
   brief: {
+    background:
+      "Completed as the culminating BBA in Finance & Fintech undergraduate thesis at United International University covering a decade of commercial banking data.",
     objective:
       "Quantify the internal balance-sheet and efficiency factors driving commercial bank profitability in Bangladesh over a 10-year window.",
+    role: "Lead Researcher",
     strategicThinking:
       "Used longitudinal panel econometrics rather than single-year snapshots to control for bank-specific heterogeneity across macroeconomic cycles.",
     contribution:
@@ -158,31 +182,4 @@ export const THESIS_VARIABLES: ThesisVariable[] = [
   { symbol: "SIZE", label: "Total Assets", role: "Scale" },
   { symbol: "LIQ", label: "Liquidity", role: "Buffer" },
   { symbol: "COST", label: "Cost Ratio", role: "Efficiency" },
-];
-
-export const FINANCE_COMPETENCIES: CompetencyColumn[] = [
-  {
-    title: "Finance & Modelling",
-    description:
-      "Valuation, MOIC/IRR attribution, 3–5 year projections, break-even scenarios, budgeting, and financial reporting.",
-    items: ["Valuation", "MOIC / IRR", "3–5 Yr Models", "Budgeting"],
-  },
-  {
-    title: "Software & Data",
-    description:
-      "Microsoft Excel financial models, Tableau reporting, R panel regression & diagnostics, and MS Office Suite.",
-    items: ["Excel", "Tableau", "R Studio", "MS Office"],
-  },
-  {
-    title: "Equity & Credit",
-    description:
-      "Bank & NBFI screening (EPS, NAV, P/E, NPL), credit assessment SOPs, DSE & annual report due diligence.",
-    items: ["DSE Screening", "Credit SOP", "NPL Analysis", "Due Diligence"],
-  },
-  {
-    title: "Leadership & Languages",
-    description:
-      "Process documentation, club treasury governance, public speaking. English (Fluent), Bengali (Native), German (A1).",
-    items: ["Treasury", "Documentation", "English", "German (A1)"],
-  },
 ];

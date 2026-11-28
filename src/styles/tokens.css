@@ -1,5 +1,17 @@
 :root {
-  --core-black: #121212;
-  --modern-brass: #d9a441;
-  --pure-white: #ffffff;
+  --canvas: #f6f3ec;
+  --surface: #fbf9f5;
+  --surface-muted: #ece7dd;
+  --ink: #151513;
+  --ink-secondary: #4a4842;
+  --ink-muted: #737067;
+  --accent: #2f4538;
+  --accent-hover: #22342a;
+  --accent-soft: #e3eae5;
+  --ochre: #8e6b3e;
+  --obsidian: #141412;
+  --obsidian-elevated: #1d1d1a;
+  --ivory-on-dark: #f5f2eb;
+  --border: rgba(21, 21, 19, 0.11);
+  --border-strong: rgba(21, 21, 19, 0.22);
 }
