@@ -14,6 +14,17 @@ export type PortfolioCategory =
 
 export type CreativeCategory = "shifts" | "films" | "reels" | "posters";
 
+export type FinanceMandateCategory =
+  | "pe-valuation"
+  | "banking-credit"
+  | "fintech-strategy"
+  | "econometrics";
+
+export interface ExternalResourceLink {
+  label: string;
+  href: string;
+}
+
 export interface CaseBrief {
   background: string;
   objective: string;
@@ -50,6 +61,7 @@ export interface CreativeWork {
 export interface FinanceMandate {
   slug: string;
   indexLabel: string;
+  financeCategory: FinanceMandateCategory;
   portfolioCategory: PortfolioCategory;
   relatedDiscipline: DisciplineSlug;
   categoryLabel: string;
@@ -59,6 +71,7 @@ export interface FinanceMandate {
   summary: string;
   tags: string[];
   metrics: { label: string; value: string }[];
+  externalLinks?: ExternalResourceLink[];
   brief: CaseBrief;
 }
 
@@ -73,32 +86,18 @@ export interface ThesisVariable {
   role: string;
 }
 
-export interface DisciplineCapability {
-  title: string;
-  description: string;
-  focusAreas: string[];
+export interface ThesisRobustnessRow {
+  variable: string;
+  expected: string;
+  coefficient: string;
+  significantCount: string;
+  verdict: string;
 }
 
-export interface DisciplineDetail {
-  slug: DisciplineSlug;
-  index: string;
-  title: string;
-  shortTitle: string;
-  headline: string;
-  thesis: string;
-  overview: string;
-  capabilities: DisciplineCapability[];
-  methodologyNote: string;
-  tools: string[];
-  relatedCaseSlugs: string[];
-}
-
-export interface ApproachStage {
-  index: string;
-  title: string;
-  premise: string;
-  analyticalLens: string;
-  creativeLens: string;
+export interface ThesisProvisionRow {
+  bank: string;
+  disclosure: string;
+  adjustedImpact: string;
 }
 
 export interface ExperienceEntry {

@@ -23,15 +23,11 @@ export function CvDocumentSwitcher({
       <div className="no-print mx-auto mb-6 flex max-w-[900px] flex-wrap items-center justify-between gap-3 border border-[var(--border)] bg-[var(--surface)] px-5 py-3.5">
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            href={
-              cvTrack === "finance-fintech"
-                ? "/expertise/finance-fintech"
-                : "/expertise/brand-marketing"
-            }
+            href={cvTrack === "finance-fintech" ? "/finance-fintech" : "/"}
             className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>Back to Expertise</span>
+            <span>Back to Portfolio</span>
           </Link>
 
           <div className="inline-flex border border-[var(--border-strong)] bg-[var(--canvas)] p-0.5">
@@ -291,13 +287,15 @@ export function CvDocumentSwitcher({
               </div>
               <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[12.5px] leading-relaxed text-[#222222]">
                 <li>
-                  Conducted a panel-data analysis of 10 commercial banks
-                  (2016–2025) using ROA, NPL, CAR, SIZE, LIQ, and COST.
+                  Conducted a panel-data analysis of 15 DSE-listed commercial
+                  banks (2016–2025, 142 bank-years, 1,482 audited values) across
+                  ROA, NPL, CAR, SIZE, LIQ, and COST.
                 </li>
                 <li>
-                  Applied panel regression and diagnostic tests in R; found a
-                  statistically significant negative relationship between NPL and
-                  bank profitability.
+                  Estimated bank fixed-effects models, 9,999-rep wild-cluster
+                  bootstrap tests, and a 32-version robustness grid in Python;
+                  found CAR positively linked (27/32) while regulatory provision
+                  shortfalls masked headline NPL drag in distressed banks.
                 </li>
               </ul>
             </div>

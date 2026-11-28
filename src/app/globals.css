@@ -67,6 +67,26 @@
   }
 }
 
+/* Centered Giant Background Name ("AL FAYED") — Attachment 1 Reference Composition */
+.hero-giant-name {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+  font-size: clamp(4.1rem, 15.2vw, 13.5rem);
+}
+
+.hero-word-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.6px var(--ink);
+}
+
+@media (min-width: 768px) {
+  .hero-word-outline {
+    -webkit-text-stroke: 2.4px var(--ink);
+  }
+}
+
 /* Footer Architectural Wordmark */
 .footer-wordmark {
   font-family: var(--font-serif);

@@ -24,3 +24,8 @@ export const UIU_CAMPUS_IMAGES = {
   campus: "/images/uiu_campus.jpg",
   courtyard: "/images/uiu_courtyard.jpg",
 } as const;
+
+export const THESIS_PDF_HREF =
+  "/docs/Al_Fayed_Bank_Profitability_Thesis_2026.pdf";
+export const FIN_SCHOLARS_DRIVE_HREF =
+  "https://drive.google.com/drive/folders/1SzdNvanbCz1Dq5yLQDFZcWaB3c9HUrgG?usp=sharing";

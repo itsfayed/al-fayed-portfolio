@@ -23,13 +23,43 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/marketing",
-        destination: "/expertise/brand-marketing",
+        source: "/about",
+        destination: "/#background",
         permanent: true,
       },
       {
-        source: "/finance-fintech",
-        destination: "/expertise/finance-fintech",
+        source: "/expertise",
+        destination: "/#expertise",
+        permanent: true,
+      },
+      {
+        source: "/expertise/finance-fintech",
+        destination: "/finance-fintech",
+        permanent: true,
+      },
+      {
+        source: "/expertise/brand-marketing",
+        destination: "/marketing",
+        permanent: true,
+      },
+      {
+        source: "/expertise/creative-strategy",
+        destination: "/marketing",
+        permanent: true,
+      },
+      {
+        source: "/work",
+        destination: "/#selected-work",
+        permanent: true,
+      },
+      {
+        source: "/approach",
+        destination: "/#expertise",
+        permanent: true,
+      },
+      {
+        source: "/contact",
+        destination: "/#contact",
         permanent: true,
       },
     ];
@@ -64,6 +94,15 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/projects/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, must-revalidate",
+          },
+        ],
+      },
+      {
+        source: "/docs/:path*",
         headers: [
           {
             key: "Cache-Control",

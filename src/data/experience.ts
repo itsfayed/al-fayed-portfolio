@@ -7,12 +7,12 @@ export const CAREERS_TIMELINE: ExperienceEntry[] = [
     organization: "Vertex LLC (Fin Scholars Program)",
     domain: "Finance & Fintech",
     summary:
-      "Executing private equity valuation, DSE banking equity screening, credit underwriting governance, and multi-year financial modeling.",
+      "Executing private equity valuation, DSE banking equity screening, credit underwriting governance, and P2P fintech strategy.",
     bullets: [
-      "Built a private equity investment case for GoldKinen covering deal screening, due diligence, valuation, MOIC/IRR returns, and sensitivity analysis.",
-      "Screened 15 banks and 15 NBFIs using EPS, NAV, P/E, dividend, and NPL data from Amarstock, DSE, and annual reports, then ran a turnaround analysis on the 3 weakest banks.",
-      "Designed a credit assessment SOP with borrower documentation checklists and sample forms, and benchmarked global vs. Bangladeshi credit rating systems.",
-      "Prepared a 3 to 5 year projection, pricing structure, and break-even scenarios (conservative, normal, high-growth) for an education-sector funding platform.",
+      "Built a private equity investment case & valuation model (GoldKinen ALL.xlsx) covering deal screening, due diligence, MOIC/IRR returns, and sensitivity analysis.",
+      "Screened 15 banks and 15 NBFIs using EPS, NAV, P/E, dividend, and NPL data from Amarstock, DSE, and annual reports, then ran a turnaround analysis on Least Performing Banks.",
+      "Designed a credit assessment SOP with borrower checklists and sample forms alongside global vs. Bangladeshi credit rating comparisons.",
+      "Prepared a 3–5 year EdTech P2P financing model and authored market-localization briefs for Forge Global BD, Prosper BD, and P2P client acquisition.",
     ],
   },
   {
@@ -75,9 +75,9 @@ export const UIU_EDUCATION = {
   period: "2021 – 2026",
   cgpa: "CGPA: 3.01 / 4.0",
   thesisTitle:
-    "Determinants of Bank Profitability in Bangladesh: A Panel Data Analysis (2016–2025)",
+    "Determinants of Bank Profitability in Bangladesh: A Panel Data Analysis of Listed Commercial Banks, 2016–2025",
   thesisNote:
-    "Applied panel regression and diagnostic tests in R across 10 commercial banks (100 bank-year observations), identifying a statistically significant negative relationship between Non-Performing Loans (NPL) and Return on Assets (ROA).",
+    "75-page empirical thesis across 15 DSE-listed commercial banks (142 bank-years, 1,482 audited values) estimated in Python 3.14.4 using Fixed Effects, 9,999-repetition Wild-Cluster Bootstrapping, and a 32-version robustness grid.",
   achievements: [
     "Semi-Finalist — Brand Master 3.0 (Intra Competition, UIU Marketing Forum)",
     "Organizer & Debater — Shahid Irfan Bhuiyan Sharak Debate Competition 2024",

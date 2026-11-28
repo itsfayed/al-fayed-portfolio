@@ -7,8 +7,6 @@ import {
 import "./globals.css";
 import { SITE_URL } from "@/lib/constants";
 import { MotionRoot } from "@/components/motion/MotionPrimitives";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -20,7 +18,7 @@ const cormorant = Cormorant_Garamond({
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-jakarta",
   display: "swap",
 });
@@ -35,15 +33,15 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Al Fayed — Brand Strategy, Marketing & Finance Intelligence",
+    default: "Al Fayed — Marketing & Creatives · Finance & Fintech",
     template: "%s | Al Fayed",
   },
   description:
-    "Personal brand & multi-page portfolio of Al Fayed — combining Finance & Fintech analysis, brand positioning, marketing strategy, and creative direction.",
+    "Single-page dual-track portfolio of Al Fayed — Marketing & Creatives Direction paired with Finance & Fintech valuation, DSE banking research, and Python econometrics.",
   openGraph: {
-    title: "Al Fayed — Brand Strategy, Marketing & Finance Intelligence",
+    title: "Al Fayed — Marketing & Creatives · Finance & Fintech",
     description:
-      "Commercial clarity meets creative execution across private equity research, banking analytics, brand launches, and campaign direction.",
+      "Brand positioning, launch campaigns, and commercial films alongside private equity valuation and banking econometrics.",
     url: SITE_URL,
     siteName: "Al Fayed",
     images: [
@@ -51,7 +49,7 @@ export const metadata: Metadata = {
         url: "/images/hero_waistcoat_cutout.png",
         width: 682,
         height: 1024,
-        alt: "Al Fayed editorial portrait",
+        alt: "Al Fayed portrait",
       },
     ],
     locale: "en_US",
@@ -59,9 +57,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Al Fayed — Brand Strategy, Marketing & Finance Intelligence",
+    title: "Al Fayed — Marketing & Creatives · Finance & Fintech",
     description:
-      "Brand positioning, marketing strategy, and Finance & Fintech research.",
+      "Marketing & Creatives and Finance & Fintech single-page portfolios.",
     images: ["/images/hero_waistcoat_cutout.png"],
   },
 };
@@ -77,11 +75,7 @@ export default function RootLayout({
       className={`${cormorant.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-screen flex-col antialiased">
-        <MotionRoot>
-          <SiteHeader />
-          <div className="flex-1">{children}</div>
-          <SiteFooter />
-        </MotionRoot>
+        <MotionRoot>{children}</MotionRoot>
       </body>
     </html>
   );
