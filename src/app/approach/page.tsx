@@ -45,10 +45,10 @@ export default function ApproachPage() {
           </div>
         </section>
 
-        {/* 02 · Six-Stage Thinking Process */}
+        {/* 02 · Six-Stage Open Architectural Sequence */}
         <section className="border-b border-[var(--border)] bg-[var(--surface)] py-16 sm:py-24">
           <div className="editorial-container">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-5">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
               <h2 className="font-serif-display text-3xl font-medium text-[var(--ink)] sm:text-4xl">
                 Six-Stage Operating Sequence
               </h2>
@@ -57,38 +57,43 @@ export default function ApproachPage() {
               </span>
             </div>
 
-            <div className="space-y-5">
+            <div className="divide-y divide-[var(--border-strong)] border-y border-[var(--border-strong)]">
               {APPROACH_STAGES.map((stage) => (
                 <EditorialReveal
                   key={stage.index}
-                  className="grid grid-cols-1 gap-6 border border-[var(--border)] bg-[var(--canvas)] p-6 sm:p-8 lg:grid-cols-[0.34fr_0.33fr_0.33fr]"
+                  className="grid grid-cols-1 gap-8 py-9 transition-colors hover:bg-[var(--canvas)]/65 lg:grid-cols-[0.38fr_0.31fr_0.31fr] lg:px-4"
                 >
                   <div>
-                    <span className="font-mono-tech text-xs font-medium text-[var(--accent)]">
-                      STAGE {stage.index}
-                    </span>
-                    <h3 className="font-serif-display mt-2 text-2xl font-semibold text-[var(--ink)]">
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-serif-display text-4xl leading-none font-normal text-[var(--ochre)]">
+                        {stage.index}
+                      </span>
+                      <span className="font-mono-tech text-[10px] tracking-[0.1em] text-[var(--ink-muted)] uppercase">
+                        Stage {stage.index}
+                      </span>
+                    </div>
+                    <h3 className="font-serif-display mt-2.5 text-2xl font-semibold text-[var(--ink)]">
                       {stage.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {stage.premise}
                     </p>
                   </div>
 
-                  <div className="border-t border-[var(--border)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+                  <div className="border-t border-[var(--border)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
                     <span className="font-mono-tech text-[10px] tracking-[0.1em] text-[var(--ochre)] uppercase">
                       Finance &amp; Business Lens
                     </span>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {stage.analyticalLens}
                     </p>
                   </div>
 
-                  <div className="border-t border-[var(--border)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+                  <div className="border-t border-[var(--border)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
                     <span className="font-mono-tech text-[10px] tracking-[0.1em] text-[var(--accent)] uppercase">
                       Brand &amp; Creative Lens
                     </span>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {stage.creativeLens}
                     </p>
                   </div>

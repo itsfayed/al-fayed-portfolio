@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import type { PortfolioCategory, UnifiedCaseItem } from "@/types/portfolio";
 import { PORTFOLIO_CATEGORY_FILTERS } from "@/data/cases";
 import { CaseStudyCard } from "@/components/work/CaseStudyCard";
@@ -29,6 +30,15 @@ export function WorkArchiveClient({
     return items.filter((entry) => entry.item.portfolioCategory === cat).length;
   }
 
+  function handleSelectCategory(cat: "all" | PortfolioCategory) {
+    setActiveCategory(cat);
+    if (typeof window !== "undefined") {
+      const nextUrl =
+        cat === "all" ? "/work" : `/work?category=${encodeURIComponent(cat)}`;
+      window.history.replaceState(null, "", nextUrl);
+    }
+  }
+
   return (
     <div>
       {/* Category Filter Toolbar */}
@@ -45,18 +55,26 @@ export function WorkArchiveClient({
               role="tab"
               type="button"
               aria-selected={isSelected}
-              onClick={() => setActiveCategory(cat.id)}
+              onClick={() => handleSelectCategory(cat.id)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors",
+                "relative inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-colors",
                 isSelected
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--ivory-on-dark)]"
+                  ? "border-[var(--accent)] text-[var(--ivory-on-dark)]"
                   : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
               )}
             >
-              <span>{cat.label}</span>
+              {isSelected ? (
+                <motion.span
+                  layoutId="work-filter-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-[var(--accent)]"
+                />
+              ) : null}
+              <span className="relative z-10">{cat.label}</span>
               <span
                 className={cn(
-                  "font-mono-tech text-[10px]",
+                  "font-mono-tech relative z-10 text-[10px]",
                   isSelected ? "text-[#d5e0d9]" : "text-[var(--ink-muted)]"
                 )}
               >

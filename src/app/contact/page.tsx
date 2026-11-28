@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, FileText, Mail, MapPin, Phone } from "lucide-react";
 import { CONTACT } from "@/lib/constants";
 import { ContactComposer } from "@/components/contact/ContactComposer";
+import { CopyEmailButton } from "@/components/contact/CopyEmailButton";
 import {
   EditorialReveal,
   MaskReveal,
@@ -57,17 +58,18 @@ export default function ContactPage() {
                 <dl className="mt-5 space-y-5 text-sm">
                   <div className="flex items-start gap-3.5 border-b border-[var(--border)] pb-4">
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
-                    <div>
+                    <div className="flex-1">
                       <dt className="font-mono-tech text-[10px] tracking-[0.08em] text-[var(--ink-muted)] uppercase">
                         Email
                       </dt>
-                      <dd className="mt-0.5 font-medium text-[var(--ink)]">
+                      <dd className="mt-1 flex flex-wrap items-center justify-between gap-2 font-medium text-[var(--ink)]">
                         <a
                           href={CONTACT.emailHref}
                           className="hover:text-[var(--accent)] hover:underline"
                         >
                           {CONTACT.email}
                         </a>
+                        <CopyEmailButton email={CONTACT.email} />
                       </dd>
                     </div>
                   </div>

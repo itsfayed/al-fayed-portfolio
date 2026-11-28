@@ -113,30 +113,30 @@ export default function HomePage() {
 
               {/* Micro Index Footer inside Hero */}
               <EditorialReveal delay={0.22}>
-                <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-[var(--border)] pt-6 sm:max-w-[520px]">
+                <dl className="mt-10 grid grid-cols-3 gap-3 border-t border-[var(--border)] pt-5 sm:max-w-[540px] sm:gap-6 sm:pt-6">
                   <div>
-                    <dt className="font-mono-tech text-[10px] tracking-[0.1em] text-[var(--ink-muted)] uppercase">
-                      Financial Cases
-                    </dt>
-                    <dd className="font-serif-display mt-1 text-2xl font-semibold text-[var(--ink)]">
-                      05 Mandates
+                    <dd className="font-serif-display text-3xl leading-none font-semibold text-[var(--ink)] sm:text-[34px]">
+                      05
                     </dd>
+                    <dt className="font-mono-tech mt-2 text-[9.5px] tracking-[0.08em] text-[var(--ink-muted)] uppercase sm:text-[10px]">
+                      Finance Mandates
+                    </dt>
                   </div>
                   <div>
-                    <dt className="font-mono-tech text-[10px] tracking-[0.1em] text-[var(--ink-muted)] uppercase">
+                    <dd className="font-serif-display text-3xl leading-none font-semibold text-[var(--ink)] sm:text-[34px]">
+                      18
+                    </dd>
+                    <dt className="font-mono-tech mt-2 text-[9.5px] tracking-[0.08em] text-[var(--ink-muted)] uppercase sm:text-[10px]">
                       Campaigns &amp; Films
                     </dt>
-                    <dd className="font-serif-display mt-1 text-2xl font-semibold text-[var(--ink)]">
-                      18 Works
-                    </dd>
                   </div>
                   <div>
-                    <dt className="font-mono-tech text-[10px] tracking-[0.1em] text-[var(--ink-muted)] uppercase">
-                      Disciplines
-                    </dt>
-                    <dd className="font-serif-display mt-1 text-2xl font-semibold text-[var(--ink)]">
-                      03 Core
+                    <dd className="font-serif-display text-3xl leading-none font-semibold text-[var(--ink)] sm:text-[34px]">
+                      03
                     </dd>
+                    <dt className="font-mono-tech mt-2 text-[9.5px] tracking-[0.08em] text-[var(--ink-muted)] uppercase sm:text-[10px]">
+                      Core Disciplines
+                    </dt>
                   </div>
                 </dl>
               </EditorialReveal>
@@ -291,20 +291,13 @@ export default function HomePage() {
             </div>
 
             {leadCase ? (
-              <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-                <div className="lg:col-span-7">
-                  <CaseStudyCard entry={leadCase} featured priority />
-                </div>
-                <div className="lg:col-span-5">
-                  {secondaryCases[0] ? (
-                    <CaseStudyCard entry={secondaryCases[0]} />
-                  ) : null}
-                </div>
+              <div className="mt-10">
+                <CaseStudyCard entry={leadCase} featured priority />
               </div>
             ) : null}
 
-            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {secondaryCases.slice(1).map((entry) => (
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+              {secondaryCases.map((entry) => (
                 <CaseStudyCard
                   key={entry.item.slug}
                   entry={entry}

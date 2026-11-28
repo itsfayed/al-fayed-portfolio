@@ -24,7 +24,7 @@ export default function ExpertisePage() {
       <main className="bg-[var(--canvas)]">
         {/* 01 · Typographic Header */}
         <section className="border-b border-[var(--border)] pt-12 pb-16 sm:pt-16 sm:pb-20">
-          <div className="editorial-container grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <div className="editorial-container grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <div>
               <span className="font-mono-tech text-[11px] font-medium tracking-[0.12em] text-[var(--ochre)] uppercase">
                 Capabilities · Three Interconnected Practices
@@ -42,7 +42,7 @@ export default function ExpertisePage() {
                 financial valuation and sector research with brand positioning,
                 digital growth strategy, and creative production.
               </p>
-              <div className="mt-5 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-5">
                 <Link
                   href="/work"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline"
@@ -50,72 +50,124 @@ export default function ExpertisePage() {
                   <span>Inspect Proof in Work Index</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </Link>
+                <Link
+                  href="/approach"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)]"
+                >
+                  <span>View Methodology</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                </Link>
               </div>
             </EditorialReveal>
           </div>
         </section>
 
-        {/* 02 · Architectural Discipline Dossiers */}
-        <section className="border-b border-[var(--border)] bg-[var(--surface)] py-16 sm:py-24">
-          <div className="editorial-container space-y-8">
+        {/* 02 · Open Editorial Discipline Index */}
+        <section className="border-b border-[var(--border)] bg-[var(--surface)]">
+          <div className="editorial-container divide-y divide-[var(--border-strong)]">
             {DISCIPLINES.map((discipline) => (
-              <EditorialReveal
+              <div
                 key={discipline.slug}
-                className="border border-[var(--border)] bg-[var(--canvas)] p-7 sm:p-10"
+                className="grid grid-cols-1 gap-10 py-14 sm:py-20 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16"
               >
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.42fr_0.58fr]">
-                  <div className="flex flex-col justify-between">
-                    <div>
-                      <span className="font-mono-tech text-xs font-medium text-[var(--accent)]">
-                        DISCIPLINE {discipline.index}
-                      </span>
-                      <h2 className="font-serif-display mt-2 text-3xl font-semibold text-[var(--ink)] sm:text-4xl">
-                        {discipline.title}
-                      </h2>
-                      <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                        {discipline.overview}
-                      </p>
-                    </div>
-
-                    <div className="mt-6">
-                      <Link
-                        href={`/expertise/${discipline.slug}`}
-                        className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-xs font-semibold text-[var(--ivory-on-dark)] transition-colors hover:bg-[var(--accent)]"
-                      >
-                        <span>Explore {discipline.shortTitle}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      </Link>
-                    </div>
+                {/* Sticky Left Index */}
+                <div className="lg:sticky lg:top-28 lg:self-start">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-serif-display text-5xl leading-none font-normal text-[var(--ochre)]">
+                      {discipline.index}
+                    </span>
+                    <span className="font-mono-tech text-[10.5px] tracking-[0.12em] text-[var(--ink-muted)] uppercase">
+                      Discipline Dossier
+                    </span>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {discipline.capabilities.map((cap) => (
-                      <div
-                        key={cap.title}
-                        className="border border-[var(--border)] bg-[var(--surface)] p-5"
-                      >
-                        <h3 className="text-sm font-semibold text-[var(--ink)]">
-                          {cap.title}
-                        </h3>
-                        <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                          {cap.description}
-                        </p>
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {cap.focusAreas.map((tag) => (
-                            <span
-                              key={tag}
-                              className="font-mono-tech bg-[var(--surface-muted)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
+                  <h2 className="font-serif-display mt-3 text-3xl font-semibold text-[var(--ink)] sm:text-4xl">
+                    {discipline.title}
+                  </h2>
+
+                  <p className="mt-3 text-sm leading-relaxed font-medium text-[var(--ink)]">
+                    {discipline.headline}
+                  </p>
+
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                    {discipline.overview}
+                  </p>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <Link
+                      href={`/expertise/${discipline.slug}`}
+                      className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-xs font-semibold text-[var(--ivory-on-dark)] transition-colors hover:bg-[var(--accent)]"
+                    >
+                      <span>Open {discipline.shortTitle}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </Link>
                   </div>
                 </div>
-              </EditorialReveal>
+
+                {/* Hairline-Separated Capabilities List */}
+                <div className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2">
+                  {discipline.capabilities.map((cap, idx) => (
+                    <EditorialReveal
+                      key={cap.title}
+                      className="border-t border-[var(--border-strong)] pt-5"
+                    >
+                      <span className="font-mono-tech text-[10.5px] text-[var(--accent)]">
+                        {discipline.index}.{idx + 1}
+                      </span>
+                      <h3 className="font-serif-display mt-1.5 text-2xl font-semibold text-[var(--ink)]">
+                        {cap.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                        {cap.description}
+                      </p>
+                      <div className="mt-3.5 flex flex-wrap gap-1.5">
+                        {cap.focusAreas.map((tag) => (
+                          <span
+                            key={tag}
+                            className="font-mono-tech bg-[var(--canvas)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </EditorialReveal>
+                  ))}
+                </div>
+              </div>
             ))}
+          </div>
+        </section>
+
+        {/* 02B · Integrated Tooling & Systems */}
+        <section className="border-b border-[var(--border)] bg-[var(--surface-muted)] py-12 sm:py-16">
+          <div className="editorial-container grid grid-cols-1 gap-8 md:grid-cols-2">
+            <div className="border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7">
+              <span className="font-mono-tech text-[10.5px] tracking-[0.12em] text-[var(--accent)] uppercase">
+                Analytical &amp; Financial Stack
+              </span>
+              <h2 className="font-serif-display mt-2 text-2xl font-semibold text-[var(--ink)]">
+                Valuation, Data &amp; Governance
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                Microsoft Excel (3-statement &amp; MOIC/IRR models), R Studio
+                (panel regression &amp; diagnostics), Tableau, DSE &amp;
+                Amarstock disclosures, and credit underwriting SOPs.
+              </p>
+            </div>
+
+            <div className="border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7">
+              <span className="font-mono-tech text-[10.5px] tracking-[0.12em] text-[var(--ochre)] uppercase">
+                Brand &amp; Growth Stack
+              </span>
+              <h2 className="font-serif-display mt-2 text-2xl font-semibold text-[var(--ink)]">
+                Campaign, Motion &amp; Positioning
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                Brand lookbook &amp; line-sheet architecture, Meta Ads creative
+                systems, B2B SaaS UI motion, 16:9 product films, and 9:16
+                direct-response Reels.
+              </p>
+            </div>
           </div>
         </section>
 

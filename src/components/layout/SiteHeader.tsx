@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { PRIMARY_NAV_ITEMS } from "@/data/navigation";
 import { cn } from "@/lib/utils";
@@ -11,6 +12,13 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [openPathname, setOpenPathname] = useState<string | null>(null);
   const mobileOpen = openPathname === pathname;
+
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -32,7 +40,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="no-print sticky top-0 z-50 border-b border-[var(--border)] bg-[#f6f3ec]/90 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-50 border-b border-[var(--border)] bg-[#f6f3ec]/92 backdrop-blur-md">
       <div className="editorial-container flex h-16 items-center justify-between gap-6 sm:h-[72px]">
         {/* Brand Wordmark */}
         <Link
@@ -68,7 +76,9 @@ export function SiteHeader() {
               >
                 <span>{item.label}</span>
                 {active ? (
-                  <span
+                  <motion.span
+                    layoutId="header-active-nav"
+                    transition={{ type: "spring", stiffness: 380, damping: 34 }}
                     aria-hidden="true"
                     className="absolute right-3.5 bottom-1 left-3.5 h-[1.5px] bg-[var(--accent)]"
                   />
@@ -100,7 +110,9 @@ export function SiteHeader() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-site-menu"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            onClick={() => setOpenPathname((prev) => (prev === pathname ? null : pathname))}
+            onClick={() =>
+              setOpenPathname((prev) => (prev === pathname ? null : pathname))
+            }
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--accent)] md:hidden"
           >
             {mobileOpen ? (
@@ -111,6 +123,13 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+
+      {/* Hairline Reading Scroll Progress Indicator */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothProgress }}
+        className="h-[1.5px] w-full origin-left bg-[var(--accent)]/75"
+      />
 
       {/* Mobile Navigation Panel */}
       {mobileOpen ? (

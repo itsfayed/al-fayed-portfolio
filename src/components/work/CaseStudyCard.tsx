@@ -19,6 +19,85 @@ export function CaseStudyCard({
     const work = entry.item;
     const isPortrait = work.orientation === "vertical";
 
+    /* Horizontal Split Showcase for Featured Vertical Lookbooks/Posters (Zero Head Cropping) */
+    if (featured && isPortrait) {
+      return (
+        <Link
+          href={`/work/${work.slug}`}
+          className="group grid h-full grid-cols-1 overflow-hidden border border-[var(--border)] bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--accent)] md:grid-cols-[0.88fr_1.12fr]"
+        >
+          <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--surface-muted)]">
+            <Image
+              src={work.thumbSrc}
+              alt={work.title}
+              fill
+              priority={priority}
+              sizes="(max-width: 768px) 100vw, 42vw"
+              className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            />
+            <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5">
+              <span className="font-mono-tech bg-[#151513]/85 px-2.5 py-1 text-[10px] font-medium tracking-[0.08em] text-[#f6f3ec] uppercase backdrop-blur-sm">
+                {work.categoryLabel}
+              </span>
+              <span className="font-mono-tech bg-[var(--accent)]/90 px-2.5 py-1 text-[10px] font-medium tracking-[0.06em] text-[#f6f3ec] uppercase backdrop-blur-sm">
+                Featured Case
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-9">
+            <div>
+              <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3.5">
+                <span className="font-mono-tech text-[10.5px] tracking-[0.08em] text-[var(--ochre)] uppercase">
+                  {work.client}
+                </span>
+                <span className="font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
+                  {work.year}
+                </span>
+              </div>
+
+              <h3 className="font-serif-display mt-5 text-3xl leading-[1.08] font-semibold text-[var(--ink)] transition-colors group-hover:text-[var(--accent)] sm:text-[34px]">
+                {work.title}
+              </h3>
+
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
+                {work.summary}
+              </p>
+
+              <div className="mt-6 border-l-2 border-[var(--accent)] bg-[var(--canvas)] px-4 py-3">
+                <span className="font-mono-tech block text-[9.5px] tracking-[0.1em] text-[var(--ink-muted)] uppercase">
+                  Objective
+                </span>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  {work.brief.objective}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4 text-xs font-medium text-[var(--ink)]">
+              <span className="flex flex-wrap gap-1.5">
+                {work.tags.slice(0, 3).map((tag) => (
+                  <span
+                    key={tag}
+                    className="bg-[var(--surface-muted)] px-2.5 py-1 text-[11px] text-[var(--ink-secondary)]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </span>
+              <span className="inline-flex items-center gap-1 font-semibold text-[var(--accent)]">
+                Examine Case
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.75}
+                />
+              </span>
+            </div>
+          </div>
+        </Link>
+      );
+    }
+
     return (
       <Link
         href={`/work/${work.slug}`}
@@ -28,11 +107,7 @@ export function CaseStudyCard({
         <div
           className={cn(
             "relative w-full overflow-hidden bg-[var(--surface-muted)]",
-            featured
-              ? "aspect-[16/10] lg:aspect-[16/11]"
-              : isPortrait
-                ? "aspect-[4/5]"
-                : "aspect-[16/10]"
+            isPortrait ? "aspect-[4/5]" : "aspect-[16/10]"
           )}
         >
           <Image
@@ -45,7 +120,10 @@ export function CaseStudyCard({
                 ? "(max-width: 1024px) 100vw, 60vw"
                 : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             }
-            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+            className={cn(
+              "object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]",
+              isPortrait ? "object-top" : "object-center"
+            )}
           />
 
           <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5">
@@ -116,8 +194,12 @@ export function CaseStudyCard({
   return (
     <Link
       href={`/work/${mandate.slug}`}
-      className="group flex h-full flex-col justify-between border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors duration-300 hover:border-[var(--accent)]"
+      className="group relative flex h-full flex-col justify-between border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors duration-300 hover:border-[var(--accent)]"
     >
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[2px] bg-[var(--accent)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
       <div>
         <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3.5">
           <span className="font-mono-tech text-[10.5px] font-medium tracking-[0.08em] text-[var(--accent)] uppercase">
