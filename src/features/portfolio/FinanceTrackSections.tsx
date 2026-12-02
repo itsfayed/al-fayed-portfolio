@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
   ExternalLink,
   FileText,
   FolderKanban,
 } from "lucide-react";
+import { FinanceMandateCard } from "@/features/portfolio/FinanceMandateCard";
 import {
   ECONOMETRIC_THESIS,
   FINANCE_EXPERTISE_AREAS,
@@ -339,76 +340,28 @@ export function FinanceTrackSections({
               })}
             </div>
 
-            {/* Mandates Grid */}
+            {/* Mandates Grid with Interactive Hover & PopLayout Transitions */}
             <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {visibleMandates.map((mandate) => (
-                <article
-                  key={mandate.slug}
-                  className="flex flex-col justify-between border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-                      <span className="font-mono-tech text-[10.5px] font-medium tracking-[0.08em] text-[var(--accent)] uppercase">
-                        {mandate.indexLabel}
-                      </span>
-                      <span className="font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
-                        {mandate.period}
-                      </span>
-                    </div>
+              <AnimatePresence mode="popLayout">
+                {visibleMandates.map((mandate, idx) => {
+                  const matchedNum = mandate.indexLabel.match(
+                    /MANDATE\s+(\d+)/i
+                  )?.[1];
+                  const orderNumber =
+                    matchedNum ?? String(idx + 1).padStart(2, "0");
 
-                    <h3 className="font-serif-display mt-4 text-2xl leading-snug font-semibold text-[var(--ink)] sm:text-[26px]">
-                      {mandate.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      {mandate.summary}
-                    </p>
-
-                    <dl className="mt-5 grid grid-cols-1 gap-2 border-t border-[var(--border)] pt-4 sm:grid-cols-3">
-                      {mandate.metrics.map((metric) => (
-                        <div
-                          key={metric.label}
-                          className="bg-[var(--canvas)] px-3 py-2"
-                        >
-                          <dt className="font-mono-tech text-[9.5px] tracking-[0.06em] text-[var(--ink-muted)] uppercase">
-                            {metric.label}
-                          </dt>
-                          <dd className="mt-0.5 text-xs font-semibold text-[var(--ink)]">
-                            {metric.value}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border)] pt-4">
-                    <div className="flex flex-wrap gap-2">
-                      {mandate.externalLinks?.map((ext) => (
-                        <a
-                          key={ext.href}
-                          href={ext.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--canvas)] px-3 py-1.5 text-[11px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                        >
-                          <span>{ext.label}</span>
-                          <ExternalLink className="h-3 w-3 opacity-70" />
-                        </a>
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() =>
+                  return (
+                    <FinanceMandateCard
+                      key={mandate.slug}
+                      mandate={mandate}
+                      orderNumber={orderNumber}
+                      onInspect={() =>
                         onInspectCase({ kind: "finance", item: mandate })
                       }
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
-                    >
-                      <span>Case Brief</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </article>
-              ))}
+                    />
+                  );
+                })}
+              </AnimatePresence>
             </div>
           </div>
         </div>
