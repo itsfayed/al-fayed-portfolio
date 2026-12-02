@@ -13,7 +13,7 @@ interface CvDocumentSwitcherProps {
 }
 
 export function CvDocumentSwitcher({
-  initialTrack = "marketing",
+  initialTrack = "finance-fintech",
 }: CvDocumentSwitcherProps) {
   const [cvTrack, setCvTrack] = useState<PracticeTrack>(initialTrack);
 
@@ -23,7 +23,7 @@ export function CvDocumentSwitcher({
       <div className="no-print mx-auto mb-6 flex max-w-[900px] flex-wrap items-center justify-between gap-3 border border-[var(--border)] bg-[var(--surface)] px-5 py-3.5">
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            href={cvTrack === "finance-fintech" ? "/finance-fintech" : "/"}
+            href={cvTrack === "marketing" ? "/marketing" : "/"}
             className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />

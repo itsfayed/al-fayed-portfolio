@@ -55,7 +55,7 @@ export function CenteredNameHero({
           {/* Bottom-Left: Role & Primary CTA */}
           <div className="order-2 pb-2 md:order-1 md:pb-12">
             <span className="font-mono-tech block text-[10.5px] font-medium tracking-[0.12em] text-[var(--ochre)] uppercase">
-              {isFinance ? "Track 02 · Finance & Fintech" : "Track 01 · Marketing & Creatives"}
+              {isFinance ? "Track 01 · Finance & Fintech" : "Track 02 · Marketing & Creatives"}
             </span>
             <h2 className="font-serif-display mt-1.5 text-3xl leading-[1.08] font-semibold text-[var(--ink)] sm:text-[34px]">
               {roleHeading}

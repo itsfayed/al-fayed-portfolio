@@ -47,7 +47,7 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
 
   const { prev, next } = getAdjacentCases(slug);
   const isFinance = entry.kind === "finance";
-  const backHref = isFinance ? "/finance-fintech#selected-work" : "/#selected-work";
+  const backHref = isFinance ? "/#selected-work" : "/marketing#selected-work";
   const backLabel = isFinance
     ? "Back to Finance & Fintech"
     : "Back to Marketing & Creatives";

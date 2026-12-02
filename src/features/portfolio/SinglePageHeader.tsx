@@ -65,8 +65,8 @@ export function SinglePageHeader({
           >
             {(
               [
-                { id: "marketing", label: "Marketing & Creatives" },
                 { id: "finance-fintech", label: "Finance & Fintech" },
+                { id: "marketing", label: "Marketing & Creatives" },
               ] as const
             ).map((tab) => {
               const selected = activeTrack === tab.id;
@@ -154,8 +154,8 @@ export function SinglePageHeader({
         <div className="mx-auto flex max-w-[440px] items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--canvas)] p-0.5">
           {(
             [
-              { id: "marketing", label: "Marketing & Creatives" },
               { id: "finance-fintech", label: "Finance & Fintech" },
+              { id: "marketing", label: "Marketing & Creatives" },
             ] as const
           ).map((tab) => {
             const selected = activeTrack === tab.id;

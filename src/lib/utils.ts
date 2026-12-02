@@ -5,14 +5,14 @@ export function cn(...classes: Array<string | false | null | undefined>): string
 }
 
 export function parseTrackParam(value: string | null | undefined): PracticeTrack {
-  if (!value) return "marketing";
+  if (!value) return "finance-fintech";
   const normalized = value.toLowerCase().trim();
   if (
-    normalized === "finance" ||
-    normalized === "finance-fintech" ||
-    normalized === "finance_fintech"
+    normalized === "marketing" ||
+    normalized === "creatives" ||
+    normalized === "marketing-creatives"
   ) {
-    return "finance-fintech";
+    return "marketing";
   }
-  return "marketing";
+  return "finance-fintech";
 }

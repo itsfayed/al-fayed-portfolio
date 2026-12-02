@@ -11,22 +11,22 @@ export default function NotFoundPage() {
         This page could not be found.
       </h1>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-[var(--ink-secondary)]">
-        Explore Al Fayed&apos;s single-page Marketing &amp; Creatives portfolio
-        or Finance &amp; Fintech track below.
+        Explore Al Fayed&apos;s single-page Finance &amp; Fintech track or
+        Marketing &amp; Creatives portfolio below.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-5 py-2.5 text-xs font-semibold text-[var(--ivory-on-dark)] hover:bg-[var(--accent)]"
         >
-          <span>Marketing &amp; Creatives</span>
+          <span>Finance &amp; Fintech</span>
           <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
         </Link>
         <Link
-          href="/finance-fintech"
+          href="/marketing"
           className="rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)]"
         >
-          Finance &amp; Fintech
+          Marketing &amp; Creatives
         </Link>
       </div>
     </main>

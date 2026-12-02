@@ -17,7 +17,7 @@ interface SinglePagePortfolioProps {
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function SinglePagePortfolio({
-  initialTrack = "marketing",
+  initialTrack = "finance-fintech",
 }: SinglePagePortfolioProps) {
   const [activeTrack, setActiveTrack] = useState<PracticeTrack>(initialTrack);
   const [modalEntry, setModalEntry] = useState<UnifiedCaseItem | null>(null);
@@ -28,7 +28,7 @@ export function SinglePagePortfolio({
     setModalEntry(null);
     if (typeof window !== "undefined") {
       const nextUrl =
-        next === "finance-fintech" ? "/finance-fintech" : "/";
+        next === "marketing" ? "/marketing" : "/";
       window.history.replaceState(null, "", nextUrl);
     }
   }
