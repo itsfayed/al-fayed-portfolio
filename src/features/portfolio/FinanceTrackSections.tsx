@@ -3,32 +3,21 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  ArrowUpRight,
-  ExternalLink,
-  FileText,
-  FolderKanban,
-} from "lucide-react";
+import { ExternalLink, FolderKanban } from "lucide-react";
 import { FinanceMandateCard } from "@/features/portfolio/FinanceMandateCard";
+import { ThesisShowcase } from "@/features/portfolio/ThesisShowcase";
 import {
   ECONOMETRIC_THESIS,
   FINANCE_EXPERTISE_AREAS,
   FINANCE_KPIS,
   FINANCE_MANDATES,
-  THESIS_PROVISION_SHORTFALLS,
-  THESIS_ROBUSTNESS_SUMMARY,
-  THESIS_VARIABLES,
 } from "@/data/finance-fintech";
 import {
   CAREERS_TIMELINE,
   LEADERSHIP_ENTRIES,
   UIU_EDUCATION,
 } from "@/data/experience";
-import {
-  FIN_SCHOLARS_DRIVE_HREF,
-  THESIS_PDF_HREF,
-  UIU_CAMPUS_IMAGES,
-} from "@/lib/constants";
+import { FIN_SCHOLARS_DRIVE_HREF, UIU_CAMPUS_IMAGES } from "@/lib/constants";
 import type {
   FinanceMandateCategory,
   UnifiedCaseItem,
@@ -147,126 +136,12 @@ export function FinanceTrackSections({
         className="scroll-mt-24 border-b border-[var(--border)] bg-[var(--canvas)] py-16 sm:py-24"
       >
         <div className="editorial-container">
-          {/* Flagship Honours Thesis Feature */}
-          <div className="border border-[var(--border-strong)] bg-[var(--obsidian)] p-6 text-[var(--ivory-on-dark)] sm:p-10">
-            <div className="grid grid-cols-1 gap-8 border-b border-white/12 pb-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-              <div>
-                <span className="font-mono-tech text-[11px] font-medium tracking-[0.12em] text-[#b8a581] uppercase">
-                  {ECONOMETRIC_THESIS.indexLabel} · {ECONOMETRIC_THESIS.categoryLabel}
-                </span>
-                <h2 className="font-serif-display mt-2.5 text-3xl leading-[1.1] font-normal text-white sm:text-4xl">
-                  {ECONOMETRIC_THESIS.title}
-                </h2>
-                <p className="mt-3 max-w-[740px] text-sm leading-relaxed text-[#c6c1b6]">
-                  {ECONOMETRIC_THESIS.summary}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-3 lg:justify-end">
-                <a
-                  href={THESIS_PDF_HREF}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--ivory-on-dark)] px-5 py-2.5 text-xs font-semibold text-[var(--obsidian)] transition-opacity hover:opacity-90"
-                >
-                  <FileText className="h-3.5 w-3.5" />
-                  <span>Read Full Thesis PDF (75p)</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onInspectCase({ kind: "finance", item: ECONOMETRIC_THESIS })
-                  }
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-5 py-2.5 text-xs font-medium text-white transition-colors hover:border-white"
-                >
-                  <span>Full Research Brief</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </div>
-
-            {/* 6 Variable Strip */}
-            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {THESIS_VARIABLES.map((v) => (
-                <div
-                  key={v.symbol}
-                  className="border border-white/12 bg-[var(--obsidian-elevated)] p-3.5"
-                >
-                  <span className="font-mono-tech text-xs font-semibold text-[#b8a581]">
-                    {v.symbol}
-                  </span>
-                  <div className="mt-1 text-xs font-medium text-white">
-                    {v.label}
-                  </div>
-                  <div className="font-mono-tech mt-0.5 text-[10px] text-[#a8a499]">
-                    {v.role}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Two-Column Quantitative Summary: 32-Model Grid & Provision Shortfalls */}
-            <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-              <div className="overflow-x-auto border border-white/12 bg-[var(--obsidian-elevated)] p-5">
-                <span className="font-mono-tech block text-[10px] tracking-[0.1em] text-[#b8a581] uppercase">
-                  Table 4.13 / 4.15 · 32-Specification Robustness Grid Summary
-                </span>
-                <table className="mt-3 w-full text-left text-xs">
-                  <thead>
-                    <tr className="border-b border-white/12 text-[#a8a499]">
-                      <th className="py-2 pr-3 font-medium">Factor</th>
-                      <th className="py-2 pr-3 font-medium">FE (M2) Coef.</th>
-                      <th className="py-2 pr-3 font-medium">Sig. Grid</th>
-                      <th className="py-2 font-medium">Verdict</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/8 text-[#e5e1d7]">
-                    {THESIS_ROBUSTNESS_SUMMARY.map((row) => (
-                      <tr key={row.variable}>
-                        <td className="py-2.5 pr-3 font-medium text-white">
-                          {row.variable}
-                        </td>
-                        <td className="font-mono-tech py-2.5 pr-3 text-[11px]">
-                          {row.coefficient}
-                        </td>
-                        <td className="font-mono-tech py-2.5 pr-3 text-[11px] text-[#b8a581]">
-                          {row.significantCount}
-                        </td>
-                        <td className="py-2.5 text-[11.5px] text-[#c6c1b6]">
-                          {row.verdict}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="border border-white/12 bg-[var(--obsidian-elevated)] p-5">
-                <span className="font-mono-tech block text-[10px] tracking-[0.1em] text-[#b8a581] uppercase">
-                  Table 4.11 · Regulatory Provision Shortfalls &amp; What-If ROA
-                </span>
-                <div className="mt-3 space-y-3">
-                  {THESIS_PROVISION_SHORTFALLS.map((row) => (
-                    <div
-                      key={row.bank}
-                      className="border-b border-white/10 pb-3 last:border-b-0 last:pb-0"
-                    >
-                      <div className="text-xs font-semibold text-white">
-                        {row.bank}
-                      </div>
-                      <div className="mt-0.5 text-[11.5px] text-[#c6c1b6]">
-                        {row.disclosure}
-                      </div>
-                      <div className="font-mono-tech mt-1 text-[10.5px] text-[#b8a581]">
-                        {row.adjustedImpact}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          {/* Flagship Interactive Honours Thesis Feature */}
+          <ThesisShowcase
+            onInspectBrief={() =>
+              onInspectCase({ kind: "finance", item: ECONOMETRIC_THESIS })
+            }
+          />
 
           {/* Fin Scholars Portfolio Section */}
           <div className="mt-14">

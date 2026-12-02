@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowUpRight, Play } from "lucide-react";
+import { MarketingIntroFilm } from "@/features/portfolio/MarketingIntroFilm";
 import { CREATIVE_WORKS } from "@/data/creative-works";
 import {
   CAREERS_TIMELINE,
@@ -16,6 +17,7 @@ import { cn } from "@/lib/utils";
 
 interface MarketingTrackSectionsProps {
   onInspectCase: (entry: UnifiedCaseItem) => void;
+  isPreviewOpen?: boolean;
 }
 
 const MARKETING_EXPERTISE = [
@@ -59,6 +61,7 @@ const WORK_FILTERS: Array<{ id: "all" | CreativeCategory; label: string }> = [
 
 export function MarketingTrackSections({
   onInspectCase,
+  isPreviewOpen = false,
 }: MarketingTrackSectionsProps) {
   const [filter, setFilter] = useState<"all" | CreativeCategory>("all");
 
@@ -82,6 +85,8 @@ export function MarketingTrackSections({
 
   return (
     <div>
+      <MarketingIntroFilm pausedByOverlay={isPreviewOpen} />
+
       {/* PART 01 · EXPERTISE & PROCESS */}
       <section
         id="expertise"

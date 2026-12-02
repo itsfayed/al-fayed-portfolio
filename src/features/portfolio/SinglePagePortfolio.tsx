@@ -55,7 +55,10 @@ export function SinglePagePortfolio({
             transition={{ duration: 0.25, ease: EASE }}
           >
             {activeTrack === "marketing" ? (
-              <MarketingTrackSections onInspectCase={setModalEntry} />
+              <MarketingTrackSections
+                onInspectCase={setModalEntry}
+                isPreviewOpen={Boolean(modalEntry)}
+              />
             ) : (
               <FinanceTrackSections onInspectCase={setModalEntry} />
             )}

@@ -80,24 +80,61 @@ export interface MetricStat {
   label: string;
 }
 
+export type ThesisTone = "ochre" | "emerald" | "coral" | "muted";
+
 export interface ThesisVariable {
   symbol: string;
   label: string;
   role: string;
+  hypothesis: string;
+  descriptiveStat: string;
+  m2Estimate: string;
+  effectSize: string;
+  takeaway: string;
+  tone: ThesisTone;
 }
 
 export interface ThesisRobustnessRow {
+  symbol: string;
   variable: string;
   expected: string;
   coefficient: string;
   significantCount: string;
+  significantNum: number;
+  totalModels: number;
+  signConsistency: string;
   verdict: string;
+  tone: ThesisTone;
 }
 
 export interface ThesisProvisionRow {
   bank: string;
   disclosure: string;
   adjustedImpact: string;
+  reportedRoa: number;
+  annualChargeRoa: number | null;
+  fullDeficitRoa: number | null;
+  annualChargeNote: string;
+  fullDeficitNote: string;
+  waiverMetric?: string;
+}
+
+export interface ThesisNplBucket {
+  bucket: string;
+  sampleLabel: string;
+  meanRoa: number;
+  medianRoa: number;
+  meanCar: number;
+  negativeRoaShare: string;
+  tone: ThesisTone;
+}
+
+export interface ThesisCrisisMilestone {
+  year: string;
+  medianRoa: number;
+  medianNpl: number;
+  note: string;
+  isCrisis: boolean;
 }
 
 export interface ExperienceEntry {

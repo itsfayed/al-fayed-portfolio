@@ -19,6 +19,8 @@ export const CONTACT = {
 } as const;
 
 export const HERO_CUTOUT_PORTRAIT = "/images/hero_waistcoat_cutout.png";
+export const MARKETING_WELCOME_VIDEO =
+  "/projects/videos/fayed_marketing_welcome.mp4";
 export const EDITORIAL_PORTRAIT = "/images/profile_editorial.jpg";
 export const UIU_CAMPUS_IMAGES = {
   campus: "/images/uiu_campus.jpg",
