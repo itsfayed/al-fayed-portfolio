@@ -73,7 +73,7 @@ export const UIU_EDUCATION = {
   shortName: "UIU",
   degree: "BBA in Finance & Fintech",
   period: "2021 – 2026",
-  cgpa: "CGPA: 3.01 / 4.0",
+  cgpa: "CGPA: 3.05 / 4.00",
   thesisTitle:
     "Determinants of Bank Profitability in Bangladesh: A Panel Data Analysis of Listed Commercial Banks, 2016–2025",
   thesisNote:
