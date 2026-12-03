@@ -221,15 +221,15 @@ export function MarketingHeroVideo({
   return (
     <motion.div
       ref={frameRef}
-      initial={prefersReduced ? undefined : { opacity: 0, scale: 0.985 }}
+      initial={prefersReduced ? undefined : { opacity: 0, scale: 1.015 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.5, ease: EASE }}
+      transition={{ duration: 0.6, ease: EASE }}
       className={cn(
-        "group relative aspect-[9/16] w-full max-w-[304px] overflow-hidden rounded-[14px] border border-[rgba(21,21,19,0.16)] bg-[#141412] shadow-[0_32px_68px_-24px_rgba(21,21,19,0.36),0_8px_20px_-10px_rgba(21,21,19,0.16)] transition-shadow duration-500 hover:shadow-[0_38px_78px_-24px_rgba(21,21,19,0.44),0_12px_24px_-12px_rgba(21,21,19,0.2)] sm:max-w-[320px] md:h-[90%] md:w-auto md:max-w-none",
+        "group relative h-[480px] w-full overflow-hidden rounded-[16px] bg-[var(--canvas)] sm:h-[540px] md:h-full md:rounded-none",
         className
       )}
     >
-      {/* Portrait Campaign Film Surface (9:16) with Restrained Push-In & Optical Grade */}
+      {/* Wider Hero-Integrated Cinema Surface with Subtle Push-In Hover */}
       <video
         ref={videoRef}
         src={MARKETING_WELCOME_VIDEO}
@@ -250,37 +250,38 @@ export function MarketingHeroVideo({
           const wholeSec = Math.floor(vid.currentTime);
           setElapsedSec((prev) => (prev === wholeSec ? prev : wholeSec));
         }}
-        className="h-full w-full cursor-pointer object-cover object-[50%_15%] contrast-[1.03] saturate-[0.94] brightness-[0.98] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none group-hover:scale-[1.022] group-hover:contrast-[1.05] group-hover:saturate-[0.98] group-hover:brightness-100"
+        className="h-full w-full cursor-pointer object-cover object-[50%_12%] contrast-[1.03] saturate-[0.94] brightness-[0.98] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none group-hover:scale-[1.028] group-hover:contrast-[1.05] group-hover:saturate-[0.98] group-hover:brightness-100 md:absolute md:inset-0"
       />
 
-      {/* Subtle Optical Vignette & Inner Editorial Rim */}
+      {/* Seamless Warm Ivory Canvas Dissolves on Desktop (Blends Into Hero Background) */}
       <div
         aria-hidden="true"
-        className="hero-film-vignette pointer-events-none absolute inset-0 z-10 rounded-[14px] ring-1 ring-inset ring-[#F5F2EB]/14 transition-all duration-500 group-hover:ring-[#D4C3A3]/35"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-36 bg-gradient-to-r from-[var(--canvas)] via-[var(--canvas)]/65 to-transparent md:block lg:w-48"
       />
-
-      {/* Subtle Atmospheric Top Shade Beneath Hero Shadow Wordmark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-20 bg-gradient-to-b from-[#121210]/22 to-transparent"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-20 bg-gradient-to-l from-[var(--canvas)]/80 via-[var(--canvas)]/25 to-transparent md:block"
       />
-
-      {/* Refined Multi-Stop Bottom Gradient for Crisp Caption & Control Legibility */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[44%] bg-gradient-to-t from-[#121210]/92 via-[#121210]/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-12 bg-gradient-to-b from-[var(--canvas)]/55 to-transparent md:block"
       />
 
-      {/* Minimal Luxury Editorial Film HUD */}
-      <div className="pointer-events-none absolute inset-x-4 bottom-5 z-20 flex items-end justify-between gap-3 sm:inset-x-5 sm:bottom-6">
-        {/* Bottom-Left: Curated Director Label, Timecode & Editorial Caption */}
+      {/* Soft Bottom Warm-Charcoal Gradient for Caption & Control Readability */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[40%] bg-gradient-to-t from-[#121210]/88 via-[#121210]/38 to-transparent"
+      />
+
+      {/* Minimal Luxury Editorial Film HUD (Safely Clear of Left-Edge Ivory Fade) */}
+      <div className="pointer-events-none absolute inset-x-5 bottom-5 z-20 flex items-end justify-between gap-3 md:right-10 md:bottom-6 md:left-16">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-tech text-[8.5px] tracking-[0.2em] uppercase">
-            <span className="text-[#D4C3A3]/90">AL FAYED · FILM 01</span>
+            <span className="text-[#D4C3A3]/95">AL FAYED · FILM 01</span>
             <span aria-hidden="true" className="text-[#F5F2EB]/30">
               /
             </span>
-            <span className="tabular-nums text-[#F5F2EB]/60">
+            <span className="tabular-nums text-[#F5F2EB]/65">
               {formatTimecode(elapsedSec)} / {formatTimecode(durationSec)}
             </span>
           </div>
@@ -301,7 +302,7 @@ export function MarketingHeroVideo({
           </div>
         </div>
 
-        {/* Bottom-Right: Minimal Hairline Sound & Play/Pause Controls */}
+        {/* Minimal Hairline Sound & Play/Pause Controls */}
         <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 opacity-85 transition-opacity duration-300 group-hover:opacity-100">
           <button
             type="button"
@@ -370,7 +371,7 @@ export function MarketingHeroVideo({
       {/* Inset Cinema Playback Timeline Hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-4 bottom-2.5 z-20 h-[1.5px] overflow-hidden rounded-full bg-[#F5F2EB]/15 sm:inset-x-5"
+        className="pointer-events-none absolute inset-x-5 bottom-2.5 z-20 h-[1.5px] overflow-hidden rounded-full bg-[#F5F2EB]/15 md:right-10 md:left-16"
       >
         <div
           style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}

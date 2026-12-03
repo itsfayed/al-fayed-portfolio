@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowUpRight, Play } from "lucide-react";
+import { MarketingExpertiseSection } from "@/features/portfolio/MarketingExpertiseSection";
 import { CREATIVE_WORKS } from "@/data/creative-works";
 import {
   CAREERS_TIMELINE,
@@ -17,37 +18,6 @@ import { cn } from "@/lib/utils";
 interface MarketingTrackSectionsProps {
   onInspectCase: (entry: UnifiedCaseItem) => void;
 }
-
-const MARKETING_EXPERTISE = [
-  {
-    index: "01",
-    title: "Brand Positioning & Launches",
-    description:
-      "Market whitespace framing, editorial lookbooks, 4-piece collection line sheets, and structured launch visual grammar built to elevate product authority.",
-    tags: ["SHIFTS+ WW'26", "Lookbook Direction", "Collection Sheets"],
-  },
-  {
-    index: "02",
-    title: "Paid Social & B2B SaaS Growth",
-    description:
-      "Bento-grid conversion ads, 3-second direct-response Reels hooks, and B2B ERP sales films turning operational complexity into immediate clarity.",
-    tags: ["Meta Ads Systems", "Oakebase V3 ERP", "NextGen Voice"],
-  },
-  {
-    index: "03",
-    title: "Commercial Film & Creative Direction",
-    description:
-      "16:9 UI motion commercials, investigative archival documentary essays, and 9:16 narrative Reels engineered for retention and brand recall.",
-    tags: ["MONK Dossiers", "16:9 Commercials", "9:16 Narrative Reels"],
-  },
-] as const;
-
-const MARKETING_PROCESS = [
-  { step: "01", label: "Define", note: "Buyer friction & unit positioning" },
-  { step: "02", label: "Design", note: "Lookbooks & conversion key visuals" },
-  { step: "03", label: "Produce", note: "16:9 SaaS films & 9:16 Reels" },
-  { step: "04", label: "Deliver", note: "Paid social rollout & iteration" },
-] as const;
 
 const WORK_FILTERS: Array<{ id: "all" | CreativeCategory; label: string }> = [
   { id: "all", label: "All Works" },
@@ -83,78 +53,7 @@ export function MarketingTrackSections({
   return (
     <div>
       {/* PART 01 · EXPERTISE & PROCESS */}
-      <section
-        id="expertise"
-        className="scroll-mt-24 border-b border-[var(--border)] bg-[var(--surface)] py-16 sm:py-20"
-      >
-        <div className="editorial-container">
-          <div className="grid grid-cols-1 gap-6 border-b border-[var(--border)] pb-8 lg:grid-cols-[0.45fr_0.55fr] lg:items-end">
-            <div>
-              <span className="font-mono-tech text-[11px] font-medium tracking-[0.12em] text-[var(--ochre)] uppercase">
-                Part 01 · Expertise &amp; Capabilities
-              </span>
-              <h2 className="font-serif-display mt-2 text-4xl leading-[1.08] font-medium text-[var(--ink)] sm:text-5xl">
-                Strategy Paired With Editorial Craft
-              </h2>
-            </div>
-            <p className="text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-              Built from commercial grounding at United International University
-              and hands-on creative execution at Vector Dynamic—delivering launch
-              systems where typography, motion, and business logic pull together.
-            </p>
-          </div>
-
-          {/* 3 Editorial Capability Pillars */}
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {MARKETING_EXPERTISE.map((area) => (
-              <div
-                key={area.index}
-                className="flex flex-col justify-between border border-[var(--border)] bg-[var(--canvas)] p-7"
-              >
-                <div>
-                  <span className="font-mono-tech text-xs font-medium text-[var(--accent)]">
-                    {area.index}
-                  </span>
-                  <h3 className="font-serif-display mt-2.5 text-[26px] leading-snug font-semibold text-[var(--ink)]">
-                    {area.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {area.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-4">
-                  {area.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-mono-tech bg-[var(--surface)] px-2 py-0.5 text-[10px] text-[var(--ink-secondary)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Compact 4-Step Execution Sequence */}
-          <div className="mt-8 grid grid-cols-2 gap-px border border-[var(--border)] bg-[var(--border)] lg:grid-cols-4">
-            {MARKETING_PROCESS.map((item) => (
-              <div key={item.step} className="bg-[var(--canvas)] p-5">
-                <span className="font-mono-tech text-[10.5px] text-[var(--ochre)]">
-                  PROCESS {item.step}
-                </span>
-                <div className="font-serif-display mt-1 text-xl font-semibold text-[var(--ink)]">
-                  {item.label}
-                </div>
-                <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                  {item.note}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <MarketingExpertiseSection />
 
       {/* PART 02 · SELECTED WORK ARCHIVE */}
       <section

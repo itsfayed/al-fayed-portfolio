@@ -76,6 +76,15 @@
   font-size: clamp(4.1rem, 15.2vw, 13.5rem);
 }
 
+/* Left-aligned Display Name for Track 02 Asymmetric Hero */
+.hero-name-left {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+  font-size: clamp(3.3rem, 7.2vw, 6.2rem);
+}
+
 .hero-word-outline {
   color: transparent;
   -webkit-text-stroke: 1.6px var(--ink);

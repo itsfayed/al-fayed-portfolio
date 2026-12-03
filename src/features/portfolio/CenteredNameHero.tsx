@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, FileText, FolderKanban } from "lucide-react";
 import { MarketingHeroVideo } from "@/features/portfolio/MarketingHeroVideo";
 import type { PracticeTrack } from "@/types/portfolio";
@@ -19,11 +20,14 @@ interface CenteredNameHeroProps {
   pausedByOverlay?: boolean;
 }
 
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export function CenteredNameHero({
   activeTrack,
   onSelectTrack,
   pausedByOverlay = false,
 }: CenteredNameHeroProps) {
+  const prefersReduced = useReducedMotion();
   const isFinance = activeTrack === "finance-fintech";
 
   const roleHeading = isFinance
@@ -38,7 +42,7 @@ export function CenteredNameHero({
     <section
       className={cn(
         "relative overflow-hidden border-b border-[var(--border)] bg-[var(--canvas)]",
-        isFinance ? "pt-6 pb-8 sm:pt-10 sm:pb-0" : "pt-4 pb-8 md:pt-0 md:pb-0"
+        isFinance ? "pt-6 pb-8 sm:pt-10 sm:pb-0" : "md:min-h-[620px] lg:h-[660px]"
       )}
     >
       {/* Accessible H1 for SEO & Screen Readers */}
@@ -157,67 +161,98 @@ export function CenteredNameHero({
           </div>
         </div>
       ) : (
-        <div className="editorial-container relative flex flex-col justify-between md:h-[630px] lg:h-[670px]">
-          {/* Layer 1 (z-10): Hero-Adjusted Center Video Stage with Feathered Horizontal Edges */}
-          <div className="relative z-10 flex justify-center pt-5 md:pointer-events-auto md:absolute md:inset-y-0 md:left-1/2 md:z-10 md:-translate-x-1/2 md:items-center md:justify-center md:pt-0">
-            <MarketingHeroVideo pausedByOverlay={pausedByOverlay} />
-          </div>
-
-          {/* Layer 2 (z-20 pointer-events-none): Translucent Shadow Wordmark Rendered OVER the Video */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-2 z-20 flex items-center justify-center text-center select-none sm:top-5 md:top-7"
+        <div className="editorial-container relative grid grid-cols-1 items-center gap-8 py-6 md:h-[620px] md:grid-cols-[0.88fr_1.12fr] md:gap-0 md:py-0 lg:h-[660px]">
+          {/* Left Column: Left-Aligned Name, Positioning, CTAs & Social Pills */}
+          <motion.div
+            initial={prefersReduced ? undefined : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE }}
+            className="relative z-20 flex flex-col justify-center md:py-10 md:pr-6"
           >
-            <div className="hero-giant-name tracking-[-0.03em] whitespace-nowrap uppercase">
-              <span className="hero-word-shadow-outline mr-2 sm:mr-4">AL</span>
-              <span className="hero-word-shadow-fill">FAYED</span>
-            </div>
-          </div>
-
-          {/* Layer 3 (z-30): Left Role Copy & Right Channel Pills Framing the Center Video */}
-          <div className="relative z-30 mt-6 grid grid-cols-1 gap-8 md:pointer-events-none md:mt-0 md:h-full md:grid-cols-[0.82fr_1.16fr_0.82fr] md:items-end md:gap-4 md:pb-10">
-            {/* Bottom-Left: Role & Primary CTA */}
-            <div className="order-1 pb-2 md:pointer-events-auto md:pb-0">
-              <span className="font-mono-tech block text-[10.5px] font-medium tracking-[0.12em] text-[var(--ochre)] uppercase">
+            <div className="inline-flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+              <span className="font-mono-tech text-[10.5px] font-medium tracking-[0.14em] text-[var(--ochre)] uppercase">
                 Track 02 · Marketing &amp; Creatives
               </span>
-              <h2 className="font-serif-display mt-1.5 text-3xl leading-[1.08] font-semibold text-[var(--ink)] sm:text-[34px]">
-                {roleHeading}
-              </h2>
-              <p className="mt-2.5 max-w-[320px] text-sm leading-relaxed text-[var(--ink-secondary)]">
-                {roleSummary}
-              </p>
-
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <a
-                  href="#selected-work"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-xs font-semibold text-[var(--ivory-on-dark)] transition-colors hover:bg-[var(--accent)]"
-                >
-                  <span>Explore Works</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => onSelectTrack("finance-fintech")}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline"
-                >
-                  <span>Finance Track</span>
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                </button>
-              </div>
             </div>
 
-            {/* Desktop Center Spacer Passing Pointer Events Through to Layer 1 Video */}
-            <div aria-hidden="true" className="hidden md:order-2 md:block" />
+            {/* Left-Side Hero Display Name */}
+            <div className="hero-name-left group/name mt-2.5 flex flex-wrap items-baseline whitespace-nowrap uppercase select-none">
+              <motion.span
+                initial={
+                  prefersReduced
+                    ? undefined
+                    : { opacity: 0, x: -12, filter: "blur(4px)" }
+                }
+                animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.45, ease: EASE }}
+                className="hero-word-outline mr-2.5 transition-transform duration-500 ease-out group-hover/name:-translate-x-0.5 sm:mr-3"
+              >
+                AL
+              </motion.span>
+              <motion.span
+                initial={
+                  prefersReduced
+                    ? undefined
+                    : { opacity: 0, x: 10, filter: "blur(4px)" }
+                }
+                animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.48, delay: 0.06, ease: EASE }}
+                className="text-[var(--ink)] transition-transform duration-500 ease-out group-hover/name:translate-x-0.5"
+              >
+                FAYED
+              </motion.span>
+            </div>
 
-            {/* Bottom-Right: Clean Pill Action Stack */}
-            <div className="order-2 flex flex-col items-stretch gap-2.5 pb-2 sm:grid sm:grid-cols-2 md:pointer-events-auto md:order-3 md:flex md:flex-col md:items-end md:pb-0">
+            <h2 className="font-serif-display mt-4 text-3xl leading-[1.08] font-semibold text-[var(--ink)] sm:text-[36px]">
+              {roleHeading}
+            </h2>
+            <p className="mt-2.5 max-w-[400px] text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15px]">
+              {roleSummary}
+            </p>
+
+            {/* Primary CTA Row */}
+            <div className="mt-6 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#selected-work"
+                className="group/cta inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-xs font-semibold text-[var(--ivory-on-dark)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--accent)]"
+              >
+                <span>Explore Works</span>
+                <span
+                  aria-hidden="true"
+                  className="relative inline-flex h-3.5 w-3.5 items-center justify-center overflow-hidden"
+                >
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover/cta:translate-x-3.5 group-hover/cta:-translate-y-3.5"
+                    strokeWidth={1.75}
+                  />
+                  <ArrowUpRight
+                    className="absolute h-3.5 w-3.5 -translate-x-3.5 translate-y-3.5 transition-transform duration-300 ease-out group-hover/cta:translate-x-0 group-hover/cta:translate-y-0"
+                    strokeWidth={1.75}
+                  />
+                </span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => onSelectTrack("finance-fintech")}
+                className="group/track inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline"
+              >
+                <span>Finance Track</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover/track:translate-x-1"
+                  strokeWidth={1.75}
+                />
+              </button>
+            </div>
+
+            {/* Clean Horizontal Channel Pills Along Bottom-Left */}
+            <div className="mt-7 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-5">
               <a
                 href={CONTACT.linkedinHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-between gap-3 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(21,21,19,0.04)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:min-w-[175px]"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(21,21,19,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <span>LinkedIn</span>
                 <ArrowUpRight className="h-3 w-3 opacity-60" />
@@ -227,7 +262,7 @@ export function CenteredNameHero({
                 href={CONTACT.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-between gap-3 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(21,21,19,0.04)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:min-w-[175px]"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(21,21,19,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <span>WhatsApp</span>
                 <ArrowUpRight className="h-3 w-3 opacity-60" />
@@ -237,7 +272,7 @@ export function CenteredNameHero({
                 href={CONTACT.githubHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-between gap-3 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(21,21,19,0.04)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:min-w-[175px]"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(21,21,19,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <span>GitHub</span>
                 <ArrowUpRight className="h-3 w-3 opacity-60" />
@@ -245,12 +280,17 @@ export function CenteredNameHero({
 
               <Link
                 href="/cv?track=marketing"
-                className="inline-flex items-center justify-between gap-3 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(21,21,19,0.04)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:min-w-[175px]"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(21,21,19,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
                 <span>Marketing CV</span>
                 <ArrowUpRight className="h-3 w-3 opacity-60" />
               </Link>
             </div>
+          </motion.div>
+
+          {/* Right Column: Wider Seamless Background-Dissolved Video Stage */}
+          <div className="relative z-10 w-full md:-mr-8 md:h-[620px] lg:-mr-12 lg:h-[660px]">
+            <MarketingHeroVideo pausedByOverlay={pausedByOverlay} />
           </div>
         </div>
       )}
