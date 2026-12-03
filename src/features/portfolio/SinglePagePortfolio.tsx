@@ -44,6 +44,7 @@ export function SinglePagePortfolio({
         <CenteredNameHero
           activeTrack={activeTrack}
           onSelectTrack={handleSelectTrack}
+          pausedByOverlay={Boolean(modalEntry)}
         />
 
         <AnimatePresence mode="wait" initial={false}>
@@ -55,10 +56,7 @@ export function SinglePagePortfolio({
             transition={{ duration: 0.25, ease: EASE }}
           >
             {activeTrack === "marketing" ? (
-              <MarketingTrackSections
-                onInspectCase={setModalEntry}
-                isPreviewOpen={Boolean(modalEntry)}
-              />
+              <MarketingTrackSections onInspectCase={setModalEntry} />
             ) : (
               <FinanceTrackSections onInspectCase={setModalEntry} />
             )}

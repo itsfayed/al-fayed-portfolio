@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, FileText, FolderKanban } from "lucide-react";
+import { MarketingHeroVideo } from "@/features/portfolio/MarketingHeroVideo";
 import type { PracticeTrack } from "@/types/portfolio";
 import {
   CONTACT,
@@ -10,15 +11,18 @@ import {
   HERO_CUTOUT_PORTRAIT,
   THESIS_PDF_HREF,
 } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 interface CenteredNameHeroProps {
   activeTrack: PracticeTrack;
   onSelectTrack: (track: PracticeTrack) => void;
+  pausedByOverlay?: boolean;
 }
 
 export function CenteredNameHero({
   activeTrack,
   onSelectTrack,
+  pausedByOverlay = false,
 }: CenteredNameHeroProps) {
   const isFinance = activeTrack === "finance-fintech";
 
@@ -50,8 +54,13 @@ export function CenteredNameHero({
           </div>
         </div>
 
-        {/* Desktop 3-Column Stage: Left Positioning | Center Cutout PNG | Right Channel Pills */}
-        <div className="relative z-10 mt-2 grid grid-cols-1 items-end gap-8 md:-mt-20 md:grid-cols-[0.85fr_1.15fr_0.85fr] md:gap-4 lg:-mt-28">
+        {/* Desktop 3-Column Stage: Left Positioning | Center Visual (PNG on Finance / Cinema Reel on Marketing) | Right Channel Pills */}
+        <div
+          className={cn(
+            "relative z-10 mt-2 grid grid-cols-1 items-end gap-8 md:grid-cols-[0.85fr_1.15fr_0.85fr] md:gap-4",
+            isFinance ? "md:-mt-20 lg:-mt-28" : "md:-mt-4 lg:-mt-6"
+          )}
+        >
           {/* Bottom-Left: Role & Primary CTA */}
           <div className="order-2 pb-2 md:order-1 md:pb-12">
             <span className="font-mono-tech block text-[10.5px] font-medium tracking-[0.12em] text-[var(--ochre)] uppercase">
@@ -90,19 +99,25 @@ export function CenteredNameHero({
             </div>
           </div>
 
-          {/* Center Foreground: Exact Untouched Transparent Waistcoat PNG Portrait */}
-          <div className="order-1 mx-auto flex w-full max-w-[360px] items-end justify-center sm:max-w-[400px] md:order-2 md:max-w-[440px]">
-            <Image
-              src={HERO_CUTOUT_PORTRAIT}
-              alt="Al Fayed in white collared shirt and charcoal waistcoat"
-              width={682}
-              height={1024}
-              priority
-              unoptimized
-              sizes="(max-width: 768px) 85vw, 440px"
-              className="h-auto max-h-[430px] w-auto object-contain object-bottom drop-shadow-[0_18px_28px_rgba(21,21,19,0.1)] sm:max-h-[490px] lg:max-h-[550px]"
-            />
-          </div>
+          {/* Center Foreground: Waistcoat Cutout PNG on Finance Track | Sound-On 9:16 Cinema Reel on Marketing Track */}
+          {isFinance ? (
+            <div className="order-1 mx-auto flex w-full max-w-[360px] items-end justify-center sm:max-w-[400px] md:order-2 md:max-w-[440px]">
+              <Image
+                src={HERO_CUTOUT_PORTRAIT}
+                alt="Al Fayed in white collared shirt and charcoal waistcoat"
+                width={682}
+                height={1024}
+                priority
+                unoptimized
+                sizes="(max-width: 768px) 85vw, 440px"
+                className="h-auto max-h-[430px] w-auto object-contain object-bottom drop-shadow-[0_18px_28px_rgba(21,21,19,0.1)] sm:max-h-[490px] lg:max-h-[550px]"
+              />
+            </div>
+          ) : (
+            <div className="order-1 mx-auto flex w-full items-end justify-center pb-2 md:order-2 md:pb-8">
+              <MarketingHeroVideo pausedByOverlay={pausedByOverlay} />
+            </div>
+          )}
 
           {/* Bottom-Right: Clean Pill Action Stack (Attachment 1 Rhythm) */}
           <div className="order-3 flex flex-col items-stretch gap-2.5 pb-2 sm:grid sm:grid-cols-2 md:flex md:flex-col md:items-end md:pb-12">
