@@ -13,17 +13,24 @@ interface MarketingHeroVideoProps {
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const WELCOME_PHRASES = [
+const EDITORIAL_CAPTIONS = [
   "Welcome here.",
-  "Step into the creative cut.",
-  "Brand craft built to stand out.",
+  "Direction & Craft.",
+  "The creative cut.",
 ] as const;
 
-const EQ_BARS = [
-  { id: 0, peak: 11, duration: 0.62, delay: 0 },
-  { id: 1, peak: 15, duration: 0.48, delay: 0.14 },
-  { id: 2, peak: 9, duration: 0.7, delay: 0.26 },
+const AUDIO_LEVEL_BARS = [
+  { id: 0, peak: 9, duration: 0.68, delay: 0 },
+  { id: 1, peak: 12, duration: 0.54, delay: 0.16 },
+  { id: 2, peak: 7, duration: 0.76, delay: 0.3 },
 ] as const;
+
+function formatTimecode(seconds: number): string {
+  const whole = Math.max(0, Math.floor(seconds));
+  const mins = Math.floor(whole / 60);
+  const secs = whole % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
 
 export function MarketingHeroVideo({
   pausedByOverlay = false,
@@ -40,7 +47,9 @@ export function MarketingHeroVideo({
   const [isMuted, setIsMuted] = useState(false);
   const [needsGestureForSound, setNeedsGestureForSound] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const [durationSec, setDurationSec] = useState(8);
+  const [captionIdx, setCaptionIdx] = useState(0);
 
   // Attempt immediate unmuted playback; fall back cleanly to muted + first-gesture unmute if autoplay blocks audio
   useEffect(() => {
@@ -135,7 +144,7 @@ export function MarketingHeroVideo({
     return () => observer.disconnect();
   }, [pausedByOverlay]);
 
-  // Pause hero video immediately when a case-study modal opens so audio never overlaps
+  // Pause hero film immediately when a case-study modal opens so audio never overlaps
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -146,12 +155,12 @@ export function MarketingHeroVideo({
     }
   }, [pausedByOverlay]);
 
-  // Cycle floating kinetic welcome phrases every 3.2s
+  // Cycle curated editorial caption softly every 4.0s
   useEffect(() => {
     if (prefersReduced) return;
     const timer = window.setInterval(() => {
-      setPhraseIdx((prev) => (prev + 1) % WELCOME_PHRASES.length);
-    }, 3200);
+      setCaptionIdx((prev) => (prev + 1) % EDITORIAL_CAPTIONS.length);
+    }, 4000);
     return () => window.clearInterval(timer);
   }, [prefersReduced]);
 
@@ -205,20 +214,22 @@ export function MarketingHeroVideo({
     handleTogglePlay();
   }
 
-  const activePhrase =
-    WELCOME_PHRASES[phraseIdx % WELCOME_PHRASES.length] ?? WELCOME_PHRASES[0];
+  const activeCaption =
+    EDITORIAL_CAPTIONS[captionIdx % EDITORIAL_CAPTIONS.length] ??
+    EDITORIAL_CAPTIONS[0];
 
   return (
     <motion.div
       ref={frameRef}
       initial={prefersReduced ? undefined : { opacity: 0, scale: 0.985 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.42, ease: EASE }}
+      transition={{ duration: 0.5, ease: EASE }}
       className={cn(
-        "hero-video-feather relative aspect-[9/16] w-full max-w-[330px] overflow-hidden rounded-[18px] bg-[var(--obsidian)] shadow-[0_22px_48px_-20px_rgba(21,21,19,0.28)] md:h-full md:w-auto md:max-w-none md:rounded-none md:bg-transparent md:shadow-none",
+        "group relative aspect-[9/16] w-full max-w-[304px] overflow-hidden rounded-[14px] border border-[rgba(21,21,19,0.16)] bg-[#141412] shadow-[0_32px_68px_-24px_rgba(21,21,19,0.36),0_8px_20px_-10px_rgba(21,21,19,0.16)] transition-shadow duration-500 hover:shadow-[0_38px_78px_-24px_rgba(21,21,19,0.44),0_12px_24px_-12px_rgba(21,21,19,0.2)] sm:max-w-[320px] md:h-[90%] md:w-auto md:max-w-none",
         className
       )}
     >
+      {/* Portrait Campaign Film Surface (9:16) with Restrained Push-In & Optical Grade */}
       <video
         ref={videoRef}
         src={MARKETING_WELCOME_VIDEO}
@@ -233,68 +244,107 @@ export function MarketingHeroVideo({
           const vid = e.currentTarget;
           if (vid.duration && Number.isFinite(vid.duration)) {
             setProgress((vid.currentTime / vid.duration) * 100);
+            const wholeDur = Math.max(1, Math.round(vid.duration));
+            setDurationSec((prev) => (prev === wholeDur ? prev : wholeDur));
           }
+          const wholeSec = Math.floor(vid.currentTime);
+          setElapsedSec((prev) => (prev === wholeSec ? prev : wholeSec));
         }}
-        className="h-full w-full cursor-pointer object-cover object-top"
+        className="h-full w-full cursor-pointer object-cover object-[50%_15%] contrast-[1.03] saturate-[0.94] brightness-[0.98] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none group-hover:scale-[1.022] group-hover:contrast-[1.05] group-hover:saturate-[0.98] group-hover:brightness-100"
       />
 
-      {/* Soft Bottom Vignette Only — Keeps Face & Shadow Name Overlay Pure */}
+      {/* Subtle Optical Vignette & Inner Editorial Rim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/80 via-black/35 to-transparent"
+        className="hero-film-vignette pointer-events-none absolute inset-0 z-10 rounded-[14px] ring-1 ring-inset ring-[#F5F2EB]/14 transition-all duration-500 group-hover:ring-[#D4C3A3]/35"
       />
 
-      {/* Lower Cinema HUD Anchored Inside Safe Central Feathered Zone */}
-      <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex flex-col gap-2 md:inset-x-12 md:bottom-5">
-        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
-          {/* LIVE REEL Badge with Animated Audio Equalizer Bars */}
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono-tech text-[9px] tracking-[0.1em] text-[#f5f2eb] uppercase backdrop-blur-sm">
-            <span className="flex h-3 items-end gap-[2px]" aria-hidden="true">
-              {EQ_BARS.map((bar) =>
-                isPlaying && !isMuted && !prefersReduced ? (
-                  <motion.span
-                    key={bar.id}
-                    animate={{ height: [3, bar.peak, 4] }}
-                    transition={{
-                      duration: bar.duration,
-                      delay: bar.delay,
-                      repeat: Infinity,
-                      repeatType: "mirror",
-                      ease: "easeInOut",
-                    }}
-                    className="w-[2px] rounded-full bg-[#b8a581]"
-                  />
-                ) : (
-                  <span
-                    key={bar.id}
-                    className="h-[4px] w-[2px] rounded-full bg-[#b8a581]/70"
-                  />
-                )
-              )}
-            </span>
-            <span>LIVE REEL</span>
-          </span>
+      {/* Subtle Atmospheric Top Shade Beneath Hero Shadow Wordmark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-20 bg-gradient-to-b from-[#121210]/22 to-transparent"
+      />
 
+      {/* Refined Multi-Stop Bottom Gradient for Crisp Caption & Control Legibility */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[44%] bg-gradient-to-t from-[#121210]/92 via-[#121210]/45 to-transparent"
+      />
+
+      {/* Minimal Luxury Editorial Film HUD */}
+      <div className="pointer-events-none absolute inset-x-4 bottom-5 z-20 flex items-end justify-between gap-3 sm:inset-x-5 sm:bottom-6">
+        {/* Bottom-Left: Curated Director Label, Timecode & Editorial Caption */}
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono-tech text-[8.5px] tracking-[0.2em] uppercase">
+            <span className="text-[#D4C3A3]/90">AL FAYED · FILM 01</span>
+            <span aria-hidden="true" className="text-[#F5F2EB]/30">
+              /
+            </span>
+            <span className="tabular-nums text-[#F5F2EB]/60">
+              {formatTimecode(elapsedSec)} / {formatTimecode(durationSec)}
+            </span>
+          </div>
+
+          <div className="mt-1 min-h-[1.35rem] overflow-hidden">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p
+                key={activeCaption}
+                initial={prefersReduced ? undefined : { opacity: 0, y: 5 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReduced ? undefined : { opacity: 0, y: -5 }}
+                transition={{ duration: 0.34, ease: EASE }}
+                className="font-serif-display truncate text-[16px] leading-tight font-normal tracking-[0.015em] text-[#F5F2EB] sm:text-[18px]"
+              >
+                {activeCaption}
+              </motion.p>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Bottom-Right: Minimal Hairline Sound & Play/Pause Controls */}
+        <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 opacity-85 transition-opacity duration-300 group-hover:opacity-100">
           <button
             type="button"
             onClick={handleToggleSound}
-            aria-label={isMuted ? "Unmute hero video" : "Mute hero video"}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-mono-tech text-[9px] tracking-[0.06em] uppercase backdrop-blur-sm transition-colors",
-              isMuted
-                ? "animate-pulse border-[#b8a581] bg-[#b8a581]/95 font-semibold text-[#141412] hover:bg-[#cbb893]"
-                : "border-white/20 bg-black/55 text-[#f5f2eb] hover:border-white/50"
-            )}
+            aria-label={isMuted ? "Unmute film" : "Mute film"}
+            className="inline-flex h-7 items-center gap-1.5 rounded-full border border-[#F5F2EB]/20 bg-[#141412]/50 px-2.5 text-[#F5F2EB] backdrop-blur-md transition-all duration-300 hover:border-[#D4C3A3]/60 hover:bg-[#141412]/75"
           >
             {isMuted ? (
               <>
-                <VolumeX className="h-2.5 w-2.5" />
-                <span>Tap for Sound</span>
+                <VolumeX className="h-3 w-3 text-[#D4C3A3]" strokeWidth={1.65} />
+                <span className="font-mono-tech text-[8.5px] tracking-[0.14em] text-[#F5F2EB]/90 uppercase">
+                  Sound
+                </span>
               </>
             ) : (
               <>
-                <Volume2 className="h-2.5 w-2.5 text-[#9ed1b0]" />
-                <span>Sound On</span>
+                <Volume2 className="h-3 w-3 text-[#D4C3A3]" strokeWidth={1.65} />
+                <span
+                  className="flex h-3 items-end gap-[2px]"
+                  aria-hidden="true"
+                >
+                  {AUDIO_LEVEL_BARS.map((bar) =>
+                    isPlaying && !prefersReduced ? (
+                      <motion.span
+                        key={bar.id}
+                        animate={{ height: [3, bar.peak, 4] }}
+                        transition={{
+                          duration: bar.duration,
+                          delay: bar.delay,
+                          repeat: Infinity,
+                          repeatType: "mirror",
+                          ease: "easeInOut",
+                        }}
+                        className="w-[1.5px] rounded-full bg-[#D4C3A3]"
+                      />
+                    ) : (
+                      <span
+                        key={bar.id}
+                        className="h-[4px] w-[1.5px] rounded-full bg-[#D4C3A3]/75"
+                      />
+                    )
+                  )}
+                </span>
               </>
             )}
           </button>
@@ -302,55 +352,29 @@ export function MarketingHeroVideo({
           <button
             type="button"
             onClick={handleTogglePlay}
-            aria-label={isPlaying ? "Pause hero video" : "Play hero video"}
-            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-black/55 text-[#f5f2eb] backdrop-blur-sm transition-colors hover:border-white/50"
+            aria-label={isPlaying ? "Pause film" : "Play film"}
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#F5F2EB]/20 bg-[#141412]/50 text-[#F5F2EB] backdrop-blur-md transition-all duration-300 hover:border-[#D4C3A3]/60 hover:bg-[#141412]/75"
           >
             {isPlaying ? (
-              <Pause className="h-2.5 w-2.5" />
+              <Pause className="h-3 w-3" strokeWidth={1.65} />
             ) : (
-              <Play className="h-2.5 w-2.5 fill-current" />
+              <Play
+                className="h-3 w-3 translate-x-[0.5px] fill-current"
+                strokeWidth={1.65}
+              />
             )}
           </button>
         </div>
-
-        {/* Small Kinetic Editorial Welcome Phrase */}
-        <div>
-          <span className="font-mono-tech block text-[8.5px] tracking-[0.14em] text-[#d4bf96] uppercase">
-            AL FAYED · STUDIO
-          </span>
-          <div className="mt-0.5 min-h-[1.35rem] overflow-hidden">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.p
-                key={activePhrase}
-                initial={
-                  prefersReduced
-                    ? undefined
-                    : { opacity: 0, y: 7, filter: "blur(4px)" }
-                }
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={
-                  prefersReduced
-                    ? undefined
-                    : { opacity: 0, y: -7, filter: "blur(4px)" }
-                }
-                transition={{ duration: 0.26, ease: EASE }}
-                className="font-serif-display text-[17px] leading-tight font-normal tracking-wide text-white"
-              >
-                {activePhrase}
-              </motion.p>
-            </AnimatePresence>
-          </div>
-        </div>
       </div>
 
-      {/* Slim Burnished-Ochre Playback Progress Hairline */}
+      {/* Inset Cinema Playback Timeline Hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2px] bg-white/15 md:inset-x-10"
+        className="pointer-events-none absolute inset-x-4 bottom-2.5 z-20 h-[1.5px] overflow-hidden rounded-full bg-[#F5F2EB]/15 sm:inset-x-5"
       >
         <div
           style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
-          className="h-full bg-[#b8a581] transition-[width] duration-150 ease-linear"
+          className="h-full bg-[#D4C3A3] transition-[width] duration-150 ease-linear"
         />
       </div>
     </motion.div>

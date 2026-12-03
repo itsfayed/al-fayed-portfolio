@@ -106,24 +106,9 @@
   text-shadow: 0 14px 34px rgba(21, 21, 19, 0.42);
 }
 
-/* Feather horizontal edges on md+ so the 9:16 video melts into Warm Ivory */
-@media (min-width: 768px) {
-  .hero-video-feather {
-    mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      black 12%,
-      black 88%,
-      transparent 100%
-    );
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      black 12%,
-      black 88%,
-      transparent 100%
-    );
-  }
+/* Subtle optical lens vignette for the Track 02 editorial hero film plate */
+.hero-film-vignette {
+  box-shadow: inset 0 0 48px rgba(18, 18, 16, 0.28);
 }
 
 /* Footer Architectural Wordmark */
