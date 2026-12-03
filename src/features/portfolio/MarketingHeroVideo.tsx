@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 interface MarketingHeroVideoProps {
   pausedByOverlay?: boolean;
+  className?: string;
 }
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -26,6 +27,7 @@ const EQ_BARS = [
 
 export function MarketingHeroVideo({
   pausedByOverlay = false,
+  className,
 }: MarketingHeroVideoProps) {
   const prefersReduced = useReducedMotion();
   const frameRef = useRef<HTMLDivElement>(null);
@@ -209,10 +211,13 @@ export function MarketingHeroVideo({
   return (
     <motion.div
       ref={frameRef}
-      initial={prefersReduced ? undefined : { opacity: 0, y: 14, scale: 0.985 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.4, ease: EASE }}
-      className="relative aspect-[9/16] w-full max-w-[270px] overflow-hidden rounded-[20px] border border-[var(--border-strong)] bg-[var(--obsidian)] shadow-[0_26px_54px_-18px_rgba(21,21,19,0.3)] sm:max-w-[295px] lg:max-w-[312px]"
+      initial={prefersReduced ? undefined : { opacity: 0, scale: 0.985 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.42, ease: EASE }}
+      className={cn(
+        "hero-video-feather relative aspect-[9/16] w-full max-w-[330px] overflow-hidden rounded-[18px] bg-[var(--obsidian)] shadow-[0_22px_48px_-20px_rgba(21,21,19,0.28)] md:h-full md:w-auto md:max-w-none md:rounded-none md:bg-transparent md:shadow-none",
+        className
+      )}
     >
       <video
         ref={videoRef}
@@ -233,44 +238,43 @@ export function MarketingHeroVideo({
         className="h-full w-full cursor-pointer object-cover object-top"
       />
 
-      {/* Bottom Vignette Only — Keeps Face & Wardrobe Unobstructed */}
+      {/* Soft Bottom Vignette Only — Keeps Face & Shadow Name Overlay Pure */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/80 via-black/30 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/80 via-black/35 to-transparent"
       />
 
-      {/* Top Overlay Micro Controls */}
-      <div className="absolute inset-x-3 top-3 z-10 flex items-center justify-between gap-1.5">
-        {/* LIVE REEL Badge with Animated Audio Equalizer Bars */}
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono-tech text-[9px] tracking-[0.1em] text-[#f5f2eb] uppercase backdrop-blur-sm">
-          <span className="flex h-3 items-end gap-[2px]" aria-hidden="true">
-            {EQ_BARS.map((bar) =>
-              isPlaying && !isMuted && !prefersReduced ? (
-                <motion.span
-                  key={bar.id}
-                  animate={{ height: [3, bar.peak, 4] }}
-                  transition={{
-                    duration: bar.duration,
-                    delay: bar.delay,
-                    repeat: Infinity,
-                    repeatType: "mirror",
-                    ease: "easeInOut",
-                  }}
-                  className="w-[2px] rounded-full bg-[#b8a581]"
-                />
-              ) : (
-                <span
-                  key={bar.id}
-                  className="h-[4px] w-[2px] rounded-full bg-[#b8a581]/70"
-                />
-              )
-            )}
+      {/* Lower Cinema HUD Anchored Inside Safe Central Feathered Zone */}
+      <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 flex flex-col gap-2 md:inset-x-12 md:bottom-5">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
+          {/* LIVE REEL Badge with Animated Audio Equalizer Bars */}
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono-tech text-[9px] tracking-[0.1em] text-[#f5f2eb] uppercase backdrop-blur-sm">
+            <span className="flex h-3 items-end gap-[2px]" aria-hidden="true">
+              {EQ_BARS.map((bar) =>
+                isPlaying && !isMuted && !prefersReduced ? (
+                  <motion.span
+                    key={bar.id}
+                    animate={{ height: [3, bar.peak, 4] }}
+                    transition={{
+                      duration: bar.duration,
+                      delay: bar.delay,
+                      repeat: Infinity,
+                      repeatType: "mirror",
+                      ease: "easeInOut",
+                    }}
+                    className="w-[2px] rounded-full bg-[#b8a581]"
+                  />
+                ) : (
+                  <span
+                    key={bar.id}
+                    className="h-[4px] w-[2px] rounded-full bg-[#b8a581]/70"
+                  />
+                )
+              )}
+            </span>
+            <span>LIVE REEL</span>
           </span>
-          <span>LIVE REEL</span>
-        </span>
 
-        {/* Sound Toggle & Compact Play/Pause Controls */}
-        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={handleToggleSound}
@@ -308,41 +312,41 @@ export function MarketingHeroVideo({
             )}
           </button>
         </div>
-      </div>
 
-      {/* Small Floating Kinetic Welcome Text Motion (Bottom-Left) */}
-      <div className="pointer-events-none absolute right-4 bottom-3.5 left-4 z-10">
-        <span className="font-mono-tech block text-[8.5px] tracking-[0.14em] text-[#d4bf96] uppercase">
-          AL FAYED · STUDIO
-        </span>
-        <div className="mt-0.5 min-h-[1.35rem] overflow-hidden">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.p
-              key={activePhrase}
-              initial={
-                prefersReduced
-                  ? undefined
-                  : { opacity: 0, y: 7, filter: "blur(4px)" }
-              }
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={
-                prefersReduced
-                  ? undefined
-                  : { opacity: 0, y: -7, filter: "blur(4px)" }
-              }
-              transition={{ duration: 0.26, ease: EASE }}
-              className="font-serif-display text-[17px] leading-tight font-normal tracking-wide text-white"
-            >
-              {activePhrase}
-            </motion.p>
-          </AnimatePresence>
+        {/* Small Kinetic Editorial Welcome Phrase */}
+        <div>
+          <span className="font-mono-tech block text-[8.5px] tracking-[0.14em] text-[#d4bf96] uppercase">
+            AL FAYED · STUDIO
+          </span>
+          <div className="mt-0.5 min-h-[1.35rem] overflow-hidden">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p
+                key={activePhrase}
+                initial={
+                  prefersReduced
+                    ? undefined
+                    : { opacity: 0, y: 7, filter: "blur(4px)" }
+                }
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={
+                  prefersReduced
+                    ? undefined
+                    : { opacity: 0, y: -7, filter: "blur(4px)" }
+                }
+                transition={{ duration: 0.26, ease: EASE }}
+                className="font-serif-display text-[17px] leading-tight font-normal tracking-wide text-white"
+              >
+                {activePhrase}
+              </motion.p>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
 
       {/* Slim Burnished-Ochre Playback Progress Hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2.5px] bg-white/15"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2px] bg-white/15 md:inset-x-10"
       >
         <div
           style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
