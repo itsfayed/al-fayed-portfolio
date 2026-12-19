@@ -1,13 +1,6 @@
 "use client";
 
-import type { MouseEvent } from "react";
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import type { FinanceMandate } from "@/types/portfolio";
 
@@ -18,7 +11,202 @@ interface FinanceMandateCardProps {
 }
 
 const CARD_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const METRIC_STAGGER_DELAYS = ["0ms", "55ms", "110ms"] as const;
+
+function ProjectVisualPlate({ slug }: { slug: string }) {
+  switch (slug) {
+    case "goldkinen-private-equity":
+      return (
+        <div className="relative flex h-[136px] flex-col justify-between overflow-hidden bg-[var(--obsidian)] p-4 text-[var(--ivory-on-dark)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono-tech text-[10px] tracking-[0.08em] text-[#b8a581] uppercase">
+              PE valuation case
+            </span>
+            <span className="rounded-full bg-[#2f4538] px-2.5 py-0.5 font-mono-tech text-[9.5px] font-medium text-[#b9dec5]">
+              Invest, w/ conditions
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 border-t border-white/10 pt-3">
+            <div>
+              <span className="font-mono-tech block text-[9.5px] text-[#a8a499] uppercase">
+                Base MOIC
+              </span>
+              <span className="font-serif-display text-2xl font-semibold text-white">
+                3.88x
+              </span>
+            </div>
+            <div>
+              <span className="font-mono-tech block text-[9.5px] text-[#a8a499] uppercase">
+                Modelled IRR
+              </span>
+              <span className="font-serif-display text-2xl font-semibold text-[#9ed1b0]">
+                40.3%
+              </span>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "dse-bank-nbfi-screening":
+      return (
+        <div className="relative flex h-[136px] flex-col justify-between overflow-hidden bg-[#e7eee9] p-4 text-[var(--ink)]">
+          <div className="flex items-center justify-between">
+            <span className="font-mono-tech text-[10px] font-medium tracking-[0.08em] text-[var(--accent)] uppercase">
+              30-firm screen
+            </span>
+            <span className="font-mono-tech text-[10px] text-[var(--ink-muted)]">
+              DSE · Amarstock
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { val: "15", lbl: "Banks" },
+              { val: "15", lbl: "NBFIs" },
+              { val: "3", lbl: "Turnaround" },
+            ].map((item) => (
+              <div
+                key={item.lbl}
+                className="rounded-xl bg-[var(--surface)]/90 px-2.5 py-2 text-center shadow-2xs"
+              >
+                <span className="font-serif-display block text-xl leading-none font-semibold text-[var(--accent)]">
+                  {item.val}
+                </span>
+                <span className="font-mono-tech mt-1 block text-[9px] text-[var(--ink-muted)] uppercase">
+                  {item.lbl}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+
+    case "edtech-financial-model":
+      return (
+        <div className="relative flex h-[136px] flex-col justify-between overflow-hidden bg-[#ece6da] p-4 text-[var(--ink)]">
+          <div className="flex items-center justify-between">
+            <span className="font-mono-tech text-[10px] font-medium tracking-[0.08em] text-[var(--ochre)] uppercase">
+              3–5 year scenarios
+            </span>
+            <span className="font-mono-tech text-[10px] text-[var(--ink-muted)]">
+              Break-even model
+            </span>
+          </div>
+          <div className="flex items-end gap-2.5 pt-2">
+            {[
+              { label: "Conservative", h: "h-8", color: "bg-[#b8a581]" },
+              { label: "Normal", h: "h-12", color: "bg-[#5b7565]" },
+              { label: "High-growth", h: "h-16", color: "bg-[var(--accent)]" },
+            ].map((bar) => (
+              <div key={bar.label} className="flex flex-1 flex-col items-center gap-1">
+                <div className={`w-full rounded-t-lg ${bar.h} ${bar.color}`} />
+                <span className="font-mono-tech text-[9px] text-[var(--ink-secondary)]">
+                  {bar.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+
+    case "credit-assessment-sop":
+      return (
+        <div className="relative flex h-[136px] flex-col justify-between overflow-hidden bg-[#f1ede4] p-4 text-[var(--ink)]">
+          <div className="flex items-center justify-between">
+            <span className="font-mono-tech text-[10px] font-medium tracking-[0.08em] text-[var(--accent)] uppercase">
+              12-step credit SOP
+            </span>
+            <span className="font-mono-tech text-[10px] text-[var(--ink-muted)]">
+              Global vs. BD
+            </span>
+          </div>
+          <div className="relative flex items-center justify-between gap-1.5 pt-2">
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-4 top-1/2 h-[1px] bg-[var(--border-strong)]"
+            />
+            {["KYC", "Docs", "CIB", "Review"].map((stage, i) => (
+              <div
+                key={stage}
+                className="relative z-10 flex flex-col items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2"
+              >
+                <span className="font-mono-tech text-[9px] font-semibold text-[var(--accent)]">
+                  0{i + 1}
+                </span>
+                <span className="text-[10.5px] font-semibold text-[var(--ink)]">
+                  {stage}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+
+    case "transaction-ip-risk-reporting":
+      return (
+        <div className="relative flex h-[136px] flex-col justify-between overflow-hidden bg-[#1e2823] p-4 text-[var(--ivory-on-dark)]">
+          <div className="flex items-center justify-between">
+            <span className="font-mono-tech text-[10px] tracking-[0.08em] text-[#9ed1b0] uppercase">
+              Python IPv4 audit
+            </span>
+            <span className="font-mono-tech text-[9.5px] text-[#b9c4bc]">
+              Data-quality check
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-2 border-t border-white/10 pt-3">
+            <div>
+              <span className="font-serif-display block text-xl font-semibold text-white">
+                600
+              </span>
+              <span className="font-mono-tech text-[9px] text-[#a6b2aa] uppercase">
+                Records
+              </span>
+            </div>
+            <div>
+              <span className="font-serif-display block text-xl font-semibold text-[#e6b39e]">
+                84
+              </span>
+              <span className="font-mono-tech text-[9px] text-[#a6b2aa] uppercase">
+                Non-global
+              </span>
+            </div>
+            <div>
+              <span className="font-serif-display block text-xl font-semibold text-[#9ed1b0]">
+                0
+              </span>
+              <span className="font-mono-tech text-[9px] text-[#a6b2aa] uppercase">
+                Outliers
+              </span>
+            </div>
+          </div>
+        </div>
+      );
+
+    default:
+      return (
+        <div className="relative flex h-[136px] flex-col justify-between overflow-hidden bg-[#e9e3d7] p-4 text-[var(--ink)]">
+          <div className="flex items-center justify-between">
+            <span className="font-mono-tech text-[10px] font-medium tracking-[0.08em] text-[var(--ochre)] uppercase">
+              Ops &amp; credit control
+            </span>
+            <span className="font-mono-tech text-[10px] text-[var(--ink-muted)]">
+              Tool familiarity
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {["Invoicing", "AR ageing", "Payroll", "Reconciliation", "Excel", "Xero", "QuickBooks"].map(
+              (chip) => (
+                <span
+                  key={chip}
+                  className="rounded-full border border-[var(--border)] bg-[var(--surface)]/90 px-2.5 py-1 text-[10px] font-medium text-[var(--ink-secondary)]"
+                >
+                  {chip}
+                </span>
+              )
+            )}
+          </div>
+        </div>
+      );
+  }
+}
 
 export function FinanceMandateCard({
   mandate,
@@ -27,154 +215,65 @@ export function FinanceMandateCard({
 }: FinanceMandateCardProps) {
   const prefersReduced = useReducedMotion();
 
-  const pointerX = useMotionValue(50);
-  const pointerY = useMotionValue(50);
-  const rawRotateX = useMotionValue(0);
-  const rawRotateY = useMotionValue(0);
-
-  const smoothX = useSpring(pointerX, { stiffness: 260, damping: 26 });
-  const smoothY = useSpring(pointerY, { stiffness: 260, damping: 26 });
-  const rotateX = useSpring(rawRotateX, { stiffness: 240, damping: 24 });
-  const rotateY = useSpring(rawRotateY, { stiffness: 240, damping: 24 });
-
-  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${smoothX}% ${smoothY}%, rgba(47, 69, 56, 0.095), rgba(142, 107, 62, 0.05) 42%, transparent 74%)`;
-
-  function handleMouseMove(e: MouseEvent<HTMLElement>) {
-    if (prefersReduced) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-
-    const px = ((e.clientX - rect.left) / rect.width) * 100;
-    const py = ((e.clientY - rect.top) / rect.height) * 100;
-    pointerX.set(px);
-    pointerY.set(py);
-
-    // Subtle ±2.2deg tilt centered on card
-    const normX = (px - 50) / 50;
-    const normY = (py - 50) / 50;
-    rawRotateX.set(normY * -2.2);
-    rawRotateY.set(normX * 2.2);
-  }
-
-  function handleMouseLeave() {
-    pointerX.set(50);
-    pointerY.set(50);
-    rawRotateX.set(0);
-    rawRotateY.set(0);
-  }
-
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 14 }}
+      initial={prefersReduced ? undefined : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.97 }}
+      exit={prefersReduced ? undefined : { opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.34, ease: CARD_EASE }}
-      whileHover={prefersReduced ? undefined : { y: -6 }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={
-        prefersReduced
-          ? undefined
-          : {
-              transformPerspective: 1000,
-              rotateX,
-              rotateY,
-            }
-      }
-      className="group relative flex flex-col justify-between overflow-hidden border border-[var(--border)] bg-[var(--surface)] p-6 transition-[border-color,box-shadow] duration-300 focus-within:border-[var(--accent)] hover:border-[var(--accent)] hover:shadow-[0_20px_44px_-16px_rgba(21,21,19,0.16)] sm:p-7"
+      whileHover={prefersReduced ? undefined : { y: -5 }}
+      className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_6px_22px_-16px_rgba(21,21,19,0.16)] transition-all duration-300 hover:border-[var(--accent)]/45 hover:shadow-[0_20px_40px_-20px_rgba(47,69,56,0.22)]"
     >
-      {/* Sweeping Forest-Accent Top Rule */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2.5px] origin-left scale-x-0 bg-[var(--accent)] transition-transform duration-500 ease-out group-focus-within:scale-x-100 group-hover:scale-x-100"
-      />
-
-      {/* Pointer-Tracking Editorial Spotlight */}
-      {!prefersReduced ? (
-        <motion.div
-          aria-hidden="true"
-          style={{ background: spotlight }}
-          className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        />
-      ) : null}
-
-      {/* Rising Background Dossier Numeral Watermark */}
-      <span
-        aria-hidden="true"
-        className="font-serif-display pointer-events-none absolute top-4 right-5 z-0 translate-y-2 text-[4.75rem] leading-none font-semibold text-[var(--accent)] opacity-[0.045] transition-all duration-500 ease-out select-none group-hover:translate-y-0 group-hover:opacity-[0.13] sm:text-[5.5rem]"
-      >
-        {orderNumber}
-      </span>
-
-      <div className="relative z-10">
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3 transition-colors duration-300 group-hover:border-[var(--accent)]/25">
-          <span className="font-mono-tech text-[10.5px] font-medium tracking-[0.08em] text-[var(--accent)] uppercase">
-            {mandate.indexLabel}
-          </span>
-          <span className="font-mono-tech text-[10.5px] text-[var(--ink-muted)] transition-colors duration-300 group-hover:text-[var(--ink)]">
-            {mandate.period}
-          </span>
+      <div>
+        {/* Clean Real-Data Visual Header Plate (Image 1 inspired) */}
+        <div className="transition-transform duration-500 ease-out group-hover:scale-[1.015]">
+          <ProjectVisualPlate slug={mandate.slug} />
         </div>
 
-        <h3 className="font-serif-display mt-4 text-2xl leading-snug font-semibold text-[var(--ink)] transition-colors duration-300 group-hover:text-[var(--accent)] sm:text-[26px]">
-          {mandate.title}
-        </h3>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-          {mandate.summary}
-        </p>
-
-        {mandate.workedOn && mandate.workedOn.length > 0 ? (
-          <div className="mt-4">
-            <span className="font-mono-tech block text-[9.5px] font-medium tracking-[0.06em] text-[var(--ink-muted)] uppercase">
-              What I worked on
+        {/* Concise Scannable Content */}
+        <div className="p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-2 text-[11px]">
+            <span className="font-mono-tech font-medium text-[var(--accent)]">
+              {orderNumber} · {mandate.categoryLabel}
             </span>
-            <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
-              {mandate.workedOn.map((point) => (
-                <li key={point} className="flex items-start gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--ochre)]"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+            <span className="font-mono-tech text-[var(--ink-muted)]">
+              {mandate.period}
+            </span>
           </div>
-        ) : null}
 
-        {/* Staggered Metric Cells on Card Hover */}
-        <dl className="mt-5 grid grid-cols-1 gap-2 border-t border-[var(--border)] pt-4 sm:grid-cols-3">
-          {mandate.metrics.map((metric, idx) => (
-            <div
-              key={metric.label}
-              style={{
-                transitionDelay:
-                  METRIC_STAGGER_DELAYS[idx] ?? "110ms",
-              }}
-              className="border border-transparent bg-[var(--canvas)] px-3 py-2 transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:border-[var(--accent)]/30 group-hover:bg-[var(--surface)]"
-            >
-              <dt className="font-mono-tech text-[9.5px] tracking-[0.06em] text-[var(--ink-muted)] uppercase">
-                {metric.label}
-              </dt>
-              <dd className="mt-0.5 text-xs font-semibold text-[var(--ink)]">
-                {metric.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+          <h3 className="font-serif-display mt-2.5 text-[23px] leading-[1.18] font-semibold text-[var(--ink)] transition-colors duration-200 group-hover:text-[var(--accent)]">
+            {mandate.title}
+          </h3>
+
+          <p className="mt-2 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+            {mandate.summary}
+          </p>
+
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {mandate.tags.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="font-mono-tech rounded-full bg-[var(--canvas)] px-2.5 py-0.5 text-[10px] text-[var(--ink-secondary)]"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border)] pt-4">
-        <div className="flex flex-wrap gap-2">
+      {/* Footer Actions */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border)] bg-[var(--canvas)]/55 px-5 py-3.5 sm:px-6">
+        <div className="flex flex-wrap items-center gap-2">
           {mandate.externalLinks && mandate.externalLinks.length > 0 ? (
-            mandate.externalLinks.map((ext) => (
+            mandate.externalLinks.slice(0, 1).map((ext) => (
               <a
                 key={ext.href}
                 href={ext.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--canvas)] px-3 py-1.5 text-[11px] font-semibold text-[var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--ivory-on-dark)]"
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1 text-[11px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--ivory-on-dark)]"
               >
                 <span>{ext.label}</span>
                 <ExternalLink className="h-3 w-3 opacity-70" />
@@ -190,16 +289,10 @@ export function FinanceMandateCard({
         <button
           type="button"
           onClick={onInspect}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]"
         >
-          <span>Project details</span>
-          <span
-            aria-hidden="true"
-            className="relative inline-flex h-3.5 w-3.5 items-center justify-center overflow-hidden"
-          >
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-3.5 group-hover:-translate-y-3.5" />
-            <ArrowUpRight className="absolute h-3.5 w-3.5 -translate-x-3.5 translate-y-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0" />
-          </span>
+          <span>Details</span>
+          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </button>
       </div>
     </motion.article>

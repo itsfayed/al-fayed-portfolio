@@ -12,9 +12,17 @@ interface SinglePageHeaderProps {
   onSelectTrack: (track: PracticeTrack) => void;
 }
 
-const SECTION_ANCHORS = [
+const MARKETING_ANCHORS = [
   { label: "Expertise", href: "#expertise" },
   { label: "Selected Work", href: "#selected-work" },
+  { label: "Background", href: "#background" },
+  { label: "Contact", href: "#contact" },
+] as const;
+
+const FINANCE_ANCHORS = [
+  { label: "Projects", href: "#selected-work" },
+  { label: "Thesis", href: "#research" },
+  { label: "Skills", href: "#expertise" },
   { label: "Background", href: "#background" },
   { label: "Contact", href: "#contact" },
 ] as const;
@@ -24,6 +32,8 @@ export function SinglePageHeader({
   onSelectTrack,
 }: SinglePageHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const sectionAnchors =
+    activeTrack === "finance-fintech" ? FINANCE_ANCHORS : MARKETING_ANCHORS;
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -103,7 +113,7 @@ export function SinglePageHeader({
           </div>
 
           <nav aria-label="Section links" className="flex items-center gap-1">
-            {SECTION_ANCHORS.map((item) => (
+            {sectionAnchors.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -193,7 +203,7 @@ export function SinglePageHeader({
           className="border-t border-[var(--border)] bg-[var(--surface)] px-5 py-5 lg:hidden"
         >
           <ul className="space-y-1">
-            {SECTION_ANCHORS.map((item, idx) => (
+            {sectionAnchors.map((item, idx) => (
               <li key={item.href}>
                 <a
                   href={item.href}

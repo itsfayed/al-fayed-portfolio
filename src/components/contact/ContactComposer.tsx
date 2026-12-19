@@ -97,7 +97,11 @@ export function ContactComposer({
     <form
       onSubmit={handleComposeEmail}
       noValidate
-      className="border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-9"
+      className={
+        isFinance
+          ? "rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-9"
+          : "border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-9"
+      }
     >
       <span className="font-mono-tech text-[10.5px] tracking-[0.12em] text-[var(--ochre)] uppercase">
         {isFinance ? "Direct message" : "Structured Inquiry Composer"}

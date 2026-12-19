@@ -13,54 +13,57 @@ import type {
 } from "@/types/portfolio";
 
 export const FINANCE_KPIS: MetricStat[] = [
-  {
-    value: "15 banks",
-    label: "DSE commercial banks in my thesis (142 bank-years, 2016–2025)",
-  },
-  {
-    value: "30 firms",
-    label: "15 listed banks and 15 NBFIs screened at Vertex LLC",
-  },
-  {
-    value: "20,000+",
-    label: "Customer queries resolved in six months at bKash Limited",
-  },
-  {
-    value: "BDT 170,220+",
-    label: "Club funds tracked as UIU Debate Club Treasurer",
-  },
+  { value: "15", label: "DSE banks in thesis panel" },
+  { value: "30", label: "Banks & NBFIs screened" },
+  { value: "20,000+", label: "Queries resolved at bKash" },
+  { value: "BDT 170K+", label: "Debate Club funds tracked" },
 ];
+
+export const FINANCE_PILLARS = [
+  {
+    id: "valuation",
+    title: "Company valuation",
+    caption: "Private equity cases, MOIC/IRR and scenarios",
+  },
+  {
+    id: "banking",
+    title: "Banking & NBFI",
+    caption: "Listed bank screening and turnaround reviews",
+  },
+  {
+    id: "credit",
+    title: "Credit & risk",
+    caption: "Borrower SOPs, rating systems and data checks",
+  },
+  {
+    id: "modelling",
+    title: "Modelling & data",
+    caption: "Excel models, Python panel regression and Tableau",
+  },
+] as const;
 
 export const FINANCE_EXPERTISE_AREAS = [
   {
     index: "01",
     title: "Finance",
     description:
-      "Financial analysis, financial modelling, company valuation, due diligence, budgeting, financial reporting, ratio analysis and credit assessment.",
+      "Core training in valuation, financial modelling, credit assessment and statement analysis.",
     tags: [
-      "Company valuation",
+      "Financial analysis",
       "Financial modelling",
+      "Company valuation",
       "Due diligence",
+      "Budgeting",
+      "Financial reporting",
+      "Ratio analysis",
       "Credit assessment",
     ],
   },
   {
     index: "02",
-    title: "Financial operations",
-    description:
-      "Working knowledge of client invoicing, accounts receivable, debtor ageing reports, payroll reporting, bookkeeping and bank reconciliation. Familiar with Excel, Xero and QuickBooks.",
-    tags: [
-      "Invoicing & AR",
-      "Debtor ageing",
-      "Xero (familiarity)",
-      "QuickBooks (familiarity)",
-    ],
-  },
-  {
-    index: "03",
     title: "Data and technology",
     description:
-      "Spreadsheet modelling and data cleaning in Excel, panel regression and data scripts in Python, alongside coursework and reporting in Tableau and basic R.",
+      "Spreadsheet models in Excel, panel regressions in Python, plus Tableau and basic R.",
     tags: [
       "Microsoft Excel",
       "Python (pandas, statsmodels)",
@@ -69,11 +72,28 @@ export const FINANCE_EXPERTISE_AREAS = [
     ],
   },
   {
-    index: "04",
+    index: "03",
     title: "Other tools",
     description:
-      "Report writing, slide preparation and research workflows using standard office software along with practical AI tools and prompt writing.",
+      "Everyday writing, decks and research workflows paired with practical AI tools.",
     tags: ["Microsoft Word", "PowerPoint", "AI tools", "Prompt writing"],
+  },
+  {
+    index: "04",
+    title: "Financial operations",
+    note: "Areas of knowledge & tool familiarity",
+    description:
+      "Working knowledge of billing, receivables, ageing reports, payroll reporting, bookkeeping and bank reconciliation.",
+    tags: [
+      "Invoicing",
+      "Accounts receivable",
+      "Debtor ageing",
+      "Payroll reporting",
+      "Bookkeeping",
+      "Bank reconciliation",
+      "Xero",
+      "QuickBooks",
+    ],
   },
 ] as const;
 
@@ -89,7 +109,7 @@ export const FINANCE_PROJECTS: FinanceMandate[] = [
     period: "2026",
     title: "GoldKinen: Private equity investment case",
     summary:
-      "Analyst investment case completed in the Vertex Fin Scholars Program for GoldKinen, a Bangladeshi digital gold savings platform. This was a training case, not an actual investment.",
+      "Analyst training case for GoldKinen, a digital gold savings platform in Bangladesh. Modelled valuation, MOIC/IRR and sensitivity scenarios; recommended \"Invest, subject to conditions.\"",
     workedOn: [
       "Due diligence and business review",
       "Company valuation and Excel model",
@@ -141,7 +161,7 @@ export const FINANCE_PROJECTS: FinanceMandate[] = [
     period: "2026",
     title: "Banking and NBFI sector screening",
     summary:
-      "Screened 15 listed banks and 15 NBFIs in Bangladesh on earnings, market multiples and loan quality to identify weaker-performing banks for further turnaround analysis.",
+      "Screened 15 listed banks and 15 NBFIs on EPS, NAV, P/E, dividends and NPL ratios to shortlist weaker banks for turnaround review.",
     workedOn: [
       "Collected EPS, NAV, P/E ratio, dividend history and NPL ratios for 30 institutions",
       "Compared financial performance using DSE, Amarstock and annual report figures",
@@ -192,7 +212,7 @@ export const FINANCE_PROJECTS: FinanceMandate[] = [
     period: "2026",
     title: "P2P education financing model",
     summary:
-      "Financial model for an education financing platform connecting educators looking for higher returns than standard deposits with private schools and training centres that lack collateral for bank loans.",
+      "3–5 year financial model, pricing and break-even scenarios for a platform connecting educators with private schools lacking bank collateral.",
     workedOn: [
       "Built three-to-five-year financial projections",
       "Structured pricing and fee assumptions",
@@ -243,7 +263,7 @@ export const FINANCE_PROJECTS: FinanceMandate[] = [
     period: "2026",
     title: "Credit assessment SOP and rating systems",
     summary:
-      "Credit assessment and credit governance documentation covering borrower verification checklists, review workflows, sample forms and a comparison of global and Bangladeshi credit rating systems.",
+      "12-step credit assessment workflow, borrower documentation checklists, sample forms and a global vs. Bangladeshi credit rating comparison.",
     workedOn: [
       "Created five-stage borrower documentation checklists and sample assessment forms",
       "Mapped a 12-stage credit assessment workflow from inquiry to senior review",
@@ -294,7 +314,7 @@ export const FINANCE_PROJECTS: FinanceMandate[] = [
     period: "2026",
     title: "Transaction data quality and IP risk reporting",
     summary:
-      "Python and Excel audit of 600 transaction records (2022–2023) across four services, five payment methods and 41 locations to review data quality, IPv4 classifications and amount distributions.",
+      "Python and Excel audit of 600 transactions (2022–2023) flagging 84 non-global IPs as data-quality indicators needing log review, not confirmed fraud.",
     workedOn: [
       "Checked 600 records for missing values, duplicate emails, duplicate IPs and mixed date formats",
       "Classified every IPv4 address against IANA ranges using Python's ipaddress module",
@@ -337,7 +357,7 @@ export const FINANCE_PROJECTS: FinanceMandate[] = [
     period: "Foundational",
     title: "Financial operations and credit control",
     summary:
-      "Areas of knowledge and tool familiarity covering client invoicing, accounts receivable, debtor ageing reports, payroll reporting, cost analysis, bookkeeping and bank reconciliation.",
+      "Working knowledge of invoicing, accounts receivable, debtor ageing, payroll reporting, bookkeeping and reconciliation (Excel, Xero, QuickBooks familiarity).",
     workedOn: [
       "Client invoicing, billing and accounts receivable tracking",
       "Outstanding invoice monitoring, debtor follow-ups and ageing reports",
@@ -535,7 +555,7 @@ export const ECONOMETRIC_THESIS: FinanceMandate = {
   title:
     "Determinants of Bank Profitability in Bangladesh: A Panel Data Analysis of Listed Commercial Banks",
   summary:
-    "Undergraduate thesis at United International University (2026) studying 15 DSE-listed commercial banks across 142 bank-year observations (2016–2025) collected from audited annual reports. Capital adequacy was the most consistent positive factor associated with profitability across 32 models (within R² = 0.73), while the baseline model did not find a statistically significant NPL effect. Findings show statistical association, not causation.",
+    "Panel study of 15 DSE-listed commercial banks across 142 audited bank-years (2016–2025) using Python fixed-effects regressions and 32 model specifications. Capital adequacy showed the most consistent positive association with profitability, while the baseline model found no statistically significant NPL effect (association, not causation).",
   workedOn: [
     "Collected 142 bank-year observations (1,482 figures) by hand from audited annual reports",
     "Estimated fixed-effects panel regressions in Python (within R² = 0.73)",
@@ -883,3 +903,34 @@ export const FINANCE_LEADERSHIP: FinanceLeadershipItem[] = [
     summary: "Prepared financial statements for club activities.",
   },
 ];
+
+export const FINANCE_JOURNEY_STEPS = [
+  {
+    step: "01",
+    period: "Jun – Dec 2020",
+    title: "IIUC",
+    role: "BBA studies (transferred to UIU)",
+    detail: "CGPA 3.49/4.00 before transferring to UIU.",
+  },
+  {
+    step: "02",
+    period: "2021 – 2026",
+    title: "United International University",
+    role: "BBA in Finance & Fintech",
+    detail: "CGPA 3.05/4.00 · Thesis on 15 DSE banks · Club treasury.",
+  },
+  {
+    step: "03",
+    period: "Jul – Dec 2023",
+    title: "bKash Limited",
+    role: "Customer Service Representative",
+    detail: "Resolved 20,000+ MFS queries and transaction discrepancies.",
+  },
+  {
+    step: "04",
+    period: "Jul 2026 – Present",
+    title: "Vertex LLC",
+    role: "Financial Analyst Intern",
+    detail: "Fin Scholars Program: PE valuation, bank screening & models.",
+  },
+] as const;

@@ -34,7 +34,13 @@ export function SinglePageContactFooter({
                 : "Open to commercial brand direction, performance campaigns, SaaS product films, and Finance & Fintech analyst or research collaborations."}
             </p>
 
-            <div className="mt-8 border border-[var(--border)] bg-[var(--surface)] p-6">
+            <div
+              className={
+                isFinance
+                  ? "mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6"
+                  : "mt-8 border border-[var(--border)] bg-[var(--surface)] p-6"
+              }
+            >
               <dl className="space-y-4 text-sm">
                 <div className="flex items-start gap-3 border-b border-[var(--border)] pb-3.5">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />

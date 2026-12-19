@@ -146,6 +146,25 @@ export function WorkPreviewModal({ entry, onClose }: WorkPreviewModalProps) {
                 </p>
               ) : null}
 
+              {entry.item.workedOn && entry.item.workedOn.length > 0 ? (
+                <div className="border border-[var(--border)] bg-[var(--canvas)] p-4">
+                  <span className="font-mono-tech block text-[10px] font-semibold tracking-[0.08em] text-[var(--ochre)] uppercase">
+                    Key work completed
+                  </span>
+                  <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    {entry.item.workedOn.map((point) => (
+                      <li key={point} className="flex items-start gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
               {entry.item.tags && entry.item.tags.length > 0 ? (
                 <div className="flex flex-wrap items-center gap-1.5 pt-1">
                   <span className="font-mono-tech mr-1 text-[10px] tracking-[0.08em] text-[var(--ink-muted)] uppercase">
