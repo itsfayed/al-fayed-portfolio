@@ -2,7 +2,7 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://al-fayed-portfolio.vercel.app");
+    : "https://www.iamfayed.me");
 
 export const CONTACT = {
   fullName: "Al Fayed",

@@ -203,10 +203,10 @@ export function CvDocumentSwitcher({
               </h1>
               <div className="mt-1.5 text-[12.5px] font-semibold text-[#222222]">
                 Finance &amp; Fintech &nbsp;|&nbsp; Financial Analysis
-                &nbsp;|&nbsp; AI-Enabled Research and Digital Tools
+                &nbsp;|&nbsp; Banking Research &amp; Modelling
               </div>
               <div className="mt-1 text-[12px] leading-snug text-[#333333]">
-                +880 1741-516639 &nbsp;|&nbsp;{" "}
+                {CONTACT.phoneDisplay} &nbsp;|&nbsp;{" "}
                 <a
                   href={CONTACT.emailHref}
                   className="hover:underline"
@@ -224,7 +224,7 @@ export function CvDocumentSwitcher({
                 </a>{" "}
                 &nbsp;|&nbsp;{" "}
                 <a
-                  href="https://iamfayed.me"
+                  href="https://www.iamfayed.me"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:underline"
@@ -232,7 +232,7 @@ export function CvDocumentSwitcher({
                   iamfayed.me
                 </a>
                 <br />
-                Bashundhara R/A, Dhaka-1212
+                {CONTACT.locationShort}
               </div>
             </header>
 
@@ -241,12 +241,12 @@ export function CvDocumentSwitcher({
               Profile
             </h2>
             <p className="mb-2.5 text-[12px] leading-[1.45] text-[#222222]">
-              Finance &amp; Fintech BBA graduate with internship experience in
-              valuation, due diligence, bank and NBFI screening and credit
-              documentation, plus frontline mobile financial services experience
-              at bKash, where I handled 20,000+ customer queries. Combines
-              finance knowledge with practical AI skills in prompting, website
-              building and video making.
+              Finance &amp; Fintech graduate from United International
+              University with internship work in company valuation, due
+              diligence, bank and NBFI screening, financial modelling and credit
+              assessment, plus prior customer service experience at bKash
+              Limited. Works with Microsoft Excel, Python (pandas, statsmodels)
+              and Tableau.
             </p>
 
             {/* EXPERIENCE */}
@@ -263,26 +263,25 @@ export function CvDocumentSwitcher({
               </div>
               <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[12px] leading-[1.42] text-[#222222]">
                 <li>
-                  <strong>
-                    Recommended &ldquo;invest, subject to conditions&rdquo;
-                  </strong>{" "}
-                  on GoldKinen, a digital gold fintech, after due diligence,
-                  valuation, MOIC/IRR and scenario analysis.
+                  Completed a private equity investment case on GoldKinen
+                  covering due diligence, company valuation, MOIC and IRR
+                  calculations and sensitivity analysis, ending with an
+                  &ldquo;Invest, subject to conditions&rdquo; recommendation.
                 </li>
                 <li>
-                  <strong>Pinpointed the 3 weakest banks</strong> for turnaround
-                  analysis by screening 15 banks and 15 NBFIs on EPS, NAV, P/E,
-                  dividend and NPL data.
+                  Screened 15 listed banks and 15 NBFIs using EPS, NAV, P/E
+                  ratio, dividend history and NPL ratios, then reviewed weaker
+                  banks for further turnaround analysis.
                 </li>
                 <li>
-                  <strong>Structured credit assessment</strong> by designing an
-                  SOP with borrower checklists and sample forms, alongside a
-                  global vs. Bangladeshi credit rating comparison.
+                  Prepared a credit assessment SOP with borrower documentation
+                  checklists and sample forms alongside a comparison of global
+                  and Bangladeshi credit rating systems.
                 </li>
                 <li>
-                  <strong>Tested business viability</strong> of an education
-                  funding platform with 3–5 year projections, pricing and
-                  break-even scenarios.
+                  Built a three-to-five-year P2P education financing model with
+                  pricing structures and break-even scenarios (conservative,
+                  normal and high-growth).
                 </li>
               </ul>
             </div>
@@ -299,12 +298,12 @@ export function CvDocumentSwitcher({
               </div>
               <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[12px] leading-[1.42] text-[#222222]">
                 <li>
-                  <strong>Resolved 20,000+ customer queries</strong> on mobile
-                  financial service transactions in six months.
+                  Resolved more than 20,000 customer queries on mobile financial
+                  service transactions over six months.
                 </li>
                 <li>
-                  <strong>Resolved discrepancies and complaints</strong> by
-                  analyzing transaction patterns.
+                  Investigated transaction discrepancies and customer complaints
+                  across digital payment flows.
                 </li>
               </ul>
             </div>
@@ -326,23 +325,24 @@ export function CvDocumentSwitcher({
               </div>
               <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[12px] leading-[1.42] text-[#222222]">
                 <li>
-                  Hand-collected 142 bank-year observations (15 DSE-listed
+                  Collected 142 bank-year observations (15 DSE-listed commercial
                   banks, 2016–2025) from audited annual reports.
                 </li>
                 <li>
-                  Built fixed-effects models in Python (within{" "}
+                  Estimated fixed-effects panel models in Python (within{" "}
                   <em className="italic">R</em>
-                  <sup>2</sup> 0.73), tested with a 9,999-repetition bootstrap
-                  and 32 model versions.
+                  <sup>2</sup> = 0.73), tested across 32 specifications and a
+                  9,999-repetition bootstrap.
                 </li>
                 <li>
-                  Identified capital adequacy as the most consistent
-                  profitability factor (positive; supported in 27 of 32
-                  versions).
+                  Capital adequacy was the most consistent positive factor
+                  associated with bank profitability across tested models
+                  (positive in 32 of 32, significant in 27 of 32).
                 </li>
                 <li>
-                  Found no significant NPL effect in the baseline model; flagged
-                  large loan-provision shortfalls at distressed banks.
+                  The baseline model did not find a statistically significant
+                  NPL effect; documented disclosed provision shortfalls at
+                  distressed banks.
                 </li>
               </ul>
             </div>
@@ -351,22 +351,26 @@ export function CvDocumentSwitcher({
             <h2 className="mt-3 mb-1.5 border-b border-[#1b365d] pb-0.5 text-[11.5px] font-bold tracking-[0.06em] text-[#1b365d] uppercase">
               Skills
             </h2>
-            <dl className="mb-2.5 grid grid-cols-[110px_1fr] gap-x-4 gap-y-0.5 text-[12px] leading-[1.42] text-[#222222]">
+            <dl className="mb-2.5 grid grid-cols-[128px_1fr] gap-x-4 gap-y-0.5 text-[12px] leading-[1.42] text-[#222222]">
               <dt className="font-bold text-[#141414]">Finance</dt>
               <dd>
-                Financial analysis, financial modelling, valuation, due
-                diligence, credit assessment, budgeting, financial reporting
+                Financial analysis, financial modelling, company valuation, due
+                diligence, budgeting, financial reporting, ratio analysis,
+                credit assessment
               </dd>
-              <dt className="font-bold text-[#141414]">Tools</dt>
+              <dt className="font-bold text-[#141414]">Financial operations</dt>
               <dd>
-                Microsoft Excel, Word, PowerPoint, Python (pandas, statsmodels),
-                Tableau, R (Basic)
+                Knowledge and familiarity: invoicing, accounts receivable,
+                debtor ageing, payroll reporting, bookkeeping, bank
+                reconciliation, Xero, QuickBooks
               </dd>
-              <dt className="font-bold text-[#141414]">AI &amp; Digital</dt>
+              <dt className="font-bold text-[#141414]">Data &amp; tech</dt>
               <dd>
-                AI tools, prompt writing, AI-assisted website building, video
-                making
+                Microsoft Excel, Python (pandas, statsmodels), Tableau, R
+                (Basic)
               </dd>
+              <dt className="font-bold text-[#141414]">Other tools</dt>
+              <dd>Microsoft Word, PowerPoint, AI tools, prompt writing</dd>
               <dt className="font-bold text-[#141414]">Languages</dt>
               <dd>Bengali (Native), English (Fluent)</dd>
             </dl>
@@ -393,7 +397,7 @@ export function CvDocumentSwitcher({
                   <strong className="font-bold">
                     International Islamic University Chittagong
                   </strong>
-                  , <em className="italic">BBA</em>
+                  , <em className="italic">BBA studies (transferred to UIU)</em>
                 </span>
                 <span className="shrink-0 text-[12px]">
                   Jun 2020 – Dec 2020
@@ -416,8 +420,8 @@ export function CvDocumentSwitcher({
               </div>
               <ul className="mt-0.5 list-disc space-y-0.5 pl-4 text-[12px] leading-[1.42] text-[#222222]">
                 <li>
-                  Managed annual budgets and tracked over BDT 170,220 in funds
-                  across tournaments, events and club programs.
+                  Tracked more than BDT 170,220 in club funds across events and
+                  tournaments.
                 </li>
               </ul>
             </div>
@@ -432,7 +436,7 @@ export function CvDocumentSwitcher({
                 <span className="shrink-0 text-[12px]">Dec 2023 – Nov 2024</span>
               </div>
               <ul className="mt-0.5 list-disc space-y-0.5 pl-4 text-[12px] leading-[1.42] text-[#222222]">
-                <li>Prepared financial statements for club operations.</li>
+                <li>Prepared financial statements for club activities.</li>
               </ul>
             </div>
 

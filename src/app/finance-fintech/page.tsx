@@ -4,7 +4,7 @@ import { SinglePagePortfolio } from "@/features/portfolio/SinglePagePortfolio";
 export const metadata: Metadata = {
   title: "Finance & Fintech",
   description:
-    "Single-page Finance & Fintech portfolio of Al Fayed — 15-bank panel data thesis, GoldKinen private equity valuation, DSE bank/NBFI screening, credit SOPs, and P2P fintech strategy.",
+    "Finance & Fintech portfolio of Al Fayed covering private equity valuation, bank and NBFI screening, panel data research, credit assessment and financial modelling.",
   alternates: {
     canonical: "/finance-fintech",
   },

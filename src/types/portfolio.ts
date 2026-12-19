@@ -18,6 +18,7 @@ export type FinanceMandateCategory =
   | "pe-valuation"
   | "banking-credit"
   | "fintech-strategy"
+  | "data-operations"
   | "econometrics";
 
 export interface ExternalResourceLink {
@@ -69,10 +70,38 @@ export interface FinanceMandate {
   period: string;
   title: string;
   summary: string;
+  workedOn?: string[];
+  keyOutcome?: string;
+  availabilityNote?: string;
+  isSupplementary?: boolean;
   tags: string[];
   metrics: { label: string; value: string }[];
   externalLinks?: ExternalResourceLink[];
   brief: CaseBrief;
+}
+
+export interface FinanceExperienceItem {
+  period: string;
+  role: string;
+  subtitle?: string;
+  organization: string;
+  summary: string;
+  points: string[];
+}
+
+export interface FinanceEducationItem {
+  institution: string;
+  program: string;
+  period: string;
+  cgpa: string;
+  note?: string;
+}
+
+export interface FinanceLeadershipItem {
+  role: string;
+  organization: string;
+  period: string;
+  summary: string;
 }
 
 export interface MetricStat {

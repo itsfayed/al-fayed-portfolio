@@ -54,7 +54,7 @@ export function WorkPreviewModal({ entry, onClose }: WorkPreviewModalProps) {
               href={`/work/${entry.item.slug}`}
               className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
             >
-              <span>Dedicated Page</span>
+              <span>{isCreative ? "Dedicated Page" : "Full project page"}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
 
@@ -140,6 +140,26 @@ export function WorkPreviewModal({ entry, onClose }: WorkPreviewModalProps) {
                     </a>
                   ))}
                 </div>
+              ) : entry.item.availabilityNote ? (
+                <p className="border border-[var(--border)] bg-[var(--canvas)] px-4 py-2.5 text-xs text-[var(--ink-muted)]">
+                  {entry.item.availabilityNote}
+                </p>
+              ) : null}
+
+              {entry.item.tags && entry.item.tags.length > 0 ? (
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  <span className="font-mono-tech mr-1 text-[10px] tracking-[0.08em] text-[var(--ink-muted)] uppercase">
+                    Tools &amp; methods:
+                  </span>
+                  {entry.item.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="font-mono-tech bg-[var(--canvas)] px-2.5 py-1 text-[10.5px] text-[var(--ink-secondary)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               ) : null}
             </div>
           )}
@@ -148,7 +168,7 @@ export function WorkPreviewModal({ entry, onClose }: WorkPreviewModalProps) {
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="border border-[var(--border)] bg-[var(--canvas)] p-5">
               <h3 className="font-mono-tech mb-1.5 text-[10.5px] font-semibold tracking-[0.08em] text-[var(--ochre)] uppercase">
-                Objective
+                {isCreative ? "Objective" : "Background & objective"}
               </h3>
               <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {entry.item.brief.objective}
@@ -157,7 +177,7 @@ export function WorkPreviewModal({ entry, onClose }: WorkPreviewModalProps) {
 
             <div className="border border-[var(--border)] bg-[var(--canvas)] p-5">
               <h3 className="font-mono-tech mb-1.5 text-[10.5px] font-semibold tracking-[0.08em] text-[var(--ochre)] uppercase">
-                Strategic Thinking
+                {isCreative ? "Strategic Thinking" : "Approach"}
               </h3>
               <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {entry.item.brief.strategicThinking}
@@ -166,7 +186,7 @@ export function WorkPreviewModal({ entry, onClose }: WorkPreviewModalProps) {
 
             <div className="border border-[var(--border)] bg-[var(--canvas)] p-5">
               <h3 className="font-mono-tech mb-1.5 text-[10.5px] font-semibold tracking-[0.08em] text-[var(--ochre)] uppercase">
-                Role &amp; Contribution
+                {isCreative ? "Role & Contribution" : "What I worked on"}
               </h3>
               <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {entry.item.brief.contribution}
@@ -175,7 +195,7 @@ export function WorkPreviewModal({ entry, onClose }: WorkPreviewModalProps) {
 
             <div className="border border-[var(--accent)] bg-[var(--accent)] p-5 text-[var(--ivory-on-dark)]">
               <h3 className="font-mono-tech mb-1.5 text-[10.5px] font-semibold tracking-[0.08em] text-[#cfe0d5] uppercase">
-                Deliverables &amp; Outcome
+                {isCreative ? "Deliverables & Outcome" : "Outcome & deliverables"}
               </h3>
               <p className="text-sm leading-relaxed text-white">
                 {entry.item.brief.deliverables}

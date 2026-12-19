@@ -33,15 +33,15 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Al Fayed — Finance & Fintech · Marketing & Creatives",
+    default: "Al Fayed | Finance & Fintech · Marketing & Creatives",
     template: "%s | Al Fayed",
   },
   description:
-    "Single-page dual-track portfolio of Al Fayed — Finance & Fintech valuation, DSE banking research, and Python econometrics paired with Marketing & Creatives Direction.",
+    "Personal portfolio of Al Fayed, a Finance & Fintech graduate covering company valuation, bank and NBFI screening, undergraduate bank profitability research, credit assessment and financial modelling.",
   openGraph: {
-    title: "Al Fayed — Finance & Fintech · Marketing & Creatives",
+    title: "Al Fayed | Finance & Fintech · Marketing & Creatives",
     description:
-      "Private equity valuation and banking econometrics alongside brand positioning, launch campaigns, and commercial films.",
+      "Finance & Fintech portfolio covering company valuation, banking and NBFI screening, undergraduate panel data research and financial modelling.",
     url: SITE_URL,
     siteName: "Al Fayed",
     images: [
@@ -57,9 +57,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Al Fayed — Finance & Fintech · Marketing & Creatives",
+    title: "Al Fayed | Finance & Fintech · Marketing & Creatives",
     description:
-      "Finance & Fintech and Marketing & Creatives single-page portfolios.",
+      "Finance & Fintech portfolio covering company valuation, banking research, financial modelling and credit assessment.",
     images: ["/images/hero_waistcoat_cutout.png"],
   },
 };

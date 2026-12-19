@@ -3,9 +3,9 @@ import { SinglePagePortfolio } from "@/features/portfolio/SinglePagePortfolio";
 import { parseTrackParam } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Al Fayed — Finance & Fintech · Marketing & Creatives",
+  title: "Al Fayed | Finance & Fintech",
   description:
-    "Single-page dual-track portfolio of Al Fayed — Finance & Fintech valuation, DSE banking screening, and 15-bank empirical thesis paired with Marketing & Creatives Direction.",
+    "Finance & Fintech portfolio of Al Fayed: company valuation, banking and NBFI screening, undergraduate bank profitability research, credit assessment and financial modelling.",
   alternates: {
     canonical: "/",
   },

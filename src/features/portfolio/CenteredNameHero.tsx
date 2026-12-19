@@ -31,11 +31,11 @@ export function CenteredNameHero({
   const isFinance = activeTrack === "finance-fintech";
 
   const roleHeading = isFinance
-    ? "Finance & Fintech Analyst"
+    ? "Finance, investment and the business of technology."
     : "Brand Strategist & Creative";
 
   const roleSummary = isFinance
-    ? "Private equity valuation, DSE banking & NBFI screening, and 15-bank panel econometrics built on audited financial truth."
+    ? "I'm a Finance & Fintech graduate interested in investment analysis, banking research and financial technology. My work includes company valuation, financial modelling, credit assessment and data analysis."
     : "Designing brand launch systems, SaaS commercials, and performance campaigns built for lasting commercial traction.";
 
   return (
@@ -69,12 +69,12 @@ export function CenteredNameHero({
             {/* Bottom-Left: Role & Primary CTA */}
             <div className="order-2 pb-2 md:order-1 md:pb-12">
               <span className="font-mono-tech block text-[10.5px] font-medium tracking-[0.12em] text-[var(--ochre)] uppercase">
-                Track 01 · Finance &amp; Fintech
+                Track 01 · Finance &amp; Fintech · {CONTACT.locationShort}
               </span>
               <h2 className="font-serif-display mt-1.5 text-3xl leading-[1.08] font-semibold text-[var(--ink)] sm:text-[34px]">
                 {roleHeading}
               </h2>
-              <p className="mt-2.5 max-w-[320px] text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <p className="mt-2.5 max-w-[340px] text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {roleSummary}
               </p>
 
@@ -83,7 +83,7 @@ export function CenteredNameHero({
                   href="#selected-work"
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-xs font-semibold text-[var(--ivory-on-dark)] transition-colors hover:bg-[var(--accent)]"
                 >
-                  <span>Explore Mandates</span>
+                  <span>Explore my work</span>
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </a>
 
@@ -154,7 +154,7 @@ export function CenteredNameHero({
                 href="/cv?track=finance-fintech"
                 className="inline-flex items-center justify-between gap-3 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(21,21,19,0.04)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:min-w-[190px]"
               >
-                <span>Finance CV (PDF)</span>
+                <span>Download my CV</span>
                 <ArrowUpRight className="h-3 w-3 opacity-60" />
               </Link>
             </div>

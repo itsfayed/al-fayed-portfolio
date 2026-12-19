@@ -124,6 +124,25 @@ export function FinanceMandateCard({
           {mandate.summary}
         </p>
 
+        {mandate.workedOn && mandate.workedOn.length > 0 ? (
+          <div className="mt-4">
+            <span className="font-mono-tech block text-[9.5px] font-medium tracking-[0.06em] text-[var(--ink-muted)] uppercase">
+              What I worked on
+            </span>
+            <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              {mandate.workedOn.map((point) => (
+                <li key={point} className="flex items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--ochre)]"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
         {/* Staggered Metric Cells on Card Hover */}
         <dl className="mt-5 grid grid-cols-1 gap-2 border-t border-[var(--border)] pt-4 sm:grid-cols-3">
           {mandate.metrics.map((metric, idx) => (
@@ -148,18 +167,24 @@ export function FinanceMandateCard({
 
       <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border)] pt-4">
         <div className="flex flex-wrap gap-2">
-          {mandate.externalLinks?.map((ext) => (
-            <a
-              key={ext.href}
-              href={ext.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--canvas)] px-3 py-1.5 text-[11px] font-semibold text-[var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--ivory-on-dark)]"
-            >
-              <span>{ext.label}</span>
-              <ExternalLink className="h-3 w-3 opacity-70" />
-            </a>
-          ))}
+          {mandate.externalLinks && mandate.externalLinks.length > 0 ? (
+            mandate.externalLinks.map((ext) => (
+              <a
+                key={ext.href}
+                href={ext.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--canvas)] px-3 py-1.5 text-[11px] font-semibold text-[var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--ivory-on-dark)]"
+              >
+                <span>{ext.label}</span>
+                <ExternalLink className="h-3 w-3 opacity-70" />
+              </a>
+            ))
+          ) : mandate.availabilityNote ? (
+            <span className="text-[11px] text-[var(--ink-muted)]">
+              {mandate.availabilityNote}
+            </span>
+          ) : null}
         </div>
 
         <button
@@ -167,7 +192,7 @@ export function FinanceMandateCard({
           onClick={onInspect}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]"
         >
-          <span>Case Brief</span>
+          <span>Project details</span>
           <span
             aria-hidden="true"
             className="relative inline-flex h-3.5 w-3.5 items-center justify-center overflow-hidden"

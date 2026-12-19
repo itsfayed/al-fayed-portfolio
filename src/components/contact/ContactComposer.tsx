@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Copy, Mail } from "lucide-react";
 import { CONTACT } from "@/lib/constants";
+import type { PracticeTrack } from "@/types/portfolio";
 
 const ENGAGEMENT_SCOPES = [
   "Brand & Marketing Strategy",
@@ -11,16 +12,31 @@ const ENGAGEMENT_SCOPES = [
   "Advisory / Full-Time Opportunity",
 ] as const;
 
+const FINANCE_SCOPES = [
+  "Finance / Analyst Role",
+  "Investment or Banking Research",
+  "Credit Assessment / Financial Operations",
+  "Fintech Project Inquiry",
+] as const;
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function sanitizeText(value: string, maxLen: number): string {
   return value.replace(/[<>]/g, "").slice(0, maxLen);
 }
 
-export function ContactComposer() {
+interface ContactComposerProps {
+  variant?: PracticeTrack;
+}
+
+export function ContactComposer({
+  variant = "marketing",
+}: ContactComposerProps) {
+  const isFinance = variant === "finance-fintech";
+  const scopeOptions = isFinance ? FINANCE_SCOPES : ENGAGEMENT_SCOPES;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [scope, setScope] = useState<string>(ENGAGEMENT_SCOPES[0]);
+  const [scope, setScope] = useState<string>(scopeOptions[0]);
   const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [copiedBrief, setCopiedBrief] = useState(false);
@@ -84,14 +100,15 @@ export function ContactComposer() {
       className="border border-[var(--border)] bg-[var(--surface)] p-7 sm:p-9"
     >
       <span className="font-mono-tech text-[10.5px] tracking-[0.12em] text-[var(--ochre)] uppercase">
-        Structured Inquiry Composer
+        {isFinance ? "Direct message" : "Structured Inquiry Composer"}
       </span>
       <h2 className="font-serif-display mt-2 text-3xl font-medium text-[var(--ink)]">
-        Draft a Direct Brief
+        {isFinance ? "Send a message" : "Draft a Direct Brief"}
       </h2>
       <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-        Formats your message directly into your email client or clipboard with
-        zero third-party tracking.
+        {isFinance
+          ? "Opens your email client or copies a formatted message to your clipboard."
+          : "Formats your message directly into your email client or clipboard with zero third-party tracking."}
       </p>
 
       <div className="mt-6 space-y-4">
@@ -151,7 +168,7 @@ export function ContactComposer() {
             onChange={(e) => setScope(e.target.value)}
             className="w-full border border-[var(--border-strong)] bg-[var(--canvas)] px-3.5 py-2.5 text-sm text-[var(--ink)]"
           >
-            {ENGAGEMENT_SCOPES.map((opt) => (
+            {scopeOptions.map((opt) => (
               <option key={opt} value={opt}>
                 {opt}
               </option>
@@ -174,7 +191,11 @@ export function ContactComposer() {
             maxLength={2000}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Share relevant context, role scope, or campaign/research goals..."
+            placeholder={
+              isFinance
+                ? "Share details about the role, project or question..."
+                : "Share relevant context, role scope, or campaign/research goals..."
+            }
             className="w-full resize-y border border-[var(--border-strong)] bg-[var(--canvas)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
           />
         </div>

@@ -106,6 +106,10 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
                 </a>
               ))}
             </div>
+          ) : isFinance && entry.item.availabilityNote ? (
+            <p className="mt-5 inline-block border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs text-[var(--ink-muted)]">
+              {entry.item.availabilityNote}
+            </p>
           ) : null}
         </div>
 
@@ -212,10 +216,26 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
               </div>
             ) : null}
 
+            {entry.item.tags && entry.item.tags.length > 0 ? (
+              <div className="mb-8 flex flex-wrap items-center gap-2">
+                <span className="font-mono-tech mr-1 text-[10.5px] font-medium tracking-[0.08em] text-[var(--ink-muted)] uppercase">
+                  Tools &amp; methods:
+                </span>
+                {entry.item.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="font-mono-tech border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] text-[var(--ink-secondary)]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               <div className="border border-[var(--border)] bg-[var(--surface)] p-6">
                 <h2 className="font-mono-tech mb-2 text-[10.5px] font-semibold tracking-[0.08em] text-[var(--ochre)] uppercase">
-                  Mandate Objective
+                  Background &amp; objective
                 </h2>
                 <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {entry.item.brief.objective}
@@ -224,7 +244,7 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
 
               <div className="border border-[var(--border)] bg-[var(--surface)] p-6">
                 <h2 className="font-mono-tech mb-2 text-[10.5px] font-semibold tracking-[0.08em] text-[var(--ochre)] uppercase">
-                  Analytical Framework
+                  Approach
                 </h2>
                 <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {entry.item.brief.strategicThinking}
@@ -233,7 +253,7 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
 
               <div className="border border-[var(--border)] bg-[var(--surface)] p-6">
                 <h2 className="font-mono-tech mb-2 text-[10.5px] font-semibold tracking-[0.08em] text-[var(--ochre)] uppercase">
-                  Execution &amp; Contribution
+                  What I worked on
                 </h2>
                 <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {entry.item.brief.contribution}
@@ -242,7 +262,7 @@ export default async function WorkCasePage({ params }: WorkCasePageProps) {
 
               <div className="border border-[var(--accent)] bg-[var(--accent)] p-6 text-[var(--ivory-on-dark)]">
                 <h2 className="font-mono-tech mb-2 text-[10.5px] font-semibold tracking-[0.08em] text-[#cfe0d5] uppercase">
-                  Deliverables &amp; Outcome
+                  Outcome &amp; deliverables
                 </h2>
                 <p className="text-sm leading-relaxed text-white">
                   {entry.item.brief.deliverables}

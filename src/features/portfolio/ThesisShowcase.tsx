@@ -169,28 +169,28 @@ const CONSOLE_TABS: Array<{
 }> = [
   {
     id: "robustness",
-    label: "32-Model Robustness Grid",
-    shortLabel: "32-Model Grid",
+    label: "32-model robustness",
+    shortLabel: "32 models",
     icon: Layers,
   },
   {
     id: "shortfalls",
-    label: "Provision Shortfalls & What-If ROA",
-    shortLabel: "What-If Stress",
+    label: "Provision shortfalls and adjusted ROA",
+    shortLabel: "Shortfalls",
     icon: AlertTriangle,
   },
   {
     id: "trajectory",
-    label: "NPL Stress Tiers & 2016–2025 Shift",
-    shortLabel: "2016–2025 Shift",
+    label: "NPL bands and 2016–2025 trend",
+    shortLabel: "2016–2025 trend",
     icon: Activity,
   },
 ];
 
 const STRESS_SCENARIOS: Array<{ id: StressScenario; label: string }> = [
   { id: "reported", label: "Reported ROA" },
-  { id: "annual", label: "Annual Deficit Charged" },
-  { id: "full", label: "Full Deficit Charged" },
+  { id: "annual", label: "Annual deficit charged" },
+  { id: "full", label: "Full deficit charged" },
 ];
 
 const TITLE_WORDS = ECONOMETRIC_THESIS.title.split(" ");
@@ -314,7 +314,7 @@ export function ThesisShowcase({ onInspectBrief }: ThesisShowcaseProps) {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4a7c5e]/50 bg-[#2f4538]/40 px-2.5 py-0.5 font-mono-tech text-[10px] tracking-[0.1em] text-[#9ed1b0] uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#79b48f]" />
-                Interactive Research Console
+                Undergraduate research
               </span>
               <span className="font-mono-tech text-[11px] font-medium tracking-[0.12em] text-[#b8a581] uppercase">
                 {ECONOMETRIC_THESIS.indexLabel} ·{" "}
@@ -370,7 +370,7 @@ export function ThesisShowcase({ onInspectBrief }: ThesisShowcaseProps) {
             >
               <FileText className="h-3.5 w-3.5" />
               <SlotRollText
-                text="Read Full Thesis PDF (75p)"
+                text="Read full thesis PDF (75p)"
                 hoverClassName="text-[var(--accent)]"
               />
               <ExternalLink className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -384,7 +384,7 @@ export function ThesisShowcase({ onInspectBrief }: ThesisShowcaseProps) {
               className="group inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.03] px-5 py-2.5 text-xs font-medium text-white transition-colors hover:border-[#b8a581] hover:bg-white/[0.08]"
             >
               <SlotRollText
-                text="Full Research Brief"
+                text="Research summary"
                 hoverClassName="text-[#E0CFA8]"
               />
               <span
@@ -402,10 +402,10 @@ export function ThesisShowcase({ onInspectBrief }: ThesisShowcaseProps) {
         <div className="mt-7">
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono-tech text-[10px] tracking-[0.12em] text-[#a8a499] uppercase">
-              Hover or Select a Panel Variable to Inspect Empirical Telemetry
+              Select a variable to inspect its panel results
             </span>
             <span className="font-mono-tech inline-flex items-center gap-1.5 text-[10px] text-[#b8a581]">
-              <span>Active Factor:</span>
+              <span>Active variable:</span>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={activeVar?.symbol}
@@ -556,7 +556,7 @@ export function ThesisShowcase({ onInspectBrief }: ThesisShowcaseProps) {
                   <div className="grid grid-cols-1 gap-2 border-t border-white/10 pt-3 sm:grid-cols-2 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-4">
                     <div className="border border-white/8 bg-white/[0.025] px-3 py-2">
                       <span className="font-mono-tech block text-[9.5px] tracking-[0.08em] text-[#a8a499] uppercase">
-                        FE M2 Estimate
+                        Baseline FE estimate
                       </span>
                       <span className="font-mono-tech mt-1 block text-[11px] font-medium text-white">
                         <ScrambleText
@@ -567,7 +567,7 @@ export function ThesisShowcase({ onInspectBrief }: ThesisShowcaseProps) {
                     </div>
                     <div className="border border-white/8 bg-white/[0.025] px-3 py-2">
                       <span className="font-mono-tech block text-[9.5px] tracking-[0.08em] text-[#a8a499] uppercase">
-                        Table 4.8 Magnitude
+                        Sample note
                       </span>
                       <span
                         className={cn(
@@ -685,14 +685,15 @@ export function ThesisShowcase({ onInspectBrief }: ThesisShowcaseProps) {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#a8a499]">
                     <span>
-                      Specification share with{" "}
+                      Share of tested specifications with{" "}
                       <span className="font-mono-tech text-[#e5e1d7]">
                         p &lt; 0.10
                       </span>{" "}
-                      across estimators, caps &amp; sample windows.
+                      across estimators, caps and sample windows. Findings show
+                      associations, not causation.
                     </span>
                     <span className="font-mono-tech text-[10px] text-[#b8a581]">
-                      Hover or click any factor to sync above
+                      Select any row to view variable details above
                     </span>
                   </div>
 
@@ -823,8 +824,8 @@ export function ThesisShowcase({ onInspectBrief }: ThesisShowcaseProps) {
                   {/* Scenario Hover/Click Toggle Bar */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <p className="text-xs text-[#c6c1b6]">
-                      Hover or select a shortfall adjustment to see how deferred
-                      losses reshape reported bank ROA:
+                      Select an adjustment to compare reported ROA with
+                      disclosed provision shortfalls from audited annual reports:
                     </p>
                     <div
                       role="group"
@@ -886,7 +887,7 @@ export function ThesisShowcase({ onInspectBrief }: ThesisShowcaseProps) {
 
                       const scenarioCaption =
                         stressMode === "reported"
-                          ? "Audited statutory reported ROA"
+                          ? "Reported ROA from audited annual report"
                           : stressMode === "annual"
                             ? row.annualChargeNote
                             : row.fullDeficitNote;
@@ -918,8 +919,8 @@ export function ThesisShowcase({ onInspectBrief }: ThesisShowcaseProps) {
                                   {stressMode === "reported"
                                     ? "Reported ROA"
                                     : row.waiverMetric
-                                      ? "Statutory ROA (BB Waiver)"
-                                      : "What-If Adjusted ROA"}
+                                      ? "Reported ROA (BB waiver)"
+                                      : "Adjusted ROA"}
                                 </span>
                                 <AnimatePresence mode="wait" initial={false}>
                                   <motion.span
@@ -1036,7 +1037,7 @@ export function ThesisShowcase({ onInspectBrief }: ThesisShowcaseProps) {
                   {/* Left: Table 4.4 NPL Stress Buckets with Hover Accent */}
                   <div className="border border-white/10 bg-[#151513] p-4">
                     <span className="font-mono-tech block text-[10px] tracking-[0.1em] text-[#b8a581] uppercase">
-                      Table 4.4 · Profitability Collapse Above 10% NPL
+                      Table 4.4 · Profitability across NPL bands
                     </span>
                     <div className="mt-3 space-y-2">
                       {THESIS_NPL_BUCKETS.map((b, idx) => {
@@ -1121,7 +1122,7 @@ export function ThesisShowcase({ onInspectBrief }: ThesisShowcaseProps) {
                   <div className="border border-white/10 bg-[#151513] p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-mono-tech text-[10px] tracking-[0.1em] text-[#b8a581] uppercase">
-                        Table 4.2 · 2016–2025 Stress Trajectory (Median %)
+                        Table 4.2 · 2016–2025 median NPL and ROA (%)
                       </span>
                       <div className="flex items-center gap-3 font-mono-tech text-[10px]">
                         <span className="inline-flex items-center gap-1 text-[#9ED1B0]">

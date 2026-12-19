@@ -10,6 +10,8 @@ export function SinglePageContactFooter({
 }: {
   activeTrack: PracticeTrack;
 }) {
+  const isFinance = activeTrack === "finance-fintech";
+
   return (
     <>
       <section
@@ -19,15 +21,17 @@ export function SinglePageContactFooter({
         <div className="editorial-container grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.88fr_1.12fr]">
           <div>
             <span className="font-mono-tech text-[11px] font-medium tracking-[0.12em] text-[var(--ochre)] uppercase">
-              Contact · Direct Inquiry
+              {isFinance ? "Contact" : "Contact · Direct Inquiry"}
             </span>
             <h2 className="font-serif-display mt-3 text-[clamp(2.4rem,4.6vw,3.8rem)] leading-[1.05] font-medium text-[var(--ink)]">
-              Let&apos;s Discuss Your Next Initiative.
+              {isFinance
+                ? "Get in touch"
+                : "Let's Discuss Your Next Initiative."}
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
-              Open to commercial brand direction, performance campaigns, SaaS
-              product films, and Finance &amp; Fintech analyst or research
-              collaborations.
+              {isFinance
+                ? "Open to entry-level roles, internships and research work in financial analysis, banking, credit assessment and fintech."
+                : "Open to commercial brand direction, performance campaigns, SaaS product films, and Finance & Fintech analyst or research collaborations."}
             </p>
 
             <div className="mt-8 border border-[var(--border)] bg-[var(--surface)] p-6">
@@ -74,7 +78,7 @@ export function SinglePageContactFooter({
                       Location
                     </dt>
                     <dd className="mt-0.5 text-[var(--ink-secondary)]">
-                      {CONTACT.address}
+                      {isFinance ? CONTACT.locationShort : CONTACT.address}
                     </dd>
                   </div>
                 </div>
@@ -86,7 +90,7 @@ export function SinglePageContactFooter({
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--canvas)] px-4 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)]"
                 >
                   <FileText className="h-3.5 w-3.5 text-[var(--accent)]" />
-                  <span>Open Printable CV</span>
+                  <span>{isFinance ? "Download my CV" : "Open Printable CV"}</span>
                 </Link>
                 <a
                   href={CONTACT.linkedinHref}
@@ -101,7 +105,7 @@ export function SinglePageContactFooter({
             </div>
           </div>
 
-          <ContactComposer />
+          <ContactComposer key={activeTrack} variant={activeTrack} />
         </div>
       </section>
 

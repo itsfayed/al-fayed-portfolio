@@ -1,5 +1,8 @@
 import { THESIS_PDF_HREF } from "@/lib/constants";
 import type {
+  FinanceEducationItem,
+  FinanceExperienceItem,
+  FinanceLeadershipItem,
   FinanceMandate,
   MetricStat,
   ThesisCrisisMilestone,
@@ -10,65 +13,100 @@ import type {
 } from "@/types/portfolio";
 
 export const FINANCE_KPIS: MetricStat[] = [
-  { value: "15 / 142", label: "DSE Banks & Bank-Years Thesis Panel" },
-  { value: "30", label: "Banks & NBFIs Screened (Vertex LLC)" },
-  { value: "20K+", label: "MFS Queries Resolved (bKash)" },
-  { value: "BDT 170K+", label: "Institutional Budgets Governed" },
+  {
+    value: "15 banks",
+    label: "DSE commercial banks in my thesis (142 bank-years, 2016–2025)",
+  },
+  {
+    value: "30 firms",
+    label: "15 listed banks and 15 NBFIs screened at Vertex LLC",
+  },
+  {
+    value: "20,000+",
+    label: "Customer queries resolved in six months at bKash Limited",
+  },
+  {
+    value: "BDT 170,220+",
+    label: "Club funds tracked as UIU Debate Club Treasurer",
+  },
 ];
 
 export const FINANCE_EXPERTISE_AREAS = [
   {
     index: "01",
-    title: "Private Equity & Valuation",
+    title: "Finance",
     description:
-      "Deal screening, commercial due diligence, valuation structuring, MOIC/IRR scenario modeling, and sensitivity testing for Bangladeshi fintech & consumer ventures.",
-    tags: ["GoldKinen PE", "MOIC / IRR", "Forge Global BD"],
+      "Financial analysis, financial modelling, company valuation, due diligence, budgeting, financial reporting, ratio analysis and credit assessment.",
+    tags: [
+      "Company valuation",
+      "Financial modelling",
+      "Due diligence",
+      "Credit assessment",
+    ],
   },
   {
     index: "02",
-    title: "Banking & NBFI Sector Screening",
+    title: "Financial operations",
     description:
-      "Multi-factor equity benchmarking across 15 banks and 15 NBFIs via EPS, NAV, P/E, dividend history, NPL ratios, and balance-sheet turnaround diagnostics.",
-    tags: ["15 Banks + 15 NBFIs", "Turnaround Analysis", "DSE / Amarstock"],
+      "Working knowledge of client invoicing, accounts receivable, debtor ageing reports, payroll reporting, bookkeeping and bank reconciliation. Familiar with Excel, Xero and QuickBooks.",
+    tags: [
+      "Invoicing & AR",
+      "Debtor ageing",
+      "Xero (familiarity)",
+      "QuickBooks (familiarity)",
+    ],
   },
   {
     index: "03",
-    title: "Financial Modelling & Credit SOPs",
+    title: "Data and technology",
     description:
-      "3–5 year operating projections, pricing structures, conservative/normal/high-growth break-even models, and borrower credit assessment checklists.",
-    tags: ["EdTech P2P Model", "Credit Rating SOP", "BSEC / BB Framing"],
+      "Spreadsheet modelling and data cleaning in Excel, panel regression and data scripts in Python, alongside coursework and reporting in Tableau and basic R.",
+    tags: [
+      "Microsoft Excel",
+      "Python (pandas, statsmodels)",
+      "Tableau",
+      "R (Basic)",
+    ],
   },
   {
     index: "04",
-    title: "Python & R Econometrics",
+    title: "Other tools",
     description:
-      "Bank fixed-effects panel regressions, 9,999-repetition Wild-Cluster Bootstrapping, and 32-version robustness testing in Python & R across audited annual reports.",
-    tags: ["Python 3.14.4", "Panel Fixed Effects", "R Diagnostics"],
+      "Report writing, slide preparation and research workflows using standard office software along with practical AI tools and prompt writing.",
+    tags: ["Microsoft Word", "PowerPoint", "AI tools", "Prompt writing"],
   },
 ] as const;
 
-export const FINANCE_MANDATES: FinanceMandate[] = [
+export const FINANCE_PROJECTS: FinanceMandate[] = [
   {
     slug: "goldkinen-private-equity",
-    indexLabel: "MANDATE 01 · PRIVATE EQUITY",
+    indexLabel: "PROJECT 01 · PRIVATE EQUITY CASE",
     financeCategory: "pe-valuation",
     portfolioCategory: "fintech-analysis",
     relatedDiscipline: "finance-fintech",
-    categoryLabel: "Private Equity & Fintech Valuation",
+    categoryLabel: "Private equity investment case",
     organization: "Vertex LLC · Fin Scholars Program",
-    period: "Jul 2026 – Present",
-    title: "GoldKinen — Private Equity Investment Case",
+    period: "2026",
+    title: "GoldKinen: Private equity investment case",
     summary:
-      "End-to-end PE investment memo & Excel valuation model for Bangladesh's digital gold savings fintech covering deal screening, due diligence, MOIC/IRR returns, and sensitivity analysis.",
-    tags: ["PE Valuation", "MOIC / IRR", "GoldKinen ALL.xlsx", "Due Diligence"],
+      "Analyst investment case completed in the Vertex Fin Scholars Program for GoldKinen, a Bangladeshi digital gold savings platform. This was a training case, not an actual investment.",
+    workedOn: [
+      "Due diligence and business review",
+      "Company valuation and Excel model",
+      "MOIC and IRR calculations",
+      "Scenario and sensitivity analysis",
+    ],
+    keyOutcome:
+      "Recommended \"Invest, subject to conditions\" pending audited financials, verified 1:1 gold backing and regulatory clarity. Base case modelled 3.88x MOIC (40.3% IRR) on a proposed BDT 20.0M ticket.",
+    tags: ["Microsoft Excel", "Company valuation", "MOIC & IRR", "Due diligence"],
     metrics: [
-      { label: "Target Company", value: "GoldKinen (Digital Gold)" },
-      { label: "Return Metrics", value: "MOIC & IRR Scenarios" },
-      { label: "Deliverables", value: "3 Memos + Excel Model" },
+      { label: "Recommendation", value: "Invest, subject to conditions" },
+      { label: "Base case", value: "3.88x MOIC · 40.3% IRR" },
+      { label: "Deliverables", value: "3 memos + Excel model" },
     ],
     externalLinks: [
       {
-        label: "Open PE Project Folder",
+        label: "PE project folder",
         href: "https://drive.google.com/drive/folders/1h1UKoIsdAURbYF-7DqvF7UTgJXr5vT5O",
       },
       {
@@ -78,398 +116,548 @@ export const FINANCE_MANDATES: FinanceMandate[] = [
     ],
     brief: {
       background:
-        "Completed under Vertex LLC's Fin Scholars Program across three progressive private equity write-ups paired with a full multi-tab Excel workbook (GoldKinen ALL.xlsx).",
+        "Completed through the Vertex LLC Fin Scholars Program across three progressive write-ups and a multi-sheet Excel model (GoldKinen ALL.xlsx). Presented as an analyst training case rather than an actual investment.",
       objective:
-        "Evaluate GoldKinen as a private equity investment opportunity within Bangladesh's emerging digital micro-savings and gold fintech market.",
-      role: "Financial Analyst Intern",
+        "Review GoldKinen's digital gold savings model in Bangladesh, estimate potential returns and identify the conditions needed before investing.",
+      role: "Financial Analyst Intern (Fin Scholars Program)",
       strategicThinking:
-        "Structured the deal thesis around unit-economics scalability, regulatory compliance, and downside protection across macro gold-price and user-retention bands.",
+        "Looked closely at unit economics, revenue growth (BDT 3.2M to BDT 26.4M modelled from 2024 to 2026), custody risks around physical gold backing and how retention or gold price shifts affect downside returns.",
       contribution:
-        "Conducted deal screening, competitive due diligence, financial valuation modeling, MOIC/IRR return attribution, and multi-variable sensitivity testing.",
+        "Completed business and financial due diligence, built the valuation model, calculated MOIC and IRR under multiple exit scenarios, ran sensitivity tests and wrote the three case memos.",
       deliverables:
-        "Private Equity Project Memos 1–3 & Valuation Workbook (GoldKinen ALL.xlsx).",
+        "Three private equity case memos and the GoldKinen ALL.xlsx valuation workbook.",
       outcome:
-        "Produced an institutional-grade investment recommendation backed by quantified upside and downside cases.",
+        "Concluded with an \"Invest, subject to conditions\" recommendation subject to audited financial statements, independent verification of 1:1 gold backing, regulatory confirmation and standard investor protections.",
     },
   },
   {
     slug: "dse-bank-nbfi-screening",
-    indexLabel: "MANDATE 02 · EQUITY & TURNAROUND",
+    indexLabel: "PROJECT 02 · BANKING & NBFI",
     financeCategory: "banking-credit",
     portfolioCategory: "finance-research",
     relatedDiscipline: "finance-fintech",
-    categoryLabel: "Equity Screening & Banking Turnaround",
-    organization: "Vertex LLC · DSE & Amarstock",
-    period: "Jul 2026 – Present",
-    title: "15 Banks & 15 NBFIs Sector Screening",
+    categoryLabel: "Banking and NBFI screening",
+    organization: "Vertex LLC · Fin Scholars Program",
+    period: "2026",
+    title: "Banking and NBFI sector screening",
     summary:
-      "Screened 30 listed financial institutions via Amarstock, DSE, and annual reports using EPS, NAV, P/E, dividend, and NPL metrics, followed by turnaround analysis on the Least Performing Banks.",
-    tags: ["15 Banks + 15 NBFIs", "NPL Diagnostics", "Turnaround Strategy"],
+      "Screened 15 listed banks and 15 NBFIs in Bangladesh on earnings, market multiples and loan quality to identify weaker-performing banks for further turnaround analysis.",
+    workedOn: [
+      "Collected EPS, NAV, P/E ratio, dividend history and NPL ratios for 30 institutions",
+      "Compared financial performance using DSE, Amarstock and annual report figures",
+      "Reviewed the weakest-performing banks for further turnaround analysis",
+    ],
+    keyOutcome:
+      "Shortlisted AB Bank PLC, Global Islami Bank PLC and United Commercial Bank PLC based on high NPL ratios, losses and capital pressure, then outlined a four-stage turnaround plan.",
+    tags: ["Google Sheets", "DSE & Amarstock", "Ratio analysis", "NPL review"],
     metrics: [
-      { label: "Universe Covered", value: "15 Banks + 15 NBFIs" },
-      { label: "Data Sources", value: "DSE, Amarstock, ARs" },
-      { label: "Deep Dive", value: "Least Performing Banks" },
+      { label: "Screened", value: "15 banks + 15 NBFIs" },
+      { label: "Core ratios", value: "EPS, NAV, P/E, dividends, NPL" },
+      { label: "Follow-up", value: "3 weaker banks reviewed" },
     ],
     externalLinks: [
       {
-        label: "Bank & NBFI Folder",
+        label: "Bank & NBFI folder",
         href: "https://drive.google.com/drive/folders/1Ip-IHIgK7udGV99eOraRALgMD_FFmaQ_",
       },
       {
-        label: "Screening Sheet (Task 5)",
+        label: "Screening sheet",
         href: "https://docs.google.com/spreadsheets/d/1G39ahNgBRN9ZyzlPDgZ2xW5qSIindKO_Ll_rNXmpNec/edit?usp=drive_web",
       },
     ],
     brief: {
       background:
-        "Executed across 30 Dhaka Stock Exchange-listed financial institutions using audited annual reports alongside Amarstock and DSE disclosures, compiled with dedicated Bank & NBFI Process and Least Performing Banks reports.",
+        "Completed during the Vertex Fin Scholars Program using Dhaka Stock Exchange disclosures, Amarstock figures and published annual reports.",
       objective:
-        "Benchmark relative valuation, asset quality, and earnings resilience across 30 Dhaka Stock Exchange financial institutions.",
-      role: "Financial Analyst Intern",
+        "Compare profitability, market valuation and asset quality across 15 listed banks and 15 NBFIs, then study why the weakest banks fell behind.",
+      role: "Financial Analyst Intern (Fin Scholars Program)",
       strategicThinking:
-        "Combined market multiples (P/E, NAV) with fundamental asset-quality indicators (NPL ratios, dividend consistency) to isolate structural distress.",
+        "Paired market ratios (P/E, NAV, dividend history) with balance-sheet risk metrics (NPL ratios, net losses and capital adequacy) so low share prices were not misread as cheap value.",
       contribution:
-        "Built the 30-institution screening matrix in Google Sheets and executed a targeted turnaround diagnostic on the weakest commercial banks.",
+        "Compiled the 30-institution screening sheet in Google Sheets, wrote the screening process note and prepared a turnaround review covering AB Bank PLC, Global Islami Bank PLC and United Commercial Bank PLC.",
       deliverables:
-        "Bank & NBFI Screening Workbook, Process Doc & Least Performing Banks Diagnostic.",
+        "Task 5 screening spreadsheet, Bank and NBFI process document and Least Performing Banks review.",
       outcome:
-        "Identified key balance-sheet restructuring levers across capital adequacy and non-performing asset recovery.",
+        "Organized turnaround priorities into four stages: asset and liquidity stabilization, recapitalization and governance, operational improvement and sustainable growth.",
     },
   },
   {
     slug: "edtech-financial-model",
-    indexLabel: "MANDATE 03 · FINTECH MODELLING",
+    indexLabel: "PROJECT 03 · FINANCIAL MODELLING",
     financeCategory: "fintech-strategy",
     portfolioCategory: "fintech-analysis",
     relatedDiscipline: "finance-fintech",
-    categoryLabel: "Operating Model & P2P Architecture",
-    organization: "Vertex LLC · Education Funding",
-    period: "Jul 2026 – Present",
-    title: "P2P EdTech Financing Platform & 3–5 Yr Model",
+    categoryLabel: "Fintech operating model",
+    organization: "Vertex LLC · Fin Scholars Program",
+    period: "2026",
+    title: "P2P education financing model",
     summary:
-      "Designed a BSEC/Bangladesh Bank-aligned P2P education financing model connecting educator-investors with private educational institutions, complete with 3–5 year forecasts and break-even scenarios.",
-    tags: ["3–5 Yr Forecast", "Pricing Structure", "P2P EdTech", "Break-Even"],
+      "Financial model for an education financing platform connecting educators looking for higher returns than standard deposits with private schools and training centres that lack collateral for bank loans.",
+    workedOn: [
+      "Built three-to-five-year financial projections",
+      "Structured pricing and fee assumptions",
+      "Ran break-even analysis across conservative, normal and high-growth scenarios",
+    ],
+    keyOutcome:
+      "Mapped unit economics and break-even timelines across three growth scenarios. Any actual launch would require establishing a regulatory route with BSEC and Bangladesh Bank and working through licensed banking and payment partners.",
+    tags: ["Google Sheets", "3–5 year projections", "Break-even analysis", "Scenarios"],
     metrics: [
-      { label: "Horizon", value: "3 to 5 Years" },
-      { label: "Scenarios", value: "Conservative / Normal / High" },
-      { label: "Regulatory", value: "BSEC & Bangladesh Bank" },
+      { label: "Horizon", value: "3 to 5 years" },
+      { label: "Scenarios", value: "Conservative, normal, high" },
+      { label: "Focus", value: "Pricing & break-even" },
     ],
     externalLinks: [
       {
-        label: "Fintech Platform Doc",
+        label: "Platform concept doc",
         href: "https://docs.google.com/document/d/1hX-TqJ7T0ji_AORjfjemwVoR1I5De9zxo9ycblRINRw/edit?usp=drive_web",
       },
       {
-        label: "Platform Financial Model",
+        label: "Financial model sheet",
         href: "https://docs.google.com/spreadsheets/d/1kS6KD-7RwroT9_ct5ayVULPDJHJSy4rj3mah9Fz7KeU/edit?usp=drive_web",
       },
     ],
     brief: {
       background:
-        "Private educational institutions in Bangladesh frequently face bank-loan friction from limited collateral, while educators lack higher-return fixed-income alternatives. This mandate bridges both sides via licensed banking/payment rails.",
+        "Private schools, colleges and training centres in Bangladesh often struggle to qualify for bank loans because of limited collateral, while educators have few simple savings options beyond bank deposits.",
       objective:
-        "Establish commercial viability, regulatory pathway, unit pricing, and capital runway requirements for an education-sector funding platform.",
-      role: "Financial Modeling Analyst",
+        "Test whether a peer-to-peer education financing platform can reach break-even under practical onboarding, fee and cost assumptions.",
+      role: "Financial Analyst Intern (Fin Scholars Program)",
       strategicThinking:
-        "Anchored revenue assumptions to realistic cohort adoption curves and explicit break-even thresholds under conservative, normal, and high-growth stress.",
+        "Kept revenue forecasts tied to clear borrower and lender onboarding numbers, and noted clearly that launching in practice would depend on establishing a regulatory route with BSEC and Bangladesh Bank alongside licensed banking and payment partners.",
       contribution:
-        "Authored the Fintech Platform architecture doc and built the 3–5 year projection, pricing schedule, and break-even sensitivity sheet.",
+        "Wrote the platform concept note and built the three-to-five-year financial model with pricing tables, break-even thresholds and three growth scenarios.",
       deliverables:
-        "Fintech Platform Strategy Doc & Dynamic 3–5 Year Financial Model Sheet.",
+        "Fintech Platform concept document and 3–5 year financial model spreadsheet.",
       outcome:
-        "Equipped decision-makers with transparent break-even timelines alongside compliant licensed settlement structure.",
+        "Showed how onboarding volume, pricing and acquisition costs affect break-even timing across conservative, normal and high-growth cases.",
     },
   },
   {
     slug: "credit-assessment-sop",
-    indexLabel: "MANDATE 04 · CREDIT GOVERNANCE",
+    indexLabel: "PROJECT 04 · CREDIT GOVERNANCE",
     financeCategory: "banking-credit",
     portfolioCategory: "finance-research",
     relatedDiscipline: "finance-fintech",
-    categoryLabel: "Credit Assessment & Rating Benchmarks",
-    organization: "Vertex LLC · Credit Policy",
-    period: "Jul 2026 – Present",
-    title: "Credit Assessment SOP & Rating Systems",
+    categoryLabel: "Credit assessment & governance",
+    organization: "Vertex LLC · Fin Scholars Program",
+    period: "2026",
+    title: "Credit assessment SOP and rating systems",
     summary:
-      "Standardized end-to-end credit underwriting SOP with borrower documentation checklists and sample forms across a 3-part benchmark comparing global vs. Bangladeshi credit rating systems.",
-    tags: ["Credit SOP", "Borrower Checklists", "Global vs. BD Ratings"],
+      "Credit assessment and credit governance documentation covering borrower verification checklists, review workflows, sample forms and a comparison of global and Bangladeshi credit rating systems.",
+    workedOn: [
+      "Created five-stage borrower documentation checklists and sample assessment forms",
+      "Mapped a 12-stage credit assessment workflow from inquiry to senior review",
+      "Compared global credit rating systems with Bangladeshi rating agencies",
+    ],
+    keyOutcome:
+      "Brought KYC verification, bank statements, CIB credit history and collateral checks into one clear review sequence.",
+    tags: ["Credit SOP", "Borrower checklists", "Sample forms", "Rating systems"],
     metrics: [
-      { label: "Process Output", value: "3-Part Credit Series" },
-      { label: "Toolkit", value: "Checklists & Sample Forms" },
-      { label: "Benchmark", value: "Global vs. BD Ratings" },
+      { label: "Workflow", value: "12-step credit process" },
+      { label: "Toolkit", value: "Checklists & sample forms" },
+      { label: "Comparison", value: "Global vs. BD ratings" },
     ],
     externalLinks: [
       {
-        label: "Open Credit Ratings Folder",
+        label: "Credit ratings folder",
         href: "https://drive.google.com/drive/folders/1RQ1fW4i-b1VMJDhkU17Om6bufkz17jCj",
       },
       {
-        label: "Credit Rating 1 Doc",
+        label: "Credit rating overview",
         href: "https://docs.google.com/document/d/1oZW_kvANxZKu34SlzZnfONAupTECBwDhNP5_0JrLK9o/edit?usp=drive_web",
       },
     ],
     brief: {
       background:
-        "Compiled across three progressive Fin Scholars research documents (Credit Rating 1, Credit Ratings 2, Credit Ratings 3) establishing institutional borrower screening standards.",
+        "Prepared across three Fin Scholars Program assignments (Credit Rating 1, Credit Ratings 2 and Credit Ratings 3) focused on credit assessment and credit governance.",
       objective:
-        "Standardize borrower underwriting documentation and contextualize local Bangladeshi credit ratings against international frameworks.",
-      role: "Credit Governance Analyst",
+        "Document what a lender checks before approving a business loan and explain how local Bangladeshi credit ratings compare with global rating systems.",
+      role: "Financial Analyst Intern (Fin Scholars Program)",
       strategicThinking:
-        "Reduced underwriting ambiguity by mapping required borrower verification artifacts alongside rating-scale alignment.",
+        "Split document collection into clear stages (initial inquiry, identity and business checks, financial review, credit analysis preparation and legal security) so files are complete before risk scoring.",
       contribution:
-        "Authored the credit assessment SOP, structured borrower checklists and sample forms, and benchmarked global vs. Bangladeshi rating systems.",
-      deliverables: "Credit Ratings Process Series (Docs 1–3) & Underwriting SOP.",
+        "Drafted the 12-stage credit workflow, created borrower documentation checklists and sample assessment forms and compared Bangladeshi rating practices with global agency frameworks.",
+      deliverables:
+        "Three credit assessment and rating documents stored in the Credit Ratings Process folder.",
       outcome:
-        "Delivered a repeatable, audit-ready credit review workflow.",
+        "Provided a step-by-step reference for borrower screening, documentation control and internal credit review.",
     },
   },
   {
+    slug: "transaction-ip-risk-reporting",
+    indexLabel: "PROJECT 05 · RISK DATA ANALYTICS",
+    financeCategory: "data-operations",
+    portfolioCategory: "fintech-analysis",
+    relatedDiscipline: "finance-fintech",
+    categoryLabel: "Data quality & risk reporting",
+    organization: "Practical Risk Analytics Assessment",
+    period: "2026",
+    title: "Transaction data quality and IP risk reporting",
+    summary:
+      "Python and Excel audit of 600 transaction records (2022–2023) across four services, five payment methods and 41 locations to review data quality, IPv4 classifications and amount distributions.",
+    workedOn: [
+      "Checked 600 records for missing values, duplicate emails, duplicate IPs and mixed date formats",
+      "Classified every IPv4 address against IANA ranges using Python's ipaddress module",
+      "Tested transaction amounts with the 1.5xIQR rule and reviewed non-global IP rates by channel",
+    ],
+    keyOutcome:
+      "Flagged 84 non-global IP records (14.0%: 42 Reserved, 34 Multicast, 4 Loopback, 3 Private RFC1918, 1 Other) and zero amount outliers. Reported strictly as data-quality anomalies and risk indicators needing raw log checks, not confirmed fraud.",
+    availabilityNote:
+      "Assessment dataset and report are confidential and not published.",
+    tags: ["Python (pandas)", "ipaddress", "Microsoft Excel", "Data quality"],
+    metrics: [
+      { label: "Records audited", value: "600 transactions" },
+      { label: "Non-global IPs", value: "84 records (14.0%)" },
+      { label: "Amount outliers", value: "0 (1.5xIQR check)" },
+    ],
+    brief: {
+      background:
+        "Completed as a practical risk and data-quality assessment covering 600 transaction records across four services, five payment methods, four membership tiers and 41 locations.",
+      objective:
+        "Check the dataset for capture issues, classify customer IP addresses against standard internet routing rules and outline next steps without overstating what the data shows.",
+      role: "Analyst (Practical Risk Assessment)",
+      strategicThinking:
+        "Kept data anomalies separate from confirmed fraud. Because the dataset had no chargeback, refund or fraud outcome labels, non-global IPs were reported as logging and validation signals that need raw server and payment-gateway log checks first.",
+      contribution:
+        "Wrote a Python script (pandas and ipaddress) to clean fields, classify IPv4 blocks, audit date formatting (227 Excel dates mixed with 373 text strings), run 1.5xIQR amount checks and produce an analysis-ready Excel file and summary report.",
+      deliverables:
+        "Python risk script, analysis-ready Excel workbook and risk review report (confidential files withheld).",
+      outcome:
+        "Found that 90.5% of the 84 non-global IPs fell into Reserved (42) and Multicast (34) ranges, with higher rates in specific payment and service channels, giving clear priorities for IP-capture and ingestion checks.",
+    },
+  },
+  {
+    slug: "financial-operations-credit-control",
+    indexLabel: "PROJECT 06 · KNOWLEDGE & TOOLS",
+    financeCategory: "data-operations",
+    portfolioCategory: "finance-research",
+    relatedDiscipline: "finance-fintech",
+    categoryLabel: "Financial operations knowledge",
+    organization: "Accounting & Receivables Study",
+    period: "Foundational",
+    title: "Financial operations and credit control",
+    summary:
+      "Areas of knowledge and tool familiarity covering client invoicing, accounts receivable, debtor ageing reports, payroll reporting, cost analysis, bookkeeping and bank reconciliation.",
+    workedOn: [
+      "Client invoicing, billing and accounts receivable tracking",
+      "Outstanding invoice monitoring, debtor follow-ups and ageing reports",
+      "Payroll reporting, gross payment reporting, cost analysis and payment reporting",
+      "Bookkeeping fundamentals and bank reconciliation workflows",
+    ],
+    keyOutcome:
+      "Presented clearly as areas of study, workflow knowledge and tool familiarity (Microsoft Excel, Xero and QuickBooks), not prior accounting employment or advanced software proficiency.",
+    availabilityNote:
+      "Knowledge area and tool familiarity summary (no public client files).",
+    tags: [
+      "Microsoft Excel",
+      "Xero (familiarity)",
+      "QuickBooks (familiarity)",
+      "Ageing reports",
+    ],
+    metrics: [
+      { label: "Receivables", value: "Invoicing, AR & ageing" },
+      { label: "Reporting", value: "Payroll, costs & reconciliation" },
+      { label: "Tools", value: "Excel, Xero, QuickBooks" },
+    ],
+    brief: {
+      background:
+        "Built through finance coursework, student club treasury record-keeping and structured study of billing, receivables and bookkeeping workflows.",
+      objective:
+        "Build practical readiness for entry-level finance, billing, receivables and bookkeeping support roles.",
+      role: "Finance & Fintech Graduate (Knowledge & Tool Familiarity)",
+      strategicThinking:
+        "Focuses on clean routine records: matching invoices to payments, monitoring overdue balances by ageing bucket and reconciling bank statements before reporting.",
+      contribution:
+        "Covers client invoicing and billing, accounts receivable, outstanding invoice monitoring, debtor follow-ups and ageing reports, payroll and gross payment reporting, cost analysis, payment reporting, bookkeeping and bank reconciliation.",
+      deliverables:
+        "Working familiarity with Microsoft Excel, Xero and QuickBooks workflows.",
+      outcome:
+        "Provides a clear starting base for junior financial operations and credit control work.",
+    },
+  },
+];
+
+export const ADDITIONAL_FINTECH_NOTES: FinanceMandate[] = [
+  {
     slug: "forge-global-bd-perspective",
-    indexLabel: "MANDATE 05 · PRIVATE MARKETS STRATEGY",
+    indexLabel: "RESEARCH NOTE · PRIVATE MARKETS",
     financeCategory: "pe-valuation",
     portfolioCategory: "fintech-analysis",
     relatedDiscipline: "finance-fintech",
-    categoryLabel: "Private Equity Platform Localization",
+    categoryLabel: "Private markets localization",
     organization: "Vertex LLC · Fin Scholars Program",
-    period: "Jul 2026 – Present",
-    title: "Forge Global — Bangladesh Investor Perspective",
+    period: "2026",
+    isSupplementary: true,
+    title: "Forge Global: Bangladesh investor perspective",
     summary:
-      "Analyzed Bangladeshi investor trust psychology (BSEC custody, founder accountability, financial transparency) for adapting secondary private-equity marketplaces beyond FDR, DPS, Gold, and DSE stocks.",
-    tags: ["Forge Global", "Investor Trust", "BSEC Custody", "Private Equity"],
+      "Short note on the trust questions Bangladeshi investors raise before considering private company shares instead of familiar options like FDRs, DPS, gold or DSE stocks.",
+    workedOn: [
+      "Listed seven core investor trust questions covering ownership, BSEC registration and custody",
+      "Outlined an \"educate before selling\" approach and basic platform fee structure",
+    ],
+    keyOutcome:
+      "Highlighted that asset protection, transparent custody and audited diligence matter more locally than growth claims.",
+    tags: ["Private markets", "Investor trust", "BSEC custody"],
     metrics: [
-      { label: "Core Barrier", value: "Trust & Custody Clarity" },
-      { label: "Familiar Assets", value: "FDR, DPS, Gold, DSE" },
-      { label: "Go-to-Market", value: "Educate Before Selling" },
+      { label: "Core barrier", value: "Trust & custody clarity" },
+      { label: "Familiar assets", value: "FDR, DPS, gold, DSE" },
+      { label: "Approach", value: "Educate before selling" },
     ],
     externalLinks: [
       {
-        label: "Open Strategy Doc",
+        label: "Strategy note",
         href: "https://docs.google.com/document/d/1jMXbi_sh07AKdJxYiBp4ZJdg6HU4z1_HXwQX1em4w3U/edit?usp=drive_web",
       },
     ],
     brief: {
       background:
-        "Bangladeshi retail and HNWI investors heavily anchor around familiar instruments—FDR, DPS, Gold, Real Estate, and listed DSE stocks—requiring structural trust assurances before participating in private equity.",
+        "Written during the Fin Scholars Program to examine how a secondary private-equity marketplace like Forge Global would be received in Bangladesh.",
       objective:
-        "Map the core questions Bangladeshi investors ask before allocating capital into private companies via a Forge Global-style marketplace.",
-      role: "Market & Fintech Localization Analyst",
+        "List the main trust and legal questions Bangladeshi investors ask before putting money into private shares.",
+      role: "Financial Analyst Intern (Fin Scholars Program)",
       strategicThinking:
-        "Structured the localized trust framework around seven investor verification pillars: ownership disclosure, BSEC registration, share custody, legal agreements, audited diligence, credible co-investors, and return realism.",
+        "Compared private shares against instruments local investors already know (FDR, DPS, gold, real estate and listed stocks) and focused on custody, audit proof and legal agreements.",
       contribution:
-        "Developed the Forge Global BD investor trust matrix and 'Educate Before Selling' market-entry positioning.",
-      deliverables: "Forge Global BD Perspective Strategy Brief.",
+        "Drafted a seven-question investor trust checklist and summarized typical management, performance and deal fee lines.",
+      deliverables: "Forge Global BD Perspective document.",
       outcome:
-        "Defined concrete product-trust requirements for introducing secondary private equity in Bangladesh.",
+        "Clarified the basic transparency and legal checks needed before introducing private-market platforms locally.",
     },
   },
   {
     slug: "p2p-fintech-client-acquisition-bd",
-    indexLabel: "MANDATE 06 · FINTECH GROWTH STRATEGY",
+    indexLabel: "RESEARCH NOTE · FINTECH GROWTH",
     financeCategory: "fintech-strategy",
     portfolioCategory: "fintech-analysis",
     relatedDiscipline: "finance-fintech",
-    categoryLabel: "P2P Marketplace Acquisition",
+    categoryLabel: "P2P marketplace acquisition",
     organization: "Vertex LLC · Fin Scholars Program",
-    period: "Jul 2026 – Present",
-    title: "P2P Fintech Client Acquisition Strategy — BD",
+    period: "2026",
+    isSupplementary: true,
+    title: "P2P fintech client acquisition strategy",
     summary:
-      "Segmented lender & borrower acquisition blueprint across salaried professionals, SME wholesalers, Probashi diaspora corridors (UK/UAE/KSA/NA), corporate groups, and university ecosystems.",
-    tags: ["Client Acquisition", "Probashi Corridor", "SME Lending", "Bangladesh"],
+      "Channel breakdown for reaching lenders and borrowers on a two-sided peer-to-peer lending platform in Bangladesh across salaried professionals, SMEs, diaspora communities and campuses.",
+    workedOn: [
+      "Segmented lender groups across salaried professionals, SME wholesalers and diaspora corridors (UK, UAE, KSA, North America)",
+      "Mapped borrower outreach across tuition, medical, employee and small-shop working capital needs",
+    ],
+    keyOutcome:
+      "Matched each lender and borrower segment to practical offline and digital outreach channels.",
+    tags: ["P2P lending", "Client segments", "Bangladesh market"],
     metrics: [
-      { label: "Core Model", value: "Two-Sided P2P Marketplace" },
-      { label: "Lender Segments", value: "5 Target Cohorts" },
-      { label: "Diaspora Reach", value: "UK, UAE, KSA & NA" },
+      { label: "Model", value: "Two-sided P2P lending" },
+      { label: "Lender groups", value: "Salaried, SMEs & diaspora" },
+      { label: "Borrower needs", value: "SMEs, tuition & medical" },
     ],
     externalLinks: [
       {
-        label: "Open Acquisition Strategy Doc",
+        label: "Acquisition note",
         href: "https://docs.google.com/document/d/138iCEUEe0ZxJSISViUu6_d98P8cJRScEvy-0_iaoGlk/edit?usp=drive_web",
       },
     ],
     brief: {
       background:
-        "Scaling a two-sided P2P lending marketplace in Bangladesh requires synchronized acquisition across liquid lender segments and creditworthy SME/individual borrowers.",
+        "Prepared during the Fin Scholars Program to map how a local P2P lending platform could build both sides of its marketplace.",
       objective:
-        "Design a channel-specific client acquisition strategy tailored to trusted financial, commercial, and diaspora networks in Bangladesh.",
-      role: "Fintech Strategy Analyst",
+        "Group realistic lender and borrower segments in Bangladesh and match them to practical outreach channels.",
+      role: "Financial Analyst Intern (Fin Scholars Program)",
       strategicThinking:
-        "Paired digital acquisition for doctors, bankers, engineers, and Probashi investors with direct B2B market visits for wholesalers, distributors, and factory ecosystems.",
+        "Paired digital channels for salaried professionals and overseas Bangladeshis with direct market visits and partnerships for SMEs and workers.",
       contribution:
-        "Mapped five primary lender cohorts alongside tailored outreach channels and campus/case-competition awareness funnels.",
-      deliverables: "P2P Fintech Client Acquisition Strategy Document.",
+        "Mapped primary lender segments and borrower needs with concrete outreach methods.",
+      deliverables: "P2P Fintech Client Acquisition Strategy document.",
       outcome:
-        "Delivered an actionable multi-segment distribution playbook bridging finance and commercial growth.",
+        "Produced a clear channel reference covering both lender supply and borrower demand.",
     },
   },
   {
     slug: "prosper-bd-lending-perspective",
-    indexLabel: "MANDATE 07 · DIGITAL LENDING LOCALIZATION",
+    indexLabel: "RESEARCH NOTE · DIGITAL LENDING",
     financeCategory: "banking-credit",
     portfolioCategory: "fintech-analysis",
     relatedDiscipline: "finance-fintech",
-    categoryLabel: "Consumer Lending Model Adaptation",
+    categoryLabel: "Consumer lending adaptation",
     organization: "Vertex LLC · Fin Scholars Program",
-    period: "Jul 2026 – Present",
-    title: "Prosper Marketplace — Bangladesh Lending Adaptation",
+    period: "2026",
+    isSupplementary: true,
+    title: "Prosper Marketplace: Bangladesh lending adaptation",
     summary:
-      "Evaluated behavioral attitudes toward digital P2P credit in Bangladesh—translating transparent brokerage, rapid bank-beating disbursement, partner NBFI trust, and public repayment histories.",
-    tags: ["Prosper Model", "Digital Lending", "Bank / NBFI Trust", "Pricing"],
+      "Short review of local borrower and investor attitudes toward online peer-to-peer credit, focusing on bank and NBFI partnerships, fee clarity and plain Bangla and English explanations.",
+    workedOn: [
+      "Mapped seven common local concerns around digital lending into practical product responses",
+      "Summarized origination, servicing and data-service revenue lines",
+    ],
+    keyOutcome:
+      "Showed that partner bank or NBFI credibility, visible repayment records and competitive fees are central to adoption.",
+    tags: ["Digital lending", "Bank partnerships", "Fee structure"],
     metrics: [
-      { label: "Value Prop", value: "Faster Than Bank Credit" },
-      { label: "Trust Anchor", value: "Bank / NBFI Partnerships" },
-      { label: "Transparency", value: "Open Brokerage & History" },
+      { label: "Trust anchor", value: "Bank & NBFI partners" },
+      { label: "Main friction", value: "Fees & unfamiliarity" },
+      { label: "Communication", value: "Plain Bangla & English" },
     ],
     externalLinks: [
       {
-        label: "Open Prosper BD Doc",
+        label: "Prosper BD note",
         href: "https://docs.google.com/document/d/13i1W5OzVD3prNedd0gG5gGYFaYD0nvhCAU-h3XANCo4/edit?usp=drive_web",
       },
     ],
     brief: {
       background:
-        "Adapting US peer-to-peer lending models like Prosper to Bangladesh requires overcoming widespread skepticism around digital credit pricing and unfamiliar online intermediaries.",
+        "Completed during the Fin Scholars Program to study what would need to change if a US peer-to-peer lender like Prosper operated in Bangladesh.",
       objective:
-        "Identify seven key Bangladeshi borrower/investor attitudes and design concrete platform responses for trust and conversion.",
-      role: "Fintech Product & Risk Analyst",
+        "Identify key local attitudes toward online credit and define straightforward ways to address them.",
+      role: "Financial Analyst Intern (Fin Scholars Program)",
       strategicThinking:
-        "Linked price sensitivity and unfamiliarity with institutional co-branding (bank/NBFI partners), transparent fee brokerage, and visible borrower repayment track records.",
+        "Focused on practical trust builders: known bank or NBFI partners, transparent fees, published repayment records and simple bilingual explanations.",
       contribution:
-        "Authored the attitude-to-solution matrix mapping institutional trust, application speed, competitive rates, and proof mechanisms.",
-      deliverables: "Prosper BD Lending Perspective Localization Brief.",
+        "Built an attitude-to-approach matrix, summarized platform revenue streams and outlined an initial acquisition sequence.",
+      deliverables: "Prosper BD Lending Perspective document.",
       outcome:
-        "Clarified the product-market trust architecture needed to launch compliant peer lending locally.",
+        "Outlined the basic trust, pricing and educational steps required for local peer-to-peer lending.",
     },
   },
 ];
 
+export const FINANCE_MANDATES: FinanceMandate[] = [
+  ...FINANCE_PROJECTS,
+  ...ADDITIONAL_FINTECH_NOTES,
+];
+
 export const ECONOMETRIC_THESIS: FinanceMandate = {
   slug: "bangladesh-bank-profitability-thesis",
-  indexLabel: "BBA HONOURS THESIS · OCTOBER 2026",
+  indexLabel: "UNDERGRADUATE THESIS · 2026",
   financeCategory: "econometrics",
   portfolioCategory: "finance-research",
   relatedDiscipline: "finance-fintech",
-  categoryLabel: "Empirical Econometrics · 75 Pages",
-  organization: "United International University · School of Business & Economics",
-  period: "Oct 2026",
+  categoryLabel: "Panel data research · 75 pages",
+  organization: "United International University",
+  period: "2026",
   title:
-    "Determinants of Bank Profitability in Bangladesh: A Panel Data Analysis of Listed Commercial Banks, 2016–2025",
+    "Determinants of Bank Profitability in Bangladesh: A Panel Data Analysis of Listed Commercial Banks",
   summary:
-    "75-page empirical thesis supervised by Zinnatun Nesa across 15 DSE-listed commercial banks (142 bank-years, 1,482 manually verified figures) using Python Fixed Effects, Wild-Cluster Bootstrapping (9,999 reps), and a 32-version specification robustness grid.",
+    "Undergraduate thesis at United International University (2026) studying 15 DSE-listed commercial banks across 142 bank-year observations (2016–2025) collected from audited annual reports. Capital adequacy was the most consistent positive factor associated with profitability across 32 models (within R² = 0.73), while the baseline model did not find a statistically significant NPL effect. Findings show statistical association, not causation.",
+  workedOn: [
+    "Collected 142 bank-year observations (1,482 figures) by hand from audited annual reports",
+    "Estimated fixed-effects panel regressions in Python (within R² = 0.73)",
+    "Ran 9,999-repetition bootstrap tests and 32 model specifications",
+    "Reviewed disclosed loan-loss provision shortfalls and regulatory waivers at distressed banks",
+  ],
+  keyOutcome:
+    "Capital adequacy was the most consistent positive factor associated with bank profitability across tested models (positive in 32 of 32 specifications, significant in 27 of 32). The baseline model did not find a statistically significant NPL effect. Results show statistical association rather than proven causation.",
   tags: [
-    "15 DSE Banks",
-    "142 Bank-Years",
-    "Python 3.14.4",
-    "32-Model Grid",
-    "Provision Forbearance",
+    "Python (pandas, statsmodels)",
+    "Fixed effects",
+    "9,999 bootstrap reps",
+    "32 specifications",
   ],
   metrics: [
-    { label: "Sample Panel", value: "15 DSE Banks · 142 Bank-Years" },
-    { label: "Model Fit (M2)", value: "Within R² = 0.730 (Bank FE)" },
-    { label: "Robustness Checks", value: "32 Versions · 9,999 Bootstrap" },
+    { label: "Sample", value: "15 DSE banks · 142 bank-years" },
+    { label: "Baseline fit", value: "Within R² = 0.73" },
+    { label: "Testing", value: "32 models · 9,999 bootstrap" },
   ],
   externalLinks: [
     {
-      label: "Read Full Thesis PDF (75 Pages)",
+      label: "Read full thesis PDF (75p)",
       href: THESIS_PDF_HREF,
     },
   ],
   brief: {
     background:
-      "Submitted October 31, 2026 in partial fulfillment of the BBA (Major in Finance & Fintech, ID: 111211017) at United International University under Assistant Professor Zinnatun Nesa. Examines how bank-solo fundamentals interact with ROA through the 2024–2025 Bangladeshi banking stress.",
+      "Undergraduate thesis completed in 2026 for the BBA in Finance & Fintech at United International University, supervised by Assistant Professor Zinnatun Nesa. Covers 13 conventional and 2 Islamic DSE-listed commercial banks from 2016 to 2025.",
     objective:
-      "Test how Non-Performing Loans (NPL), Capital Adequacy (CAR), Bank Size (SIZE), Liquidity (LIQ), and Cost-to-Income (COST) explain Return on Assets (ROA) across 15 listed commercial banks—and whether delayed loan-loss provisioning distorts reported profitability.",
-    role: "Sole Researcher & Quantitative Author",
+      "Examine how non-performing loans (NPL), capital adequacy (CAR), bank size (SIZE), loan-to-deposit ratio (LIQ) and cost-to-income ratio (COST) relate to return on assets (ROA) across 2016–2025.",
+    role: "Author (Undergraduate Thesis)",
     strategicThinking:
-      "Ensured strict bank-solo alignment (not group-level consolidation mismatches), ran 9,999-repetition Webb wild-cluster bootstrap p-values suited for small N=15 panels, and executed a 32-specification robustness grid alongside provision-shortfall what-if simulations.",
+      "Used bank-only figures from audited annual reports rather than mixed group statements, added wild-cluster bootstrap testing suited for the 15-bank panel and checked 32 alternative model specifications.",
     contribution:
-      "Collected 1,482 bank-solo values from 35 audited annual report extracts (2016–2025), scripted all fixed-effects models and bootstrap inference in Python 3.14.4 (linearmodels 7.1, statsmodels 0.15.0, pandas, NumPy, SciPy), and documented regulatory provision shortfalls.",
+      "Collected 1,482 figures by hand from audited annual reports (2016–2025), wrote all cleaning, fixed-effects regression and bootstrap scripts in Python (pandas, statsmodels, linearmodels) and compiled provision-shortfall disclosures.",
     deliverables:
-      "75-Page Empirical Honours Thesis PDF with Full Bank-Solo Dataset & Python Analysis Plan.",
+      "75-page undergraduate thesis PDF with full dataset documentation, 32-model robustness tables and provision-shortfall sensitivity checks.",
     outcome:
-      "Capital Adequacy (+0.043, positive in 32/32 versions, significant in 27/32) and Cost Efficiency (-0.029 capped, negative in 24/24 versions) emerge as the most consistent profitability drivers, while disclosed provision deficits (e.g., IFIC BDT 215,784.80M waiver, One Bank BDT 39,030.37M deficit) mask the headline NPL drag until extreme distressed banks are excluded (-0.032, p < 0.001).",
+      "Capital adequacy was the most consistent positive factor associated with ROA (positive in all 32 specifications, significant in 27), though part of this link may run from profit to capital. The baseline model did not find a statistically significant NPL effect; audited annual reports show large provision shortfalls or deferral waivers at some distressed banks. The study reports associations and does not claim causation.",
   },
 };
 
 export const THESIS_SCOPE_CHIPS: string[] = [
-  "15 DSE Banks",
-  "142 Bank-Years",
-  "1,482 Audited Figures",
-  "Within R² = 0.730",
-  "9,999 Bootstrap Reps",
-  "Python 3.14.4",
+  "15 DSE banks",
+  "142 bank-years",
+  "2016–2025 audited reports",
+  "Within R² = 0.73",
+  "9,999 bootstrap reps",
+  "32 model specifications",
 ];
 
 export const THESIS_VARIABLES: ThesisVariable[] = [
   {
     symbol: "ROA",
-    label: "Profitability (Dependent)",
+    label: "Return on assets",
     role: "Mean 0.69%",
-    hypothesis: "Dependent Variable",
+    hypothesis: "Dependent variable",
     descriptiveStat: "Mean 0.69% · Median 0.64% · Range −4.37% to +1.88%",
-    m2Estimate: "Within R² = 0.730 (Bank Fixed Effects Model M2)",
-    effectSize: "Benchmark across 13 conventional & 2 Islamic DSE banks",
+    m2Estimate: "Within R² = 0.730 (bank fixed effects model M2)",
+    effectSize: "13 conventional and 2 Islamic DSE commercial banks",
     takeaway:
-      "Return on Assets declined from 0.85% median (2016) to 0.38% (2024) and 0.60% (2025; mean 0.11%) as banking stress deepened.",
+      "Median ROA fell from 0.85% in 2016 to 0.38% in 2024 and 0.60% in 2025 (mean 0.11%) as banking stress widened.",
     tone: "ochre",
   },
   {
     symbol: "CAR",
-    label: "Capital Adequacy (H2)",
+    label: "Capital adequacy",
     role: "+0.043 · 27/32",
-    hypothesis: "H2 · Expected +",
-    descriptiveStat: "Mean 13.58% · Median 13.67% · Range 1.82%–18.07%",
-    m2Estimate: "+0.043** (p = 0.014, wild-cluster bootstrap p = 0.064)",
-    effectSize: "+2 pts CAR → +0.09 pts ROA (~13% of sample median ROA)",
+    hypothesis: "Expected positive",
+    descriptiveStat: "Mean 13.58% · Median 13.67% · Range 1.82% to 18.07%",
+    m2Estimate: "+0.043 (p = 0.014; bootstrap p = 0.064)",
+    effectSize: "+2 pp CAR associates with +0.09 pp ROA",
     takeaway:
-      "Positive across all 32/32 specifications and statistically significant in 27/32 — the most consistent profitability driver.",
+      "Positive in all 32 specifications and significant in 27. The most consistent positive factor associated with profitability, though part of the link may run from profit to capital rather than the reverse.",
     tone: "emerald",
   },
   {
     symbol: "COST",
-    label: "Cost-to-Income (H5)",
-    role: "-0.029 · 15/24",
-    hypothesis: "H5 · Expected −",
+    label: "Cost-to-income",
+    role: "−0.029 · 15/24",
+    hypothesis: "Expected negative",
     descriptiveStat: "Median 49.26% · Mean 56.30% · Max 807.69% (Premier 2025)",
-    m2Estimate: "−0.0035*** raw / −0.029*** capped (bootstrap p < 0.001)",
-    effectSize: "+10 pts COST → −0.29 pts ROA (~45% of sample median ROA)",
+    m2Estimate: "−0.0035 raw / −0.029 capped (bootstrap p < 0.001)",
+    effectSize: "+10 pp COST associates with −0.29 pp ROA (capped)",
     takeaway:
-      "Negative in 24/24 versions (8/8 capped COST, 7/8 raw COST, 0/8 OPEXTA), confirming operating inefficiency sharply erodes earnings.",
+      "Negative in all 24 versions where tested (significant in 15), though significance depends on using the cost-to-income ratio and is sensitive to loss-making bank-years.",
     tone: "coral",
   },
   {
     symbol: "NPL",
-    label: "Bad Loans Ratio (H1)",
-    role: "-0.032 excl. Distress",
-    hypothesis: "H1 · Expected −",
+    label: "Bad loans ratio",
+    role: "Not sig. in baseline",
+    hypothesis: "Expected negative",
     descriptiveStat: "Median 4.88% · Mean 7.21% · Max 61.47% (IFIC 2025)",
-    m2Estimate: "−0.0039 (p = 0.363) → −0.032*** (p < 0.001) excl. IFIC & IBBL",
-    effectSize: "+5 pts NPL → −0.16 pts ROA (~25% of sample median ROA)",
+    m2Estimate: "−0.0039 (p = 0.363) baseline; −0.032 excl. IFIC & IBBL",
+    effectSize: "Negative in 29 of 32 versions; significant in 9 of 32",
     takeaway:
-      "Masked in full-sample FE by delayed loss recognition and regulatory provision forbearance until extreme distressed outliers are excluded.",
+      "Not statistically significant in the baseline model. Becomes significant mostly when the two highest-NPL banks are excluded; disclosed provision shortfalls may partly explain the weak baseline result.",
     tone: "coral",
   },
   {
     symbol: "SIZE",
-    label: "Log Total Assets (H3)",
-    role: "-0.305 · Baseline",
-    hypothesis: "H3 · Expected ±",
-    descriptiveStat: "Mean 26.74 (natural log of bank-solo total assets)",
-    m2Estimate: "−0.305*** (bootstrap p = 0.002) → −0.014 (p = 0.965) w/ year FE",
-    effectSize: "21/32 significant without year fixed effects; 0/32 with year trend",
+    label: "Log total assets",
+    role: "−0.305 w/o year FE",
+    hypothesis: "Uncertain sign",
+    descriptiveStat: "Mean 26.74 (natural log of bank-only total assets)",
+    m2Estimate: "−0.305 (bootstrap p = 0.002); −0.014 (p = 0.965) with year FE",
+    effectSize: "Significant in 21 of 32 models (0 with year effects)",
     takeaway:
-      "Captures common sector-wide asset expansion alongside falling margins rather than structural diseconomies of scale.",
+      "Mainly reflects falling sector profitability during a decade of growing balance sheets rather than a pure size penalty.",
     tone: "muted",
   },
   {
     symbol: "LIQ",
-    label: "Loan-to-Deposit (H4)",
-    role: "-0.010 · Baseline",
-    hypothesis: "H4 · Expected ±",
-    descriptiveStat: "Mean 94.91% bank-solo loan-to-deposit ratio",
-    m2Estimate: "−0.010*** (bootstrap p = 0.003) in full M2 baseline",
-    effectSize: "Significant in only 6/32 models; vanishes when excluding 2025",
+    label: "Loan-to-deposit",
+    role: "−0.010 baseline only",
+    hypothesis: "Uncertain sign",
+    descriptiveStat: "Mean 94.91% bank-only loan-to-deposit ratio",
+    m2Estimate: "−0.010 (bootstrap p = 0.003) in baseline model",
+    effectSize: "Significant in 6 of 32 specifications",
     takeaway:
-      "Baseline negative link is fragile and disappears once 2025 stress observations or common year fixed effects are controlled.",
+      "Significant in the baseline model, but fragile across alternative specifications and disappears once 2025 or year effects are controlled.",
     tone: "muted",
   },
 ];
@@ -477,62 +665,62 @@ export const THESIS_VARIABLES: ThesisVariable[] = [
 export const THESIS_ROBUSTNESS_SUMMARY: ThesisRobustnessRow[] = [
   {
     symbol: "CAR",
-    variable: "CAR (Capital Adequacy)",
+    variable: "CAR (Capital adequacy)",
     expected: "+",
-    coefficient: "+0.043** [p=0.064]",
+    coefficient: "+0.043 (boot p = 0.064)",
     significantCount: "27 / 32",
     significantNum: 27,
     totalModels: 32,
-    signConsistency: "Positive 32/32",
-    verdict: "Supported (Most Consistent)",
+    signConsistency: "Positive in 32/32",
+    verdict: "Most consistent positive link",
     tone: "emerald",
   },
   {
     symbol: "COST",
-    variable: "COST (Cost-to-Income)",
+    variable: "COST (Cost-to-income)",
     expected: "−",
     coefficient: "−0.0035 / −0.029 capped",
     significantCount: "15 / 24",
     significantNum: 15,
     totalModels: 24,
-    signConsistency: "Negative 24/24",
-    verdict: "Partly Supported (Negative 24/24)",
+    signConsistency: "Negative in 24/24",
+    verdict: "Consistent negative sign",
     tone: "ochre",
   },
   {
     symbol: "SIZE",
-    variable: "SIZE (Log Assets)",
+    variable: "SIZE (Log assets)",
     expected: "±",
-    coefficient: "−0.305*** [p=0.002]",
+    coefficient: "−0.305 (boot p = 0.002)",
     significantCount: "21 / 32",
     significantNum: 21,
     totalModels: 32,
-    signConsistency: "Negative 30/32",
-    verdict: "Baseline Only (Time Trend)",
+    signConsistency: "Negative in 30/32",
+    verdict: "Disappears with year effects",
     tone: "muted",
   },
   {
     symbol: "NPL",
-    variable: "NPL (Classified Loans)",
+    variable: "NPL (Classified loans)",
     expected: "−",
-    coefficient: "−0.0039 (−0.032 Excl. IFIC/IBBL)",
+    coefficient: "−0.0039 (p = 0.363)",
     significantCount: "9 / 32",
     significantNum: 9,
     totalModels: 32,
-    signConsistency: "Negative 29/32",
-    verdict: "Masked by Provision Forbearance",
+    signConsistency: "Negative in 29/32",
+    verdict: "Not significant in baseline",
     tone: "coral",
   },
   {
     symbol: "LIQ",
-    variable: "LIQ (Loan-to-Deposit)",
+    variable: "LIQ (Loan-to-deposit)",
     expected: "±",
-    coefficient: "−0.010*** [p=0.003]",
+    coefficient: "−0.010 (boot p = 0.003)",
     significantCount: "6 / 32",
     significantNum: 6,
     totalModels: 32,
-    signConsistency: "Negative 27/32",
-    verdict: "Baseline Only (Fragile)",
+    signConsistency: "Negative in 27/32",
+    verdict: "Baseline only (fragile)",
     tone: "muted",
   },
 ];
@@ -540,34 +728,37 @@ export const THESIS_ROBUSTNESS_SUMMARY: ThesisRobustnessRow[] = [
 export const THESIS_PROVISION_SHORTFALLS: ThesisProvisionRow[] = [
   {
     bank: "One Bank (2025)",
-    disclosure: "BDT 39,030.37M provision deficit disclosed (180× net profit)",
-    adjustedImpact: "Reported ROA +0.06% vs. −10.78% if deficit charged",
+    disclosure: "Disclosed BDT 39,030.37M provision deficit (180x net profit)",
+    adjustedImpact: "Reported ROA +0.06% vs. −10.78% if full deficit charged",
     reportedRoa: 0.06,
     annualChargeRoa: -5.79,
     fullDeficitRoa: -10.78,
-    annualChargeNote: "Charging 2025 deficit increase (BDT 21,055.83M)",
-    fullDeficitNote: "Charging full year-end deficit (BDT 39,030.37M)",
+    annualChargeNote: "If 2025 deficit increase (BDT 21,055.83M) were charged",
+    fullDeficitNote: "If full year-end deficit (BDT 39,030.37M) were charged",
   },
   {
     bank: "Southeast Bank (2024)",
-    disclosure: "BDT 15,394.25M provision deficit disclosed (31× net profit)",
-    adjustedImpact: "Reported ROA +0.09% vs. −2.74% if deficit charged",
+    disclosure: "Disclosed BDT 15,394.25M provision deficit (31x net profit)",
+    adjustedImpact: "Reported ROA +0.09% vs. −2.74% if full deficit charged",
     reportedRoa: 0.09,
     annualChargeRoa: -2.19,
     fullDeficitRoa: -2.74,
-    annualChargeNote: "Charging 2024 deficit increase (BDT 12,394.25M)",
-    fullDeficitNote: "Charging full year-end deficit (BDT 15,394.25M)",
+    annualChargeNote: "If 2024 deficit increase (BDT 12,394.25M) were charged",
+    fullDeficitNote: "If full year-end deficit (BDT 15,394.25M) were charged",
   },
   {
     bank: "IFIC Bank (2025)",
-    disclosure: "BDT 215,784.80M waiver (2.91% provision coverage on 61.47% NPL)",
-    adjustedImpact: "Reported ROA −4.37%; omitting IFIC & IBBL yields NPL p < 0.001",
+    disclosure:
+      "BDT 215,784.80M regulatory waiver (2.91% coverage on 61.47% NPL)",
+    adjustedImpact: "Reported ROA −4.37% under Bangladesh Bank deferral waiver",
     reportedRoa: -4.37,
     annualChargeRoa: null,
     fullDeficitRoa: null,
-    annualChargeNote: "Under Bangladesh Bank deferral waiver; 2.91% coverage kept",
-    fullDeficitNote: "BDT 215,784.80M regulatory forbearance on BDT 272,505.35M NPL",
-    waiverMetric: "2.91% coverage (BDT 7,928.51M kept on BDT 272,505.35M NPL) · BDT 215,784.80M BB waiver",
+    annualChargeNote: "Deferral waiver in place; 2.91% provision coverage held",
+    fullDeficitNote:
+      "BDT 215,784.80M deferral waiver on BDT 272,505.35M classified loans",
+    waiverMetric:
+      "BDT 7,928.51M provision kept on BDT 272,505.35M NPL under BB waiver",
   },
 ];
 
@@ -606,28 +797,89 @@ export const THESIS_CRISIS_MILESTONES: ThesisCrisisMilestone[] = [
     year: "2016",
     medianRoa: 0.85,
     medianNpl: 5.17,
-    note: "Pre-stress baseline · stable capital & earnings",
+    note: "Pre-stress baseline with steadier earnings and lower bad loans",
     isCrisis: false,
   },
   {
     year: "2023",
     medianRoa: 0.51,
     medianNpl: 5.5,
-    note: "Margin compression ahead of 2024 recognition shock",
+    note: "Lower profitability ahead of the 2024 asset-quality shock",
     isCrisis: false,
   },
   {
     year: "2024",
     medianRoa: 0.38,
     medianNpl: 11.4,
-    note: "Crisis shock · mean NPL spikes to 15.16%",
+    note: "Median NPL rose to 11.40% while median ROA fell to 0.38%",
     isCrisis: true,
   },
   {
     year: "2025",
     medianRoa: 0.6,
     medianNpl: 7.95,
-    note: "Bifurcated market · mean ROA plunges to 0.11%, mean NPL 16.53%",
+    note: "Wide gap across banks: median ROA 0.60%, mean ROA 0.11%, mean NPL 16.53%",
     isCrisis: true,
+  },
+];
+
+export const FINANCE_EXPERIENCE: FinanceExperienceItem[] = [
+  {
+    period: "July 2026 – Present",
+    role: "Financial Analyst Intern",
+    subtitle: "Fin Scholars Program",
+    organization: "Vertex LLC",
+    summary:
+      "Working on private equity valuation and due diligence cases, bank and NBFI screening, credit assessment documentation, financial modelling and fintech research.",
+    points: [
+      "Completed a private equity valuation and due diligence case on GoldKinen with MOIC, IRR and sensitivity analysis.",
+      "Screened 15 listed banks and 15 NBFIs on earnings, multiples, dividends and NPL ratios, followed by turnaround notes on weaker banks.",
+      "Prepared credit assessment workflows, borrower documentation checklists, sample forms and a comparison of global and Bangladeshi rating systems.",
+      "Built a three-to-five-year P2P education financing model and wrote market research notes on local fintech models.",
+    ],
+  },
+  {
+    period: "July 2023 – December 2023",
+    role: "Customer Service Representative",
+    organization: "bKash Limited",
+    summary:
+      "Resolved more than 20,000 customer queries in six months, handling mobile financial service transaction issues and investigating discrepancies and complaints.",
+    points: [
+      "Resolved more than 20,000 customer queries across six months.",
+      "Handled mobile financial service transaction-related issues.",
+      "Investigated transaction discrepancies and customer complaints, building practical understanding of digital financial operations.",
+    ],
+  },
+];
+
+export const FINANCE_EDUCATION: FinanceEducationItem[] = [
+  {
+    institution: "United International University",
+    program: "BBA in Finance & Fintech",
+    period: "2021–2026",
+    cgpa: "CGPA: 3.05/4.00",
+  },
+  {
+    institution: "International Islamic University Chittagong",
+    program: "BBA studies (transferred to UIU)",
+    period: "June 2020 – December 2020",
+    cgpa: "CGPA: 3.49/4.00",
+    note: "Transferred to United International University; not a separate completed degree.",
+  },
+];
+
+export const FINANCE_LEADERSHIP: FinanceLeadershipItem[] = [
+  {
+    role: "Treasurer",
+    organization: "UIU Debate Club",
+    period: "July 2023 – September 2025",
+    summary:
+      "Tracked more than BDT 170,220 in club funds across events and tournaments.",
+  },
+  {
+    role: "Accounts Executive Planner",
+    organization: "UIU Business Club",
+    period: "December 2023 – November 2024",
+    summary: "Prepared financial statements for club activities.",
   },
 ];
