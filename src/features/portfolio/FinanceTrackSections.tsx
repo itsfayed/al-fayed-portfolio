@@ -452,21 +452,14 @@ export function FinanceTrackSections({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="grid grid-cols-1 gap-6 border-b border-[var(--ink)]/15 pb-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end"
+            className="border-b border-[var(--ink)]/15 pb-7"
           >
-            <div>
-              <span className="font-mono-tech text-[10.5px] font-medium tracking-[0.14em] text-[var(--ochre)] uppercase">
-                Background &amp; Credentials
-              </span>
-              <h2 className="font-serif-display mt-2 text-3xl leading-[1.08] font-medium tracking-[-0.01em] text-[var(--ink)] sm:text-[44px]">
-                Experience and academic record
-              </h2>
-            </div>
-
-            <p className="max-w-[48ch] text-sm leading-[1.7] text-[var(--ink-secondary)] lg:justify-self-end lg:text-right">
-              Structured analyst training, frontline mobile financial operations
-              and formal undergraduate study in Finance &amp; Fintech.
-            </p>
+            <span className="font-mono-tech text-[10.5px] font-medium tracking-[0.14em] text-[var(--ochre)] uppercase">
+              Background &amp; Credentials
+            </span>
+            <h2 className="font-serif-display mt-2 text-3xl leading-[1.08] font-medium tracking-[-0.01em] text-[var(--ink)] sm:text-[44px]">
+              Experience and academic record
+            </h2>
           </motion.div>
 
           {/* Asymmetric Two-Column Editorial Composition */}
@@ -549,9 +542,9 @@ export function FinanceTrackSections({
                   </span>
                 </div>
 
-                {FINANCE_EDUCATION[0] ? (
-                  <div className="py-6">
-                    <div className="grid grid-cols-1 gap-3 md:grid-cols-[0.34fr_0.66fr] md:gap-6">
+                <div className="divide-y divide-[var(--border)]">
+                  {FINANCE_EDUCATION[0] ? (
+                    <div className="grid grid-cols-1 gap-3 py-6 md:grid-cols-[0.34fr_0.66fr] md:gap-6">
                       <div>
                         <div className="font-serif-display text-[22px] leading-tight font-semibold text-[var(--ink)]">
                           {FINANCE_EDUCATION[0].institution}
@@ -576,20 +569,39 @@ export function FinanceTrackSections({
                           empirical panel thesis on 15 DSE-listed commercial
                           banks.
                         </p>
-
-                        {/* Subtle Subordinate Transfer Footnote (IIUC Given Lower Priority) */}
-                        {FINANCE_EDUCATION[1] ? (
-                          <p className="mt-3.5 border-l border-[var(--border-strong)] pl-3 text-[11.5px] leading-relaxed text-[var(--ink-muted)]">
-                            Prior transfer coursework:{" "}
-                            {FINANCE_EDUCATION[1].institution} (
-                            {FINANCE_EDUCATION[1].period} ·{" "}
-                            {FINANCE_EDUCATION[1].cgpa}; transferred to UIU).
-                          </p>
-                        ) : null}
                       </div>
                     </div>
-                  </div>
-                ) : null}
+                  ) : null}
+
+                  {/* Secondary Transfer Entry (IIUC — Clear, Subordinate to UIU) */}
+                  {FINANCE_EDUCATION[1] ? (
+                    <div className="grid grid-cols-1 gap-2.5 py-4 md:grid-cols-[0.34fr_0.66fr] md:gap-6">
+                      <div>
+                        <div className="text-sm font-medium text-[var(--ink-secondary)]">
+                          {FINANCE_EDUCATION[1].institution} (IIUC)
+                        </div>
+                        <div className="font-mono-tech mt-0.5 text-[10.5px] text-[var(--ink-muted)]">
+                          {FINANCE_EDUCATION[1].period}
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <span className="text-xs font-medium text-[var(--ink-secondary)]">
+                            {FINANCE_EDUCATION[1].program}
+                          </span>
+                          <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                            {FINANCE_EDUCATION[1].cgpa}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                          Prior undergraduate coursework before transferring to
+                          United International University.
+                        </p>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
               </motion.div>
 
               {/* 03 · Institutional Leadership */}
@@ -691,10 +703,10 @@ export function FinanceTrackSections({
                 </div>
                 <div className="flex items-center justify-between gap-3 py-3">
                   <dt className="font-mono-tech text-[10px] tracking-[0.08em] text-[var(--ink-muted)] uppercase">
-                    Primary Degree
+                    Education
                   </dt>
-                  <dd className="font-medium text-[var(--ink)]">
-                    BBA Finance &amp; Fintech · UIU
+                  <dd className="text-right font-medium text-[var(--ink)]">
+                    UIU (BBA) · IIUC (Transfer)
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3 py-3">
