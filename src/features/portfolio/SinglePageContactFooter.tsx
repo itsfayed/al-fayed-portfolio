@@ -4,6 +4,7 @@ import { CONTACT } from "@/lib/constants";
 import type { PracticeTrack } from "@/types/portfolio";
 import { CopyEmailButton } from "@/components/contact/CopyEmailButton";
 import { ContactComposer } from "@/components/contact/ContactComposer";
+import { InteractiveFooter } from "@/features/portfolio/InteractiveFooter";
 
 export function SinglePageContactFooter({
   activeTrack,
@@ -115,21 +116,7 @@ export function SinglePageContactFooter({
         </div>
       </section>
 
-      <footer className="no-print border-t border-white/10 bg-[var(--obsidian)] text-[var(--ivory-on-dark)]">
-        <div className="editorial-container pt-12 pb-8">
-          <div className="overflow-hidden pb-6 text-center select-none">
-            <div className="footer-wordmark">AL FAYED</div>
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#8d897e]">
-            <span>
-              © {new Date().getFullYear()} {CONTACT.fullName}. All rights reserved.
-            </span>
-            <span>
-              Marketing &amp; Creatives · Finance &amp; Fintech · {CONTACT.locationShort}
-            </span>
-          </div>
-        </div>
-      </footer>
+      <InteractiveFooter />
     </>
   );
 }

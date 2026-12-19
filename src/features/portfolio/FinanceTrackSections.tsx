@@ -6,7 +6,6 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   BarChart3,
-  Briefcase,
   Building2,
   ExternalLink,
   FileSpreadsheet,
@@ -22,9 +21,9 @@ import { ThesisShowcase } from "@/features/portfolio/ThesisShowcase";
 import {
   ADDITIONAL_FINTECH_NOTES,
   ECONOMETRIC_THESIS,
+  FINANCE_EDUCATION,
   FINANCE_EXPERIENCE,
   FINANCE_EXPERTISE_AREAS,
-  FINANCE_JOURNEY_STEPS,
   FINANCE_KPIS,
   FINANCE_LEADERSHIP,
   FINANCE_PILLARS,
@@ -441,156 +440,273 @@ export function FinanceTrackSections({
         </div>
       </section>
 
-      {/* 6. EXPERIENCE, EDUCATION & LEADERSHIP — STEPPER + CAMPUS SPLIT (Image 1 & 3 inspired) */}
+      {/* 6. EXPERIENCE, EDUCATION & LEADERSHIP — LBS EDITORIAL DOSSIER */}
       <section
         id="background"
-        className="scroll-mt-24 border-b border-[var(--border)] bg-[var(--surface)] py-16 sm:py-20"
+        className="scroll-mt-24 border-b border-[var(--border)] bg-[var(--surface)] py-16 sm:py-24"
       >
         <div className="editorial-container">
-          {/* Horizontal 4-Step Timeline */}
-          <div className="pb-12">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <span className="font-mono-tech text-[11px] font-medium tracking-[0.12em] text-[var(--ochre)] uppercase">
-                  Journey &amp; background
-                </span>
-                <h2 className="font-serif-display mt-1.5 text-3xl font-medium text-[var(--ink)] sm:text-4xl">
-                  Education and experience
-                </h2>
-              </div>
-              <p className="text-xs text-[var(--ink-muted)] sm:text-sm">
-                From BBA studies to mobile financial services and analyst work.
-              </p>
+          {/* Top Editorial Masthead */}
+          <motion.div
+            initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: EASE }}
+            className="grid grid-cols-1 gap-6 border-b border-[var(--ink)]/15 pb-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end"
+          >
+            <div>
+              <span className="font-mono-tech text-[10.5px] font-medium tracking-[0.14em] text-[var(--ochre)] uppercase">
+                Background &amp; Credentials
+              </span>
+              <h2 className="font-serif-display mt-2 text-3xl leading-[1.08] font-medium tracking-[-0.01em] text-[var(--ink)] sm:text-[44px]">
+                Experience and academic record
+              </h2>
             </div>
 
-            <div className="relative mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {/* Connecting Horizontal Hairline (Desktop) */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-5 right-10 left-10 hidden h-[1px] border-t border-dashed border-[var(--border-strong)] lg:block"
-              />
+            <p className="max-w-[48ch] text-sm leading-[1.7] text-[var(--ink-secondary)] lg:justify-self-end lg:text-right">
+              Structured analyst training, frontline mobile financial operations
+              and formal undergraduate study in Finance &amp; Fintech.
+            </p>
+          </motion.div>
 
-              {FINANCE_JOURNEY_STEPS.map((item, idx) => (
-                <motion.div
-                  key={item.step}
-                  initial={prefersReduced ? undefined : { opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.42,
-                    delay: prefersReduced ? 0 : idx * 0.08,
-                    ease: EASE,
-                  }}
-                  className="relative flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--canvas)] p-5"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent)] font-mono-tech text-xs font-semibold text-white">
-                      {item.step}
-                    </span>
-                    <span className="font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
-                      {item.period}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 text-base font-semibold text-[var(--ink)]">
-                    {item.title}
+          {/* Asymmetric Two-Column Editorial Composition */}
+          <div className="mt-10 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.24fr_0.76fr] lg:gap-16">
+            {/* Left Column: Fine-Hairline Institutional Ledger */}
+            <div className="space-y-11">
+              {/* 01 · Professional Experience */}
+              <motion.div
+                initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, ease: EASE }}
+              >
+                <div className="flex items-baseline justify-between border-b border-[var(--border-strong)] pb-2.5">
+                  <h3 className="font-mono-tech text-[11px] font-semibold tracking-[0.12em] text-[var(--accent)] uppercase">
+                    01 · Professional experience
                   </h3>
-                  <div className="mt-0.5 text-xs font-medium text-[var(--accent)]">
-                    {item.role}
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                    {item.detail}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          {/* Concise Experience + Leadership Details & Authentic UIU Campus Photos */}
-          <div className="grid grid-cols-1 items-start gap-10 border-t border-[var(--border)] pt-12 lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="space-y-4">
-              {FINANCE_EXPERIENCE.map((exp) => (
-                <div
-                  key={`${exp.organization}-${exp.role}`}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--canvas)] p-5"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-[var(--ink)]">
-                      <Briefcase className="h-3.5 w-3.5 text-[var(--accent)]" />
-                      <span>
-                        {exp.role}
-                        {exp.subtitle ? ` (${exp.subtitle})` : ""} ·{" "}
-                        {exp.organization}
-                      </span>
-                    </div>
-                    <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
-                      {exp.period}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-[13px]">
-                    {exp.summary}
-                  </p>
+                  <span className="font-mono-tech text-[10px] text-[var(--ink-muted)]">
+                    2 roles
+                  </span>
                 </div>
-              ))}
 
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--canvas)] p-5">
-                <span className="font-mono-tech text-[10px] font-medium tracking-[0.1em] text-[var(--ochre)] uppercase">
-                  Student leadership
-                </span>
-                <div className="mt-3 divide-y divide-[var(--border)]">
-                  {FINANCE_LEADERSHIP.map((entry) => (
+                <div className="divide-y divide-[var(--border)]">
+                  {FINANCE_EXPERIENCE.map((exp, idx) => (
+                    <div
+                      key={`${exp.organization}-${exp.role}`}
+                      className="group relative grid grid-cols-1 gap-3 py-6 pl-0 transition-all duration-300 hover:bg-[var(--canvas)]/65 hover:pl-3.5 md:grid-cols-[0.34fr_0.66fr] md:gap-6"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-4 left-0 w-[2px] origin-top scale-y-0 bg-[var(--accent)] transition-transform duration-300 ease-out group-hover:scale-y-100"
+                      />
+
+                      <div>
+                        <div className="font-serif-display text-[22px] leading-tight font-semibold text-[var(--ink)]">
+                          {exp.organization}
+                        </div>
+                        <div className="font-mono-tech mt-1 text-[11px] text-[var(--ink-muted)]">
+                          {exp.period}
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="text-sm font-semibold text-[var(--ink)]">
+                          {exp.role}
+                          {exp.subtitle ? (
+                            <span className="font-normal text-[var(--accent)]">
+                              {" "}
+                              · {exp.subtitle}
+                            </span>
+                          ) : null}
+                        </div>
+                        <p className="mt-1.5 text-[13.5px] leading-[1.68] text-[var(--ink-secondary)]">
+                          {exp.summary}
+                        </p>
+                        <div className="font-mono-tech mt-3 text-[10.5px] tracking-[0.02em] text-[var(--ink-muted)]">
+                          {idx === 0
+                            ? "PE Valuation · Bank & NBFI Screening · Credit Governance · Modelling"
+                            : "20,000+ MFS Queries · 6 Months · Transaction Diagnostics"}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+
+              {/* 02 · Academic Foundation (UIU Primary, IIUC Subordinate Transfer Note) */}
+              <motion.div
+                initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: 0.06, ease: EASE }}
+              >
+                <div className="flex items-baseline justify-between border-b border-[var(--border-strong)] pb-2.5">
+                  <h3 className="font-mono-tech text-[11px] font-semibold tracking-[0.12em] text-[var(--accent)] uppercase">
+                    02 · Education
+                  </h3>
+                  <span className="font-mono-tech text-[10px] text-[var(--ink-muted)]">
+                    Undergraduate degree
+                  </span>
+                </div>
+
+                {FINANCE_EDUCATION[0] ? (
+                  <div className="py-6">
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-[0.34fr_0.66fr] md:gap-6">
+                      <div>
+                        <div className="font-serif-display text-[22px] leading-tight font-semibold text-[var(--ink)]">
+                          {FINANCE_EDUCATION[0].institution}
+                        </div>
+                        <div className="font-mono-tech mt-1 text-[11px] text-[var(--ink-muted)]">
+                          {FINANCE_EDUCATION[0].period}
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <span className="text-sm font-semibold text-[var(--ink)]">
+                            {FINANCE_EDUCATION[0].program}
+                          </span>
+                          <span className="font-mono-tech text-xs font-medium text-[var(--accent)]">
+                            {FINANCE_EDUCATION[0].cgpa}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-[13.5px] leading-[1.68] text-[var(--ink-secondary)]">
+                          Focused on corporate finance, banking analysis,
+                          valuation and financial technology, concluding with an
+                          empirical panel thesis on 15 DSE-listed commercial
+                          banks.
+                        </p>
+
+                        {/* Subtle Subordinate Transfer Footnote (IIUC Given Lower Priority) */}
+                        {FINANCE_EDUCATION[1] ? (
+                          <p className="mt-3.5 border-l border-[var(--border-strong)] pl-3 text-[11.5px] leading-relaxed text-[var(--ink-muted)]">
+                            Prior transfer coursework:{" "}
+                            {FINANCE_EDUCATION[1].institution} (
+                            {FINANCE_EDUCATION[1].period} ·{" "}
+                            {FINANCE_EDUCATION[1].cgpa}; transferred to UIU).
+                          </p>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+              </motion.div>
+
+              {/* 03 · Institutional Leadership */}
+              <motion.div
+                initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: 0.1, ease: EASE }}
+              >
+                <div className="flex items-baseline justify-between border-b border-[var(--border-strong)] pb-2.5">
+                  <h3 className="font-mono-tech text-[11px] font-semibold tracking-[0.12em] text-[var(--accent)] uppercase">
+                    03 · Institutional leadership
+                  </h3>
+                  <span className="font-mono-tech text-[10px] text-[var(--ink-muted)]">
+                    Financial governance
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 divide-y divide-[var(--border)] border-b border-[var(--border)] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                  {FINANCE_LEADERSHIP.map((entry, idx) => (
                     <div
                       key={entry.organization}
-                      className="py-2.5 first:pt-0 last:pb-0"
+                      className={cn(
+                        "py-5",
+                        idx === 0 ? "sm:pr-6" : "sm:pl-6"
+                      )}
                     >
-                      <div className="flex flex-wrap justify-between gap-2 text-xs font-semibold text-[var(--ink)] sm:text-sm">
-                        <span>
-                          {entry.role} · {entry.organization}
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="text-sm font-semibold text-[var(--ink)]">
+                          {entry.role}
                         </span>
-                        <span className="font-mono-tech text-[11px] font-normal text-[var(--ink-muted)]">
+                        <span className="font-mono-tech text-[10.5px] text-[var(--ink-muted)]">
                           {entry.period}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                      <div className="mt-0.5 text-xs font-medium text-[var(--ochre)]">
+                        {entry.organization}
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
                         {entry.summary}
                       </p>
                     </div>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             </div>
 
-            {/* Authentic UIU Campus Photographs in Clean Rounded Frames */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--canvas)] p-2.5">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
-                  <Image
-                    src={UIU_CAMPUS_IMAGES.campus}
-                    alt="United International University campus building"
-                    fill
-                    sizes="(max-width: 640px) 92vw, 290px"
-                    className="object-cover"
-                  />
-                </div>
-                <p className="font-mono-tech mt-2.5 px-1 text-[10px] tracking-[0.06em] text-[var(--ink-muted)] uppercase">
-                  United International University, Dhaka
-                </p>
+            {/* Right Column: Sharp Architectural Campus Diptych & Profile Index */}
+            <motion.div
+              initial={prefersReduced ? undefined : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
+              className="space-y-6 lg:sticky lg:top-24"
+            >
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <figure className="group border border-[var(--border)] bg-[var(--canvas)] p-2">
+                  <div className="relative aspect-[4/5] overflow-hidden">
+                    <Image
+                      src={UIU_CAMPUS_IMAGES.campus}
+                      alt="United International University campus building"
+                      fill
+                      sizes="(max-width: 640px) 92vw, 240px"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                    />
+                  </div>
+                  <figcaption className="mt-2 flex items-center justify-between px-1 font-mono-tech text-[9.5px] tracking-[0.06em] text-[var(--ink-muted)] uppercase">
+                    <span>FIG. 01 · UIU Campus</span>
+                    <span>Dhaka</span>
+                  </figcaption>
+                </figure>
+
+                <figure className="group border border-[var(--border)] bg-[var(--canvas)] p-2 sm:mt-8">
+                  <div className="relative aspect-[4/5] overflow-hidden">
+                    <Image
+                      src={UIU_CAMPUS_IMAGES.courtyard}
+                      alt="United International University courtyard"
+                      fill
+                      sizes="(max-width: 640px) 92vw, 240px"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                    />
+                  </div>
+                  <figcaption className="mt-2 flex items-center justify-between px-1 font-mono-tech text-[9.5px] tracking-[0.06em] text-[var(--ink-muted)] uppercase">
+                    <span>FIG. 02 · Courtyard</span>
+                    <span>UIU</span>
+                  </figcaption>
+                </figure>
               </div>
 
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--canvas)] p-2.5 sm:mt-8">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
-                  <Image
-                    src={UIU_CAMPUS_IMAGES.courtyard}
-                    alt="United International University courtyard"
-                    fill
-                    sizes="(max-width: 640px) 92vw, 290px"
-                    className="object-cover"
-                  />
+              {/* Clean Institutional Profile Spec Strip */}
+              <dl className="divide-y divide-[var(--border)] border-y border-[var(--border)] text-xs">
+                <div className="flex items-center justify-between gap-3 py-3">
+                  <dt className="font-mono-tech text-[10px] tracking-[0.08em] text-[var(--ink-muted)] uppercase">
+                    Location
+                  </dt>
+                  <dd className="font-medium text-[var(--ink)]">
+                    Dhaka, Bangladesh
+                  </dd>
                 </div>
-                <p className="font-mono-tech mt-2.5 px-1 text-[10px] tracking-[0.06em] text-[var(--ink-muted)] uppercase">
-                  UIU campus courtyard
-                </p>
-              </div>
-            </div>
+                <div className="flex items-center justify-between gap-3 py-3">
+                  <dt className="font-mono-tech text-[10px] tracking-[0.08em] text-[var(--ink-muted)] uppercase">
+                    Primary Degree
+                  </dt>
+                  <dd className="font-medium text-[var(--ink)]">
+                    BBA Finance &amp; Fintech · UIU
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-3 py-3">
+                  <dt className="font-mono-tech text-[10px] tracking-[0.08em] text-[var(--ink-muted)] uppercase">
+                    Languages
+                  </dt>
+                  <dd className="font-medium text-[var(--ink)]">
+                    English · Bengali · German (A1)
+                  </dd>
+                </div>
+              </dl>
+            </motion.div>
           </div>
         </div>
       </section>

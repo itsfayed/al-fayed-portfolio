@@ -132,7 +132,7 @@ export function ContactComposer({
               maxLength={120}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Tariq Rahman"
+              placeholder={isFinance ? "e.g. Warren Buffett" : "e.g. Tariq Rahman"}
               className="w-full border border-[var(--border-strong)] bg-[var(--canvas)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
             />
           </div>

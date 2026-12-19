@@ -78,7 +78,7 @@ export function CenteredNameHero({
               </div>
 
               <p className="font-mono-tech mt-3 text-[11px] font-medium tracking-[0.16em] text-[var(--ink-secondary)] uppercase">
-                Finance &amp; Fintech Graduate · Vertex LLC Intern
+                Finance &amp; Fintech Graduate · Vertex LLC
               </p>
 
               <div className="mt-5 h-[2px] w-10 bg-[var(--accent)]" />
@@ -203,7 +203,7 @@ export function CenteredNameHero({
                   Current role
                 </span>
                 <span className="mt-0.5 block text-xs font-semibold text-[var(--ink)]">
-                  Vertex LLC Intern
+                  Vertex LLC
                 </span>
                 <span className="block text-[11px] text-[var(--accent)]">
                   Fin Scholars Program

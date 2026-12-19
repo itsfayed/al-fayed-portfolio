@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, useScroll, useSpring } from "motion/react";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import type { PracticeTrack } from "@/types/portfolio";
 import { cn } from "@/lib/utils";
@@ -27,13 +27,117 @@ const FINANCE_ANCHORS = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
+function KineticEmblemLogo() {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <a
+      href="#"
+      onClick={(e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }}
+      aria-label="Al Fayed — back to top"
+      className="group inline-flex items-center gap-2.5 text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+    >
+      <span className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center">
+        <svg
+          viewBox="0 0 40 40"
+          className="h-9 w-9 overflow-visible"
+          aria-hidden="true"
+        >
+          {/* Outer precision orbital ring */}
+          <motion.g
+            style={{ originX: "20px", originY: "20px" }}
+            animate={prefersReduced ? undefined : { rotate: 360 }}
+            transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+          >
+            <circle
+              cx="20"
+              cy="20"
+              r="17"
+              fill="none"
+              stroke="var(--accent)"
+              strokeOpacity="0.32"
+              strokeWidth="1"
+              strokeDasharray="3 4"
+            />
+            <circle cx="20" cy="3" r="1.6" fill="var(--ochre)" />
+          </motion.g>
+
+          {/* Mid counter-rotating architectural diamond */}
+          <motion.g
+            style={{ originX: "20px", originY: "20px" }}
+            animate={prefersReduced ? undefined : { rotate: -360 }}
+            transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+          >
+            <rect
+              x="10.5"
+              y="10.5"
+              width="19"
+              height="19"
+              rx="2"
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="1.25"
+              transform="rotate(45 20 20)"
+            />
+          </motion.g>
+
+          {/* Inner warm-ochre rotating square */}
+          <motion.g
+            style={{ originX: "20px", originY: "20px" }}
+            animate={prefersReduced ? undefined : { rotate: 360 }}
+            transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+          >
+            <rect
+              x="14"
+              y="14"
+              width="12"
+              height="12"
+              rx="1.5"
+              fill="none"
+              stroke="var(--ochre)"
+              strokeOpacity="0.8"
+              strokeWidth="1.15"
+            />
+          </motion.g>
+
+          {/* Subtle breathing core node */}
+          <motion.circle
+            cx="20"
+            cy="20"
+            r="2.4"
+            fill="var(--accent)"
+            animate={
+              prefersReduced
+                ? undefined
+                : { scale: [1, 1.3, 1], opacity: [0.85, 1, 0.85] }
+            }
+            transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </svg>
+      </span>
+
+      <span className="hidden flex-col leading-none sm:inline-flex">
+        <span className="font-serif-display text-[17px] font-semibold tracking-[0.01em] text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
+          Al Fayed
+        </span>
+        <span className="font-mono-tech mt-0.5 text-[9px] tracking-[0.14em] text-[var(--ink-muted)] uppercase">
+          Finance &amp; Fintech
+        </span>
+      </span>
+    </a>
+  );
+}
+
 export function SinglePageHeader({
   activeTrack,
   onSelectTrack,
 }: SinglePageHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const sectionAnchors =
-    activeTrack === "finance-fintech" ? FINANCE_ANCHORS : MARKETING_ANCHORS;
+  const isFinance = activeTrack === "finance-fintech";
+  const sectionAnchors = isFinance ? FINANCE_ANCHORS : MARKETING_ANCHORS;
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -56,15 +160,19 @@ export function SinglePageHeader({
   return (
     <header className="no-print sticky top-0 z-50 border-b border-[var(--border)] bg-[#f6f3ec]/92 backdrop-blur-md">
       <div className="editorial-container flex h-16 items-center justify-between gap-4 sm:h-[72px]">
-        {/* Left: Status Badge */}
-        <a
-          href="#contact"
-          className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(21,21,19,0.04)] transition-colors hover:border-[var(--accent)]"
-        >
-          <span className="h-2 w-2 rounded-full bg-[#2b8a4e]" />
-          <span className="hidden sm:inline">Available for New Project</span>
-          <span className="sm:hidden">Available</span>
-        </a>
+        {/* Left: Kinetic Geometric Monogram (Finance) or Status Badge (Marketing) */}
+        {isFinance ? (
+          <KineticEmblemLogo />
+        ) : (
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-[11px] font-medium text-[var(--ink)] shadow-[0_1px_2px_rgba(21,21,19,0.04)] transition-colors hover:border-[var(--accent)]"
+          >
+            <span className="h-2 w-2 rounded-full bg-[#2b8a4e]" />
+            <span className="hidden sm:inline">Available for New Project</span>
+            <span className="sm:hidden">Available</span>
+          </a>
+        )}
 
         {/* Center: Two-Track Switcher + In-Page Anchors */}
         <div className="hidden items-center gap-5 lg:flex">

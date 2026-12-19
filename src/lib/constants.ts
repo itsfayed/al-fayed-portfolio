@@ -13,6 +13,10 @@ export const CONTACT = {
   whatsappHref: "https://wa.me/8801741516639",
   linkedinDisplay: "linkedin.com/in/fayedispassionate",
   linkedinHref: "https://linkedin.com/in/fayedispassionate",
+  instagramDisplay: "@alp.fayed",
+  instagramHref:
+    "https://www.instagram.com/alp.fayed?evlk=MWFvOWhucnN6cGQycA==",
+  githubDisplay: "github.com/itsfayed",
   githubHref: "https://github.com/itsfayed",
   address: "Road-6, Block-D, Basundhara R/A, Dhaka-1212",
   locationShort: "Dhaka, Bangladesh",
